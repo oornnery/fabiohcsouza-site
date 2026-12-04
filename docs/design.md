@@ -8,7 +8,9 @@ Both sites share one design. Every value lives in `app/static/assets/css/tokens.
 - Each piece of information appears once per page. Career history is on LinkedIn.
 - Neutral colors for almost everything; the four signal colors only mark status (below).
 - The same item layout, section head and "All →" link on every page.
-- AA contrast, touch targets ≥ 24px (icon buttons 32px), keyboard navigation, skip link, `prefers-reduced-motion`.
+- AA contrast (text 4.5:1; focus ring, field lines and other UI 3:1), touch targets ≥ 24px (icon buttons 32px, 44px on
+  touch screens), keyboard navigation, skip link, `prefers-reduced-motion`, nothing moves for more than 5 seconds
+  on its own, hover colors only where a pointer can hover.
 
 ## Color
 
@@ -67,31 +69,32 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 
 | Component | Rule |
 | --- | --- |
-| **Wordmark** | status LED + `~/` + domain + blinking `_`. The LED cycles green → blue → amber → orange (2 s each) and pulses a dotted ring ("sparks"); hover lights `~/` and speeds the pulse. On the first page of a visit the name is typed key by key with the caret lit (`wordmark.js`, once per tab session, skipped with reduced motion). The footer copy is still. |
+| **Wordmark** | green status LED + `~/` + domain + `_`. On load the LED pulses a dotted ring ("sparks") twice and the caret blinks four times, then both rest; hover or focus lights `~/` and pulses the LED until the pointer leaves. On the first page of a visit the name is typed key by key (about 0.6 s) with the caret lit (`wordmark.js`, once per tab session, skipped with reduced motion). The footer copy is still. |
 | **Section head** | title left, link right (`All →`, `All 17 →`, `More →`, `RSS`) |
 | **Item** (post/project) | date → title [badge] → summary → tags + links. A project's date is its last commit |
-| **Compact item** (side column) | meta on top; title and summary clamp to 1 line on desktop, 2 on phones |
+| **Compact item** (side column) | meta on top; title and summary clamp to 2 lines; a series badge goes under a long title |
 | **Show more** | at the end of lists; loads more in place and says how many are left |
-| **Search** | compact (22rem, 14px), green underline on focus, result count, × to clear; filters as you type, `/` focuses, `Esc` clears |
+| **Search** | compact (22rem, 14px), green ring on focus, result count, × to clear; filters as you type, `Esc` clears; when nothing matches, one line under the field with "Clear search" (sections left empty hide). No one-key shortcut |
 | **Tags** | mono, `#tag`. Blog tags open the Tags page; project tags open the Projects search |
 | **Timeline** | current year with the last 3 months (current one marked green) + 2 previous years |
-| **Forms** | underlined fields, mono labels, amber error under the field, "Sending…" state, honeypot |
+| **Forms** | underlined fields, mono labels, green focus ring, amber error under the field that says how to fix it, "Sending…" state, honeypot; once sent, the message takes the focus |
 | **Newsletter** | a one-field form in the blog home's side column and on `/subscribe`; a "Subscribe →" line at the end of each post |
 | **Share** | copy link, X, LinkedIn, WhatsApp. Side column on desktop, end of the post on phones |
 | **Table of contents** | side column on desktop (section in view marked green). On phones a bar sticks to the top: the section in view, a green line that fills as you read, and the full list on tap |
-| **Icons** | Lucide, stroke 1.75, no border, hit area ≥ 32px (`.tap`); icon-only controls carry `aria-label` and `title` |
-| **Status dots** | "open to work" on the home and the code on error pages pulse with the same ring as the LED |
+| **Icons** | Lucide, stroke 1.75, no border, hit area ≥ 32px (`.tap`, 44px on touch screens); icon-only controls carry `aria-label` and `title`. The language button shows the language it goes to; the theme button is a "Dark theme" toggle (`aria-pressed`) |
+| **Status dots** | "open to work" on the home and the code on error pages pulse twice with the same ring as the LED |
 
 Templates: one component per file in `app/templates/ui/`, called as `ui.<name>(…)` from any template.
 
 ## Motion
 
-150ms color transitions; LED pulse 2s; cursor blink 1s. Everything stops under `prefers-reduced-motion`.
+150ms color transitions; LED pulse 2s (twice); cursor blink 1s (four times). Nothing loops on its own: WCAG 2.2.2
+asks for a way to pause anything that moves for more than 5 seconds. Everything stops under `prefers-reduced-motion`.
 
 ## Error pages
 
 One template for every status. The code dot, the footer LED and the favicon take the status color: amber 4xx,
-orange 5xx, blue 503 (maintenance). The header LED keeps cycling.
+orange 5xx, blue 503 (maintenance). The header LED stays green.
 
 ## Share images and icons
 
