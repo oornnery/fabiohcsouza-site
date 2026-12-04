@@ -51,6 +51,7 @@ is under `/pt/`. To change a setting, put that line in a `.env` (`.env.example` 
 | `serve [--reload]` | run the sites |
 | `leads [--last N]`, `stats` | contact messages |
 | `subscribers` | newsletter subscribers |
+| `export <email>`, `forget <email>` | everything kept about an address, as JSON; delete it |
 | `send-post <slug> [--send]` | e-mail a published post to the subscribers (a dry run without `--send`) |
 | `projects-dates` | set each project's `updated` to the date of its last commit on GitHub |
 | `images` | a lighter WebP next to each PNG/JPEG in `content/` |
@@ -93,5 +94,6 @@ tests/          pytest, with sample posts in tests/sample/
 - [Development](docs/development.md): tests, translations, debugging
 - [Architecture](docs/architecture.md): how a request is served and where the code is
 - [Rules](docs/business-rules.md): contact, newsletter, data retention, limits
+- [Privacy](docs/privacy.md): the LGPD register, data requests, incidents
 - [Security](docs/security.md) · [Design](docs/design.md)
 - [TODO](TODO.md): what may come later (webhook, send queue, observability)

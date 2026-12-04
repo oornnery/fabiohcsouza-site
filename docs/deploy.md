@@ -112,16 +112,9 @@ alias blog="docker compose -f docker/compose.yml exec blog python -m app"
 | E-mail a post to the subscribers | `blog send-post <slug>` to see it, then with `--send` |
 | A send stopped halfway | run the same `--send` again: it continues with whoever is missing |
 | Subscribers | `blog subscribers` |
+| Someone asks for their data, or to be deleted | `portfolio export <email>` and `blog export <email>`; `forget` deletes. See [privacy](privacy.md#routines) |
 | Maintenance page | `MAINTENANCE=true` in `.env`, then `up -d` |
 | Logs | `docker compose -f docker/compose.yml logs -f` |
-
-When the blog goes live, the privacy page gets back the blog and the newsletter: in
-`content/pages/privacy/privacy.md` and `privacy.pt.md`, the `lead` says "this site and the blog" ("o site e o blog"),
-and "What I keep" gets this paragraph:
-
-> **Blog newsletter.** Your e-mail, the language of the page where you subscribed, and the dates you subscribed and confirmed. I use them only to send new posts. If you don't confirm, the address is deleted after 7 days. Every e-mail has a link to unsubscribe, and unsubscribing deletes the address at once.
-
-> **Newsletter do blog.** Seu e-mail, o idioma da página onde você se inscreveu e as datas de inscrição e de confirmação. Uso só para mandar os posts novos. Se você não confirmar, o endereço é apagado em 7 dias. Todo e-mail tem um link para cancelar, e cancelar apaga o endereço na hora.
 
 ## Backup and restore
 
@@ -140,3 +133,6 @@ docker compose -f docker/compose.yml exec -T blog python -c "import sqlite3; sql
 ```
 
 To restore: stop the site, put the copy back as `app.sqlite` in its volume, start it.
+
+Keep the copies for 30 days at most: the privacy page promises deletion, and an old copy keeps whoever was deleted
+since. After a restore, run `purge` and repeat the `forget` requests made after the copy was taken.

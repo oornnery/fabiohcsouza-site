@@ -25,7 +25,8 @@
 - A heart under each post and the total. Only the total is stored (`post_like`), nothing about who liked it.
 - The browser remembers it liked the post (localStorage) and shows the heart filled and red; a second tap takes the
   like back (DELETE). Without JavaScript the button is a plain form POST that comes back to the post.
-- 20 likes per 10 minutes per IP; the CSRF check applies as for the forms.
+- 20 likes per 10 minutes per IP; the CSRF check applies as for the forms. The server can't tell who liked, so anyone
+  can also take likes back within that limit: the total is an indication, not a count to trust.
 
 ## Data retention
 
@@ -36,11 +37,12 @@ Applied at start and once a day (`python -m app purge` applies it now).
 | contact messages | 2 years |
 | newsletter addresses never confirmed | 7 days |
 | newsletter addresses confirmed | until unsubscribed |
-| rate-limit counters (by IP) | until their window ends |
+| rate-limit counters (by IP) | until their window ends (SQLite: removed by the daily purge; memory: within two minutes) |
 
 No ads, no tracking across sites. Cloudflare Web Analytics counts visits without cookies when its token is set. One
-cookie, `theme`, keeps the light or dark choice. The privacy page (`content/pages/privacy/`) says this to visitors:
-change both together.
+cookie, `theme`, keeps the light or dark choice; the browser keeps the liked posts (localStorage) and whether the logo
+already typed itself (sessionStorage). The privacy page (`content/pages/privacy/`) says this to visitors: change both
+together. The register, the routines (mailbox, backups, requests) and the incident plan: [privacy](privacy.md).
 
 ## Limits
 
