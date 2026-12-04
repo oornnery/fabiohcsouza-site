@@ -58,5 +58,7 @@
   --red: light-dark(#b91c1c, #f87171);  /* the like heart */
   --accent: var(--green); --accent-ui: var(--green-ui);
 }
+/* touch screens: icon buttons get a finger-sized area (44px); the icons stay the same size */
+@media (pointer: coarse) { :root { --tap: 2.75rem; } }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

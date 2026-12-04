@@ -84,39 +84,39 @@ msgstr "Use no máximo {n} caracteres."
 msgid "Use digits only, at least 8."
 msgstr "Use só números, pelo menos 8."
 
-#: app/static/assets/js/forms.js:57
+#: app/static/assets/js/forms.js:60
 msgid "Sending…"
 msgstr "Enviando…"
 
-#: app/static/assets/js/forms.js:70
+#: app/static/assets/js/forms.js:73
 msgid "Too many tries. Wait a minute and try again."
 msgstr "Muitas tentativas. Espere um minuto e tente de novo."
 
-#: app/static/assets/js/forms.js:71
+#: app/static/assets/js/forms.js:74
 msgid "Check the fields and try again."
 msgstr "Confira os campos e tente de novo."
 
-#: app/static/assets/js/forms.js:72
+#: app/static/assets/js/forms.js:75
 msgid "Something went wrong. Try again or send an e-mail."
 msgstr "Algo deu errado. Tente de novo ou mande um e-mail."
 
-#: app/static/assets/js/forms.js:75
+#: app/static/assets/js/forms.js:78
 msgid "No connection. Try again."
 msgstr "Sem conexão. Tente de novo."
 
-#: app/static/assets/js/pager.js:31
+#: app/static/assets/js/pager.js:35 app/templates/ui/search.html:11
 msgid "Nothing matches."
 msgstr "Nada encontrado."
 
-#: app/static/assets/js/pager.js:37 app/templates/ui/more.html:3
+#: app/static/assets/js/pager.js:41 app/templates/ui/more.html:3
 msgid "Show more"
 msgstr "Mostrar mais"
 
-#: app/static/assets/js/search.js:22
+#: app/static/assets/js/search.js:24
 msgid "result"
 msgstr "resultado"
 
-#: app/static/assets/js/search.js:22
+#: app/static/assets/js/search.js:24
 msgid "results"
 msgstr "resultados"
 
@@ -224,9 +224,9 @@ msgstr "Partes"
 msgid "Like this post"
 msgstr "Curtir este post"
 
-#: app/templates/blog/post.html:66 app/templates/ui/newsletter.html:6
-msgid "Subscribe"
-msgstr "Inscrever-se"
+#: app/templates/blog/post.html:66
+msgid "Subscribe →"
+msgstr "Inscrever-se →"
 
 #: app/templates/blog/post.html:70
 msgid "More posts"
@@ -414,8 +414,8 @@ msgid "RSS feed"
 msgstr "Feed RSS"
 
 #: app/templates/layout/header.html:19
-msgid "Toggle theme"
-msgstr "Alternar tema"
+msgid "Dark theme"
+msgstr "Tema escuro"
 
 #: app/templates/layout/header.html:21
 msgid "Menu"
@@ -513,6 +513,10 @@ msgstr "Enviar mensagem"
 msgid "optional"
 msgstr "opcional"
 
+#: app/templates/ui/newsletter.html:6
+msgid "Subscribe"
+msgstr "Inscrever-se"
+
 #: app/templates/ui/search.html:3
 msgid "Search posts"
 msgstr "Buscar posts"
@@ -529,7 +533,7 @@ msgstr "Buscar projetos"
 msgid "Search projects…"
 msgstr "Buscar projetos…"
 
-#: app/templates/ui/search.html:9
+#: app/templates/ui/search.html:9 app/templates/ui/search.html:11
 msgid "Clear search"
 msgstr "Limpar busca"
 

@@ -8,7 +8,7 @@
 } %}
 <div class="share {{ cls }}">
           <span class="share-label">{{ _("Share") }}</span>
-          <button type="button" class="tap share-btn" data-copy="{{ url }}" aria-label="{{ _('Copy link') }}" title="{{ _('Copy link') }}">{{ ui.icon(p, "link") }}<span class="copied" role="status">{{ _("Copied") }}</span></button>
+          <button type="button" class="tap share-btn" data-copy="{{ url }}" aria-label="{{ _('Copy link') }}" title="{{ _('Copy link') }}">{{ ui.icon(p, "link") }}<span class="copied" role="status" data-text="{{ _('Copied') }}"></span></button>
 {% for name, (href, label) in intents.items() %}
           <a class="tap share-btn" href="{{ href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ label }}" title="{{ label }}">{{ ui.icon(p, name) }}</a>
 {% endfor %}

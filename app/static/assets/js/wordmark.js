@@ -11,7 +11,7 @@ FS.on(function () {
   try { sessionStorage.setItem("fs:typed", "1"); } catch (e) { /* storage full: it types again next page */ }
   (function key() {
     el.textContent = name.slice(0, ++i);
-    if (i < name.length) setTimeout(key, 60 + Math.random() * 110);  // uneven, like a person typing
+    if (i < name.length) setTimeout(key, 25 + Math.random() * 25);  // uneven, like a person typing; ~0.6 s in all
     else root.classList.remove("typing");
   })();
 });

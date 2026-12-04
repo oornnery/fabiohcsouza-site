@@ -19,7 +19,7 @@
 .prose code { font: 400 0.875em var(--font-mono); color: var(--fg); background: var(--code-bg); padding: 0.15em 0.35em; border-radius: 0.25rem; }
 .prose pre { margin: 1.75em 0; padding: var(--space-4) var(--space-6); overflow-x: auto; background: var(--code-bg); border-radius: var(--radius); font: var(--text-xs) / 1.7 var(--font-mono); color: var(--text); }
 .prose pre code { background: none; padding: 0; font: inherit; color: inherit; }
-.prose img.avatar { float: left; width: 3lh; height: 3lh; margin: 0.35em var(--space-6) var(--space-2) 0; border-radius: 50%; background: var(--code-bg); }
+.prose img.avatar { float: left; width: 3lh; height: 3lh; margin: 0.35em var(--space-6) var(--space-2) 0; border-radius: 50%; background: var(--code-bg); outline: 1px solid light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1)); outline-offset: -1px; }
 .prose img.avatar + .lead { display: flow-root; min-height: calc(3lh + 0.35em); }   /* the text after the lead starts below the photo */
 .lang-note { margin: var(--space-4) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--blue-ui); color: var(--muted); font: var(--text-sm) / var(--leading-snug) var(--font-sans); }
 
@@ -29,4 +29,8 @@
 .prose th { color: var(--fg); font: 500 var(--text-xs) var(--font-mono); }
 .prose .ta-right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }  /* numbers never break mid-value */
 .prose .ta-center { text-align: center; }
-.prose table { display: block; overflow-x: auto; }
+.prose .table-wrap { margin: 1.75em 0; overflow-x: auto; }   /* the wrapper scrolls, the table stays a table */
+.prose .table-wrap table { margin: 0; }
+/* code or a table cut by the screen edge: the edge fades while there is more to scroll (post.js sets .scrolls) */
+.prose .scrolls { mask-image: linear-gradient(to right, #000 85%, transparent); }
+.prose .scrolls.at-end { mask-image: none; }

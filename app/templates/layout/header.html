@@ -15,8 +15,8 @@
 {% set codes = html_langs | list %}
 {% set other = codes[(codes.index(p.lang) + 1) % codes | length] %}
 {% set view = {"en": "View in English", "pt": "Ver em português"}[other] %}
-      <a class="tap lang-toggle" href="{{ p.url(p.path, lang=other) }}" hreflang="{{ html_langs[other] }}" lang="{{ html_langs[other] }}" aria-label="{{ view }}" title="{{ view }}">{{ ui.icon(p, "languages") }}<span>{{ p.lang | upper }}</span></a>
-      <button class="tap theme-toggle" type="button" aria-label="{{ _('Toggle theme') }}" title="{{ _('Toggle theme') }}">{{ ui.icon(p, "moon") }}</button>
+      <a class="tap lang-toggle" href="{{ p.url(p.path, lang=other) }}" hreflang="{{ html_langs[other] }}" lang="{{ html_langs[other] }}" title="{{ view }}">{{ ui.icon(p, "languages") }}<span>{{ other | upper }}</span><span class="sr-only"> · {{ view }}</span></a>
+      <button class="tap theme-toggle" type="button" aria-pressed="false" aria-label="{{ _('Dark theme') }}" title="{{ _('Dark theme') }}">{{ ui.icon(p, "moon") }}</button>
     </div>
     <button class="tap menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{{ _('Menu') }}" title="{{ _('Menu') }}">{{ ui.icon(p, "menu") }}{{ ui.icon(p, "x") }}</button>
   </header>

@@ -7,6 +7,6 @@
       <input id="search-{{ what }}" type="search" data-search placeholder="{{ placeholder }}" autocomplete="off" spellcheck="false" maxlength="200" enterkeyhint="search">
       <span class="search-count" data-search-count aria-live="polite"></span>
       <button class="search-clear" type="button" data-search-clear aria-label="{{ _('Clear search') }}" title="{{ _('Clear search') }}" hidden>{{ ui.icon(p, "x") }}</button>
-      <kbd aria-hidden="true">/</kbd>
     </div>
+    <p class="empty" data-search-empty hidden>{{ _("Nothing matches.") }} <button class="link-button" type="button" data-search-reset>{{ _("Clear search") }}</button></p>
 {%- endmacro %}

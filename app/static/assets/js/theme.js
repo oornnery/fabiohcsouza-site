@@ -10,13 +10,16 @@ FS.on(function () {
     document.cookie = "theme=" + theme + "; Path=/; Max-Age=31536000; SameSite=Lax" +
       (parent.indexOf(".") > 0 ? "; Domain=" + parent : "") + (location.protocol === "https:" ? "; Secure" : "");
   }
+  function dark() { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  // a toggle button: "Dark theme", pressed or not
   document.querySelectorAll(".theme-toggle").forEach(function (btn) {
     btn.innerHTML = FS.icon("moon").replace('class="icon"', 'class="icon moon"') + FS.icon("sun").replace('class="icon"', 'class="icon sun"');
+    btn.setAttribute("aria-pressed", String(dark()));
     btn.addEventListener("click", function () {
-      var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-      var next = dark ? "light" : "dark";
+      var next = dark() ? "light" : "dark";
       window.setTheme(next);
       save(next);
+      btn.setAttribute("aria-pressed", String(next === "dark"));
     });
   });
 });

@@ -31,11 +31,19 @@ FS.on(function () {
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.hidden = !navigator.clipboard;  // http:// on a LAN address: no clipboard API, no button
     b.addEventListener("click", function () {
+      var note = b.querySelector(".copied");
       navigator.clipboard.writeText(b.dataset.copy).then(function () {
         b.classList.add("done");
-        setTimeout(function () { b.classList.remove("done"); }, 1600);
+        note.textContent = note.dataset.text;  // a status region announces new text, not text that was already there
+        setTimeout(function () { b.classList.remove("done"); note.textContent = ""; }, 1600);
       });
     });
+  });
+
+  // code and tables wider than the screen: the cut edge fades until the end is scrolled into view (prose.css)
+  document.querySelectorAll(".prose pre, .prose .table-wrap").forEach(function (el) {
+    function edge() { el.classList.toggle("at-end", el.scrollLeft + el.clientWidth >= el.scrollWidth - 2); }
+    if (el.scrollWidth > el.clientWidth + 2) { el.classList.add("scrolls"); el.addEventListener("scroll", edge, { passive: true }); edge(); }
   });
 
   var links = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));

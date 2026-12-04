@@ -44,7 +44,10 @@ FS.on(function () {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var hp = form.querySelector("[name=website]");
-      if (hp && hp.value) { form.classList.add("done"); return; }
+      var thanks = form.querySelector(".thanks");
+      // the form hides and the message shows: focus goes to it, so the button that had it doesn't drop it on <body>
+      var finish = function () { form.classList.add("done"); if (thanks) thanks.focus(); };
+      if (hp && hp.value) { finish(); return; }
       var say = function (t) { if (status) status.textContent = t; };
       var ok = fields.map(check).every(Boolean);
       if (!ok) {
@@ -64,7 +67,7 @@ FS.on(function () {
         body: JSON.stringify(data),
         credentials: "same-origin",
       }).then(function (res) {
-        if (res.ok) { form.classList.add("done"); return; }
+        if (res.ok) { finish(); return; }
         button.disabled = false;
         if (res.status === 403 && window.turnstile) window.turnstile.reset(); // a token works once: get a new one
         if (res.status === 429) say(FS.t("Too many tries. Wait a minute and try again."));
