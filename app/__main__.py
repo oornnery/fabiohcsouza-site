@@ -5,6 +5,8 @@
     leads [--last N]            the latest contact messages
     stats                       how many contact messages, and whether e-mail is on
     subscribers                 how many newsletter subscribers
+    export <email>              everything kept about an address, as JSON (a person asked for their data)
+    forget <email>              delete everything kept about an address (a person asked to be deleted)
     send-post <slug> [--send]   e-mail a published post to the subscribers (a dry run without --send)
     projects-dates              set each project's `updated` to the date of its last commit on GitHub
     i18n                        collect the strings to translate into app/locales/*/messages.po
@@ -14,6 +16,7 @@
 import argparse
 import asyncio
 import contextlib
+import json
 import os
 import sys
 import tempfile
@@ -64,6 +67,20 @@ def stats(settings: Settings, _args: argparse.Namespace, engine: Engine) -> int:
     with Session(engine) as s:
         print(f"leads        {crud.count_leads(s)}")
     print(f"e-mail       {settings.mail_provider or 'off (only logged)'}")
+    return 0
+
+
+# ---- a person's own data (LGPD): each site has its own database, so run these on both containers
+
+def export(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int:
+    with Session(engine) as s:
+        print(json.dumps(crud.person(s, args.email), ensure_ascii=False, indent=2))
+    return 0
+
+
+def forget(_settings: Settings, args: argparse.Namespace, engine: Engine) -> int:
+    with Session(engine) as s:
+        print(f"{crud.forget(s, args.email)} rows removed")
     return 0
 
 
@@ -185,6 +202,8 @@ COMMANDS: dict[str, tuple[Callable[..., int], bool, list[tuple[tuple, dict]]]] =
     "leads": (leads, True, [(("--last",), {"type": int, "default": 20})]),
     "stats": (stats, True, []),
     "subscribers": (subscribers, True, []),
+    "export": (export, True, [(("email",), {})]),
+    "forget": (forget, True, [(("email",), {})]),
     "send-post": (send_post, True, [(("slug",), {}), (("--send",), {"action": "store_true"})]),
     "projects-dates": (projects_dates, False, []),
     "i18n": (i18n, False, []),

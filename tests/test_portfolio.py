@@ -106,3 +106,29 @@ def test_projects_newest_first_with_their_own_page(portfolio):
     text = "---\ntitle: x\nupdated: 2020-01-01\n---\n\nbody\n"
     assert set_updated(text, "2026-11-21") == "---\ntitle: x\nupdated: 2026-11-21\n---\n\nbody\n"
     assert "updated: 2026-11-21\n---\n" in set_updated("---\ntitle: x\n---\n", "2026-11-21")
+
+
+def test_export_then_forget_a_person(engine, settings, capsys):
+    import json
+    from argparse import Namespace
+
+    from app.__main__ import export, forget
+    from app.models import Delivery, Subscriber
+
+    with Session(engine) as s:  # stored as the forms store them: lowercase
+        s.add(Lead(**{**GOOD, "email": "ana@example.com"}))
+        s.add(Lead(**{**GOOD, "email": "other@x.dev"}))
+        s.add(sub := Subscriber(email="ana@example.com", confirmed_at="2026-01-01T00:00:00Z"))
+        s.flush()
+        s.add(Delivery(slug="a-post", subscriber_id=sub.id or 0))
+        s.commit()
+    me = Namespace(email=" Ana@Example.com")  # as typed in a request: case and spaces don't matter
+    export(settings, me, engine)
+    data = json.loads(capsys.readouterr().out)
+    assert [x["subject"] for x in data["contact"]] == [GOOD["subject"]] and len(data["newsletter"]) == 1
+    assert [x["slug"] for x in data["posts_sent"]] == ["a-post"]
+    forget(settings, me, engine)
+    assert capsys.readouterr().out == "2 rows removed\n"
+    with Session(engine) as s:
+        assert [x.email for x in s.exec(select(Lead))] == ["other@x.dev"]
+        assert not s.exec(select(Subscriber)).all() and not s.exec(select(Delivery)).all()
