@@ -6,10 +6,10 @@ FS.on(function () {
   "use strict";
   function msg(el) {
     var v = el.validity;
-    if (v.valueMissing) return FS.t("Required.");
+    if (v.valueMissing) return FS.t("Fill in this field.");
     if (v.typeMismatch) return FS.t("Enter a valid email.");
-    if (v.tooShort) return FS.t("A bit more, please.");
-    if (v.tooLong) return FS.t("Too long.");
+    if (v.tooShort) return FS.t("Write at least {n} characters.").replace("{n}", el.minLength);
+    if (v.tooLong) return FS.t("Use at most {n} characters.").replace("{n}", el.maxLength);
     if (v.patternMismatch) return FS.t("Use digits only, at least 8.");
     return "";
   }

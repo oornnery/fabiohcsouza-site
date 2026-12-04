@@ -4,7 +4,7 @@
     No inline script or style: the CSP only allows files from 'self' (JSON-LD is data, not script). -#}
 {% set page_title = title | default("") %}
 {% set langs = langs | default(none) %}
-{% set page_desc = description | default(me.role[p.lang] ~ ". " ~ _("SIP, SBCs, BGP, automation and software.") if p.site == "portfolio" else _("Fabio Souza's blog: VoIP, networks, automation, development and AI.")) %}
+{% set page_desc = description | default(_("%(role)s in %(city)s. I work with SBCs, SIP trunks and BGP at %(company)s and build systems in Python.", role=me.role[p.lang], city=me.city, company=me.company.split(" (")[0]) if p.site == "portfolio" else _("Fabio Souza's blog: VoIP, networks, automation, development and AI.")) %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 {#- search results cut titles around 60 chars: the site suffix only goes in when it fits -#}

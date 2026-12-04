@@ -13,8 +13,8 @@ justifications, without opening the browser.
 
 ## Commands
 
-- `ponto status` shows the timesheet for a period. Times still waiting for approval are marked, so they don't pass
-  for real punches.
+- `ponto status` shows the timesheet for a period. Times still waiting for approval are marked, so they aren't
+  mistaken for approved punches.
 - `ponto adjust` fills the days that need an adjustment. With `--dry-run` it shows the plan first; weekends,
   holidays, days off and days with a pending request are skipped.
 - `ponto justify` lists the reasons and files a justification for a day.

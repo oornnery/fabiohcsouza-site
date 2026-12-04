@@ -4,11 +4,10 @@
 {% set jsonld = schema.projects(p, c, title) %}
 {% block main %}
     <h1>{{ _("Projects") }}</h1>
-    <p class="lead">{{ _("Projects from work and open source.") }}</p>
 {{ ui.search(p, "projects") }}
 {% for gid, gtitle, note, items in [
-  ("work", _("Work"), _("Professional projects: at work and for clients."), c.work),
-  ("open-source", _("Open Source"), _("Personal projects."), c.open_source)] %}
+  ("work", _("Work"), _("Built at my job and for clients; the code isn't public."), c.work),
+  ("open-source", _("Open source"), _("Code on GitHub."), c.open_source)] %}
     <section aria-labelledby="{{ gid }}">
       <h2 id="{{ gid }}"><a href="#{{ gid }}">{{ gtitle }}</a></h2>
       <p class="muted section-note">{{ note }}</p>

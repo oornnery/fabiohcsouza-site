@@ -6,7 +6,7 @@ summary: Centraliza os BAs de interconexão da ABR Telecom, ligados ao Jira, com
 BA (Boletim de Anormalidade) é como as operadoras registram uma falha na interconexão entre as redes delas, pelo
 [sistema da ABR Telecom](https://www.abrtelecom.com.br/servicos/outras-solucoes/ba%27s-de-interconexao). Criei este sistema para tratar esses boletins.
 
-Ele fica sincronizado com a ABR pelo web service SOAP. Os BAs são abertos, alterados e encerrados pela plataforma,
+Ele fica sincronizado com a ABR pelo web service SOAP. Os BAs são abertos, alterados e encerrados pelo sistema,
 com predefinições e modelos de mensagem que preenchem o texto. Cada BA recebido abre um chamado no Jira; os dois ficam
 ligados e compartilham os comentários.
 

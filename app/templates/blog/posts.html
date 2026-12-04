@@ -4,7 +4,6 @@
 {% set jsonld = schema.posts(p, title) %}
 {% block main %}
     <h1>{{ _("Posts") }}</h1>
-    <p class="lead">{{ _("Every post.") }}</p>
 {{ ui.search(p, "posts") }}
     <p class="archive-note" hidden>{{ _("Showing") }} <strong data-archive-label></strong> · <a href="{{ p.url('/posts') }}">{{ _("show all") }}</a></p>
     <div data-pager data-page-size="8">

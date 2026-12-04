@@ -8,7 +8,7 @@ repo: https://github.com/oornnery/icmpx
 updated: 2025-10-15
 ---
 
-A Python library for ping and traceroute over raw sockets, built from parts instead of wrapping the system tools.
+A Python library for ping and traceroute over raw sockets. It builds and reads the ICMP packets itself instead of calling the system's ping and traceroute.
 
 ![The ping view of the terminal UI](assets/ping-tui.png)
 

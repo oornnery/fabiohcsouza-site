@@ -7,7 +7,7 @@ Meu ambiente com Arch Linux no WSL, pronto para voltar ao Arch num desktop. Todo
 
 ## Como funciona
 
-Uma máquina nova é uma linha: clonar o repositório e rodar o `bootstrap`, que instala o git e o GNU Stow e aplica o
+Para preparar uma máquina nova basta uma linha: clonar o repositório e rodar o `bootstrap`, que instala o git e o GNU Stow e aplica o
 arquivo da máquina. Cada pasta em `home/` é um pacote de configuração ligado no `$HOME` pelo Stow, e cada máquina tem
 um arquivo com as ferramentas, os pacotes de configuração e as pastas dela.
 

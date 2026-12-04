@@ -63,20 +63,22 @@ msgid "Fewer tags"
 msgstr "Menos tags"
 
 #: app/static/assets/js/forms.js:9
-msgid "Required."
-msgstr "Obrigatório."
+msgid "Fill in this field."
+msgstr "Preencha este campo."
 
 #: app/static/assets/js/forms.js:10
 msgid "Enter a valid email."
 msgstr "Informe um e-mail válido."
 
 #: app/static/assets/js/forms.js:11
-msgid "A bit more, please."
-msgstr "Escreva um pouco mais."
+#, python-brace-format
+msgid "Write at least {n} characters."
+msgstr "Escreva pelo menos {n} caracteres."
 
 #: app/static/assets/js/forms.js:12
-msgid "Too long."
-msgstr "Muito longo."
+#, python-brace-format
+msgid "Use at most {n} characters."
+msgstr "Use no máximo {n} caracteres."
 
 #: app/static/assets/js/forms.js:13
 msgid "Use digits only, at least 8."
@@ -144,8 +146,8 @@ msgid "Get new posts by e-mail."
 msgstr "Receba novos posts por e-mail."
 
 #: app/templates/blog/newsletter.html:13 app/templates/ui/newsletter.html:7
-msgid "Almost there. Open the link in the e-mail just sent to confirm."
-msgstr "Quase lá. Abra o link do e-mail enviado para confirmar."
+msgid "Open the link in the e-mail I just sent to confirm your subscription."
+msgstr "Abra o link no e-mail que acabei de mandar para confirmar a inscrição."
 
 #: app/templates/blog/newsletter.html:16
 #, python-format
@@ -182,7 +184,7 @@ msgstr "Este link não funciona. Ele pode estar incompleto, ou o endereço já f
 
 #: app/templates/blog/newsletter.html:28
 msgid "Subscribe again"
-msgstr "Inscrever de novo"
+msgstr "Inscrever-se de novo"
 
 #: app/templates/blog/post.html:15
 #, python-format
@@ -223,8 +225,8 @@ msgid "Like this post"
 msgstr "Curtir este post"
 
 #: app/templates/blog/post.html:66 app/templates/ui/newsletter.html:6
-msgid "Subscribe →"
-msgstr "Inscrever →"
+msgid "Subscribe"
+msgstr "Inscrever-se"
 
 #: app/templates/blog/post.html:70
 msgid "More posts"
@@ -242,15 +244,11 @@ msgstr "próximo →"
 msgid "Every post on the blog: VoIP, networks, automation, development and AI."
 msgstr "Todos os posts do blog: VoIP, redes, automação, desenvolvimento e IA."
 
-#: app/templates/blog/posts.html:7
-msgid "Every post."
-msgstr "Todos os posts."
-
-#: app/templates/blog/posts.html:9
+#: app/templates/blog/posts.html:8
 msgid "Showing"
 msgstr "Mostrando"
 
-#: app/templates/blog/posts.html:9
+#: app/templates/blog/posts.html:8
 msgid "show all"
 msgstr "mostrar tudo"
 
@@ -263,19 +261,15 @@ msgstr "Posts sobre %(tag)s."
 msgid "Posts by topic: VoIP, networks, automation, development and AI."
 msgstr "Os posts por assunto: VoIP, redes, automação, desenvolvimento e IA."
 
-#: app/templates/blog/tags.html:13
-msgid "Posts by topic."
-msgstr "Os posts por assunto."
-
-#: app/templates/blog/tags.html:15
+#: app/templates/blog/tags.html:17
 msgid "Filter by tag"
 msgstr "Filtrar por tag"
 
-#: app/templates/blog/tags.html:16
+#: app/templates/blog/tags.html:18
 msgid "all"
 msgstr "todos"
 
-#: app/templates/blog/tags.html:21
+#: app/templates/blog/tags.html:23
 msgid "All tags"
 msgstr "Todas as tags"
 
@@ -395,7 +389,7 @@ msgstr "Pular para o conteúdo"
 
 #: app/templates/layout/footer.html:16 app/templates/layout/footer.html:17
 msgid "Elsewhere"
-msgstr "Na rede"
+msgstr "Em outros lugares"
 
 #: app/templates/layout/footer.html:20 app/templates/ui/contact.html:6
 #: app/templates/ui/links.html:4 app/templates/ui/newsletter.html:4
@@ -403,8 +397,9 @@ msgid "Email"
 msgstr "E-mail"
 
 #: app/templates/layout/head.html:7
-msgid "SIP, SBCs, BGP, automation and software."
-msgstr "SIP, SBCs, BGP, automação e software."
+#, python-format
+msgid "%(role)s in %(city)s. I work with SBCs, SIP trunks and BGP at %(company)s and build systems in Python."
+msgstr "%(role)s em %(city)s. Trabalho com SBCs, troncos SIP e BGP na %(company)s e desenvolvo sistemas em Python."
 
 #: app/templates/layout/head.html:7
 msgid "Fabio Souza's blog: VoIP, networks, automation, development and AI."
@@ -432,21 +427,21 @@ msgid "Tell me what you need."
 msgstr "Conte o que você precisa."
 
 #: app/templates/portfolio/contact.html:11 app/templates/ui/contact.html:12
-msgid "Message received. You can also reach me through the other contacts on this page."
-msgstr "Mensagem recebida. Você também pode falar comigo pelos outros contatos desta página."
+msgid "Message received. I'll reply to the e-mail you gave."
+msgstr "Mensagem recebida. Respondo no e-mail que você informou."
 
 #: app/templates/portfolio/contact.html:13
 msgid "Or reach me directly:"
 msgstr "Ou fale comigo direto:"
 
 #: app/templates/portfolio/home.html:12 app/templates/portfolio/project.html:10
-#: app/templates/portfolio/projects.html:10
+#: app/templates/portfolio/projects.html:9
 msgid "Work"
 msgstr "Trabalho"
 
 #: app/templates/portfolio/home.html:14 app/templates/portfolio/project.html:10
-#: app/templates/portfolio/projects.html:11
-msgid "Open Source"
+#: app/templates/portfolio/projects.html:10
+msgid "Open source"
 msgstr "Código aberto"
 
 #: app/templates/portfolio/project.html:21 app/templates/ui/item.html:13
@@ -465,17 +460,13 @@ msgstr "post"
 msgid "Projects by Fabio Souza: open source code and internal work on SIP, voice networks, automation and web apps."
 msgstr "Projetos de Fabio Souza: código aberto e trabalhos internos com SIP, redes de voz, automação e aplicações web."
 
-#: app/templates/portfolio/projects.html:7
-msgid "Projects from work and open source."
-msgstr "Projetos do trabalho e de código aberto."
+#: app/templates/portfolio/projects.html:9
+msgid "Built at my job and for clients; the code isn't public."
+msgstr "Feitos no meu trabalho e para clientes; o código não é público."
 
 #: app/templates/portfolio/projects.html:10
-msgid "Professional projects: at work and for clients."
-msgstr "Projetos profissionais: no trabalho e para clientes."
-
-#: app/templates/portfolio/projects.html:11
-msgid "Personal projects."
-msgstr "Projetos pessoais."
+msgid "Code on GitHub."
+msgstr "Código no GitHub."
 
 #: app/templates/ui/contact.html:4
 msgid "Subject"
@@ -515,8 +506,8 @@ msgid "I keep your message for 2 years to answer it. Details: <a href=\"%(privac
 msgstr "Guardo a sua mensagem por 2 anos para responder. Detalhes: <a href=\"%(privacy)s\">privacidade</a>."
 
 #: app/templates/ui/contact.html:11
-msgid "Send message →"
-msgstr "Enviar mensagem →"
+msgid "Send message"
+msgstr "Enviar mensagem"
 
 #: app/templates/ui/field.html:3
 msgid "optional"

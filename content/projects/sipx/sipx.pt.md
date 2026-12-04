@@ -3,7 +3,7 @@ title: sipx
 summary: Biblioteca SIP assíncrona em Python, no estilo do httpx.
 ---
 
-O `sipx` manda SIP pelo Python do jeito que o httpx manda HTTP: um cliente assíncrono, um objeto de configuração e
+O `sipx` manda SIP com Python do jeito que o httpx manda HTTP: um cliente assíncrono, um objeto de configuração e
 autenticação Digest opcional. Não tem dependências e usa Python 3.14.
 
 ```python

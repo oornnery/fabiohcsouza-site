@@ -8,7 +8,7 @@
 {{ ui.field(p, "message", _("Message"), full=True, minlength=10, maxlength=5000, rows=6) }}
 {{ ui.guards(p) }}
       <p class="muted full form-note">{% trans privacy=p.url("/privacy", site="portfolio") %}I keep your message for 2 years to answer it. Details: <a href="{{ privacy }}">privacy</a>.{% endtrans %}</p>
-      <div class="full form-foot"><button type="submit">{{ _("Send message →") }}</button><span class="form-status" role="status" aria-live="polite"></span></div>
-      <p class="thanks full" role="status">{{ _("Message received. You can also reach me through the other contacts on this page.") }}</p>
+      <div class="full form-foot"><button type="submit">{{ _("Send message") }}</button><span class="form-status" role="status" aria-live="polite"></span></div>
+      <p class="thanks full" role="status">{{ _("Message received. I'll reply to the e-mail you gave.") }}</p>
     </form>
 {%- endmacro %}

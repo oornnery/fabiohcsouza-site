@@ -61,7 +61,7 @@
 
 /* ---------- lists: tags, timeline, archive ---------- */
 .prose .tag-cloud { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-2) 0 0; font: var(--text-xs) / 1.6 var(--font-mono); }
-.prose .tag-cloud a, .prose .tag-cloud span { padding: 0.2em 0; color: var(--muted); font-weight: 400; text-decoration: none; }
+.prose .tag-cloud a { padding: 0.2em 0; color: var(--muted); font-weight: 400; text-decoration: none; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-6) 0 0; font: var(--text-xs) var(--font-mono); }
 .filters a, .filters button { padding: 0.35em 0; background: none; border: 0; cursor: pointer; color: var(--muted); font: inherit; text-decoration: none; text-underline-offset: 5px; }

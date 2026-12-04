@@ -15,7 +15,7 @@ socials:
   whatsapp: https://wa.me/5511998407736
 city: São Paulo        # structured data (schema.org) and the footer
 country: BR
-knows_about:            # schema.org structured data and the #tags closing the About text: the specific things, no generic ones
+knows_about:            # schema.org structured data (knowsAbout): the specific things, no generic ones
   - SIP
   - VoIP
   - SIP trunking
