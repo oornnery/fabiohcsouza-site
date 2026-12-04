@@ -187,3 +187,15 @@ def test_maintenance_blocks_pages_and_forms(tmp_path):
     assert c.get("/contact").status_code == 503
     assert c.post("/api/contact", json=GOOD, headers={"Origin": P_ORIGIN}).status_code == 503
     assert c.get("/healthz").status_code == 200
+
+
+def test_rate_limiter_forgets_idle_ips():
+    import time
+
+    from app.core.security import MemoryLimiter
+
+    limiter = MemoryLimiter(limit=5, window=0.01)
+    assert limiter.hit("203.0.113.1")
+    time.sleep(0.03)
+    assert limiter.hit("203.0.113.2")
+    assert list(limiter._hits) == ["203.0.113.2"]  # the privacy page says IPs go within a day: here, two windows
