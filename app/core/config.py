@@ -42,7 +42,8 @@ class Settings(BaseSettings):
     blog_url: str = "http://blog.localhost:8000"
 
     # Header with the visitor IP set by the proxy in front (Cloudflare: cf-connecting-ip). Empty = socket address.
-    # Only trust it when nothing reaches the app except through that proxy.
+    # Only trust it when nothing reaches the app except through that proxy. Production requires it: behind the tunnel
+    # the socket address is the tunnel's, and the rate limits would count every visitor as one.
     client_ip_header: str = ""
 
     # E-mail over SMTP (the mail server's submission port). No host = e-mails are only logged (development, tests).
@@ -111,6 +112,8 @@ class Settings(BaseSettings):
         if not self.production:
             return self
         problems = [f"{n.upper()} must be https" for n in ("portfolio_url", "blog_url") if not getattr(self, n).startswith("https://")]
+        if not self.client_ip_header:
+            problems.append("set CLIENT_IP_HEADER (cf-connecting-ip): without it every visitor shares one rate limit")
         if not self.mail_provider:
             problems.append("set SMTP_HOST: forms send e-mail")
         if bool(self.smtp_user) != bool(self.smtp_password):
