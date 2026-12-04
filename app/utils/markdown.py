@@ -53,6 +53,15 @@ class _Markdown(MarkdownIt):
         return _validate_link(url)
 
 
+def _table_open(renderer, tokens, idx, options, env) -> str:  # noqa: ANN001
+    """A wide table scrolls inside a wrapper: `display: block` on the table itself would drop its table semantics."""
+    return '<div class="table-wrap">' + renderer.renderToken(tokens, idx, options, env)
+
+
+def _table_close(renderer, tokens, idx, options, env) -> str:  # noqa: ANN001
+    return renderer.renderToken(tokens, idx, options, env) + "</div>"
+
+
 def _md() -> MarkdownIt:
     md = _Markdown("commonmark", {"html": False, "linkify": False, "typographer": True, "highlight": _highlight})
     md.enable("table").enable("strikethrough").use(footnote_plugin)
@@ -122,6 +131,8 @@ def _md() -> MarkdownIt:
             tok.attrSet("class", "ta-" + style.split(":", 1)[1].strip().rstrip(";"))
         return renderer.renderToken(tokens, idx, options, env)
 
+    md.add_render_rule("table_open", _table_open)
+    md.add_render_rule("table_close", _table_close)
     md.add_render_rule("th_open", cell_open)
     md.add_render_rule("td_open", cell_open)
     return md

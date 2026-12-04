@@ -99,12 +99,15 @@ def test_insecure_production_config_refused():
 def test_production_config_accepted():
     def prod(**more: str) -> Settings:
         return Settings.model_validate({"environment": "production", "portfolio_url": "https://x.dev", "blog_url": "https://blog.x.dev",
-                                        "smtp_host": "mail.x.dev", "email_from": "Me <me@x.dev>", "owner_email": "me@x.dev", **more})
+                                        "smtp_host": "mail.x.dev", "email_from": "Me <me@x.dev>", "owner_email": "me@x.dev",
+                                        "client_ip_header": "cf-connecting-ip", **more})
 
     assert prod(site="portfolio").mail_provider == "smtp"  # the portfolio needs no SECRET_KEY
     with pytest.raises(ValueError, match="SECRET_KEY"):
         prod(site="blog")
     assert prod(secret_key="k" * 32).sites == ("portfolio", "blog")
+    with pytest.raises(ValueError, match="CLIENT_IP_HEADER"):  # behind the tunnel every visitor would be one IP
+        prod(site="portfolio", client_ip_header="")
 
 
 def test_one_site_per_process(settings):
@@ -184,3 +187,15 @@ def test_maintenance_blocks_pages_and_forms(tmp_path):
     assert c.get("/contact").status_code == 503
     assert c.post("/api/contact", json=GOOD, headers={"Origin": P_ORIGIN}).status_code == 503
     assert c.get("/healthz").status_code == 200
+
+
+def test_rate_limiter_forgets_idle_ips():
+    import time
+
+    from app.core.security import MemoryLimiter
+
+    limiter = MemoryLimiter(limit=5, window=0.01)
+    assert limiter.hit("203.0.113.1")
+    time.sleep(0.03)
+    assert limiter.hit("203.0.113.2")
+    assert list(limiter._hits) == ["203.0.113.2"]  # the privacy page says IPs go within a day: here, two windows

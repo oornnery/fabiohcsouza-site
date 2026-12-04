@@ -10,7 +10,7 @@
 {% if state in ("form", "sent") %}
     <p class="lead">{{ _("Get new posts by e-mail.") }}</p>
 {% if state == "sent" %}
-    <p class="thanks shown" role="status">{{ _("Almost there. Open the link in the e-mail just sent to confirm.") }}</p>
+    <p class="thanks shown" role="status">{{ _("Open the link in the e-mail I just sent to confirm your subscription.") }}</p>
 {% endif %}
 {{ ui.newsletter(p) }}
     <p class="muted">{% trans rss=p.url("/rss.xml"), privacy=p.url("/privacy", site="portfolio") %}You confirm by e-mail first, and every e-mail has a link to unsubscribe. Prefer a feed reader? Use the <a href="{{ rss }}">RSS feed</a>. What is kept: <a href="{{ privacy }}">privacy</a>.{% endtrans %}</p>

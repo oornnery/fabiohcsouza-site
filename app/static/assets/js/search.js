@@ -1,6 +1,7 @@
 /* Client-side search over [data-item] rows (title, summary, tags), accent- and case-insensitive.
-   Every word must match. "/" focuses the field, Escape or the × button clears it; a live count says how many rows match. ?q=#tag pre-fills it, and tag links
-   pointing at this same page fill it instead of reloading. */
+   Every word must match. Escape or the × button clears it; a live count says how many rows match, and when nothing
+   does, one message under the field offers to clear it. ?q=#tag pre-fills it, and tag links pointing at this same
+   page fill it instead of reloading. No one-key shortcut: it would fire for speech and keyboard users (WCAG 2.1.4). */
 FS.on(function () {
   "use strict";
   var input = document.querySelector("[data-search]");
@@ -10,6 +11,7 @@ FS.on(function () {
   var box = input.closest(".search");
   var clear = box.querySelector("[data-search-clear]");
   var count = box.querySelector("[data-search-count]");
+  var empty = document.querySelector("[data-search-empty]");
 
   function run(q) {
     input.value = q;
@@ -20,11 +22,13 @@ FS.on(function () {
     FS.resetPagers();
     var n = rows.filter(function (pair) { return !pair[0].hasAttribute("data-miss") && !pair[0].hasAttribute("data-out"); }).length;
     count.textContent = terms.length ? n + " " + (n === 1 ? FS.t("result") : FS.t("results")) : "";
+    if (empty) empty.hidden = !terms.length || n > 0;
     clear.hidden = !q;
     box.classList.toggle("has-value", !!q);
   }
 
   clear.addEventListener("click", function () { run(""); input.focus(); });
+  if (empty) empty.querySelector("[data-search-reset]").addEventListener("click", function () { run(""); input.focus(); });
   box.addEventListener("click", function (e) { if (!e.target.closest("button")) input.focus(); });
 
   input.addEventListener("input", function () { run(input.value); });
@@ -38,12 +42,10 @@ FS.on(function () {
     e.preventDefault();
     run(url.searchParams.get("q"));
     history.replaceState(null, "", url.search);
-    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    input.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
   });
 
   document.addEventListener("keydown", function (e) {
-    var tag = (document.activeElement || {}).tagName || "";
-    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) { e.preventDefault(); input.focus(); }
     if (e.key === "Escape" && document.activeElement === input) { run(""); input.blur(); }
   });
 });

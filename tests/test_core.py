@@ -118,3 +118,10 @@ async def test_smtp_message(settings, monkeypatch):
     monkeypatch.setattr(Server, "send_message", refuse)
     with pytest.raises(mail.ProviderError, match="smtp failed"):
         await mail.send_email(smtp, "a@b.dev", "Hi", "text")
+
+
+def test_tables_scroll_inside_a_wrapper():
+    from app.utils import markdown
+
+    html = markdown.render("| a | b |\n|---|--:|\n| 1 | 2 |").html
+    assert html.startswith('<div class="table-wrap"><table>') and html.rstrip().endswith("</table>\n</div>")

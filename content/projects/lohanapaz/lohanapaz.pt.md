@@ -3,8 +3,8 @@ title: Site da Lohana Paz
 summary: Landing page que apresenta o trabalho da publicitária Lohana Paz e leva clientes para o WhatsApp. Astro estático na Cloudflare.
 ---
 
-O site da Lohana Paz, publicitária: uma página em português com quem ela é, os serviços, os trabalhos, como um
-projeto acontece e um jeito de falar com ela pelo WhatsApp.
+O site da Lohana Paz, publicitária: uma página em português com quem ela é, os serviços, os trabalhos, como funciona
+um projeto com ela e um jeito de falar com ela pelo WhatsApp.
 
 ![A página inicial](assets/home.png)
 

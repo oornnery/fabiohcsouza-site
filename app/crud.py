@@ -118,6 +118,27 @@ def record_delivery(session: Session, slug: str, sub: Subscriber) -> None:
     session.commit()
 
 
+# ---- a person's own data (LGPD requests): `python -m app export|forget <email>`
+
+def person(session: Session, email: str) -> dict[str, list[dict]]:
+    """Everything kept about an address: its contact messages and its newsletter subscription."""
+    email = email.strip().lower()
+    leads = session.exec(select(Lead).where(Lead.email == email)).all()
+    subs = session.exec(select(Subscriber).where(Subscriber.email == email)).all()
+    sent = session.exec(select(Delivery).where(col(Delivery.subscriber_id).in_([s.id for s in subs]))).all()
+    return {"contact": [x.model_dump() for x in leads], "newsletter": [x.model_dump() for x in subs],
+            "posts_sent": [x.model_dump() for x in sent]}
+
+
+def forget(session: Session, email: str) -> int:
+    """Deletes everything kept about an address; returns how many rows went (deliveries go with the subscriber)."""
+    email = email.strip().lower()
+    n = session.exec(delete(Lead).where(col(Lead.email) == email)).rowcount  # type: ignore[call-overload]
+    n += session.exec(delete(Subscriber).where(col(Subscriber.email) == email)).rowcount  # type: ignore[call-overload]
+    session.commit()
+    return n
+
+
 # ---- data retention (LGPD): at start, once a day, and with `python -m app purge`
 
 def purge(engine: Engine, sites: tuple[str, ...]) -> int:

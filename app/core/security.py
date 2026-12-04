@@ -57,14 +57,21 @@ def client_key(ip: str) -> str:
 
 
 class MemoryLimiter:
+    """Sliding-window counters in memory. Keys idle for a whole window are dropped at the next sweep (once a window),
+    so an IP leaves memory within two windows of its last request."""
+
     def __init__(self, limit: int, window: float = 60.0, max_keys: int = 50_000):
         self.limit, self.window, self.max_keys = limit, window, max_keys
         self._hits: dict[str, deque[float]] = {}
+        self._swept = time.monotonic()
         self._lock = threading.Lock()
 
     def hit(self, key: str) -> bool:
         now = time.monotonic()
         with self._lock:
+            if now - self._swept > self.window:
+                self._hits = {k: q for k, q in self._hits.items() if q[-1] > now - self.window}
+                self._swept = now
             if len(self._hits) > self.max_keys:  # memory bound under a flood of distinct IPs
                 self._hits.clear()
             q = self._hits.setdefault(key, deque())
@@ -150,6 +157,58 @@ def client_ip(scope: Scope, settings: Settings) -> str:
     return (scope.get("client") or ("0.0.0.0", 0))[0]  # noqa: S104 — fallback client address, not a bind  # nosec B104
 
 
+def reject(api: bool, status: int, detail: str) -> JSONResponse | PlainTextResponse:
+    return JSONResponse({"detail": detail}, status) if api else PlainTextResponse(detail, status)
+
+
+class Stamp:
+    """Wraps `send`: the security headers and the cache policy on every answer."""
+
+    def __init__(self, send: Send, guard: Guard, scope: Scope, site: str | None):
+        self.send, self.guard, self.site = send, guard, site
+        self.path: str = scope["path"]
+        self.api = self.path.startswith("/api/")
+        # fonts are requested by fonts.css without ?v=: a changed font gets a new file name
+        self.versioned = b"v=" in scope.get("query_string", b"") or self.path.startswith("/assets/fonts/")
+
+    async def __call__(self, message: Message) -> None:
+        if message["type"] == "http.response.start":
+            h = MutableHeaders(scope=message)
+            h["X-Content-Type-Options"] = "nosniff"
+            h["Referrer-Policy"] = "strict-origin-when-cross-origin"
+            h["X-Frame-Options"] = "DENY"
+            h["Cross-Origin-Opener-Policy"] = "same-origin"
+            h["Cross-Origin-Resource-Policy"] = "same-site"
+            h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+            h["Content-Security-Policy"] = API_CSP if self.api else XML_CSP if self.path.endswith(".xml") else self.guard.csp
+            if self.path.startswith("/assets/"):
+                h["Cache-Control"] = "public, max-age=31536000, immutable" if self.versioned else "public, max-age=3600"
+            elif self.api:
+                h["Cache-Control"] = "no-store"
+            else:
+                h.setdefault("Cache-Control", "no-cache")
+            if self.site is None:
+                h["X-Robots-Tag"] = "noindex, nofollow"
+            if self.guard.settings.production:
+                h["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
+        await self.send(message)
+
+
+class Capped:
+    """Wraps `receive`: 413 once the body passes MAX_BODY, whatever Content-Length said."""
+
+    def __init__(self, receive: Receive):
+        self.receive, self.received = receive, 0
+
+    async def __call__(self) -> Message:
+        message = await self.receive()
+        if message["type"] == "http.request":
+            self.received += len(message.get("body", b""))
+            if self.received > MAX_BODY:
+                raise HTTPException(413, "body too large")
+        return message
+
+
 class Guard:
     def __init__(self, app: ASGIApp, settings: Settings):
         self.app, self.settings = app, settings
@@ -166,38 +225,7 @@ class Guard:
         path: str = scope["path"]
         api = path.startswith("/api/")
         is_asset = path.startswith("/assets/")
-
-        def stamped(out: Send) -> Send:
-            async def wrapped(message: Message) -> None:
-                if message["type"] == "http.response.start":
-                    h = MutableHeaders(scope=message)
-                    h["X-Content-Type-Options"] = "nosniff"
-                    h["Referrer-Policy"] = "strict-origin-when-cross-origin"
-                    h["X-Frame-Options"] = "DENY"
-                    h["Cross-Origin-Opener-Policy"] = "same-origin"
-                    h["Cross-Origin-Resource-Policy"] = "same-site"
-                    h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
-                    h["Content-Security-Policy"] = API_CSP if api else XML_CSP if path.endswith(".xml") else self.csp
-                    if is_asset:
-                        # fonts are requested by fonts.css without ?v=: a changed font gets a new file name
-                        versioned = b"v=" in scope.get("query_string", b"") or path.startswith("/assets/fonts/")
-                        h["Cache-Control"] = "public, max-age=31536000, immutable" if versioned else "public, max-age=3600"
-                    elif api:
-                        h["Cache-Control"] = "no-store"
-                    else:
-                        h.setdefault("Cache-Control", "no-cache")
-                    if site is None:
-                        h["X-Robots-Tag"] = "noindex, nofollow"
-                    if s.production:
-                        h["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
-                await out(message)
-
-            return wrapped
-
-        out = stamped(send)
-
-        def reject(status: int, detail: str):
-            return JSONResponse({"detail": detail}, status) if api else PlainTextResponse(detail, status)
+        out = Stamp(send, self, scope, site)
 
         # 1. host
         if site is None:
@@ -208,7 +236,7 @@ class Guard:
                 url = s.site_url(target) + path + (f"?{qs}" if qs else "")
                 return await RedirectResponse(url, 301)(scope, receive, out)
             if path != "/healthz":
-                return await reject(421, "unknown host")(scope, receive, out)
+                return await reject(api, 421, "unknown host")(scope, receive, out)
 
         state = scope.setdefault("state", {})
         state["site"] = site
@@ -227,32 +255,21 @@ class Guard:
         if path != "/healthz":
             # 3. rate limit + body size
             if not is_asset and not self.pages.hit(client_key(ip)):
-                return await reject(429, "too many requests")(scope, receive, out)
+                return await reject(api, 429, "too many requests")(scope, receive, out)
             try:
                 length = int(headers.get("content-length") or 0)
             except ValueError:
-                return await reject(400, "bad content-length")(scope, receive, out)
+                return await reject(api, 400, "bad content-length")(scope, receive, out)
             if length > MAX_BODY:
-                return await reject(413, "body too large")(scope, receive, out)
+                return await reject(api, 413, "body too large")(scope, receive, out)
             # 4. CSRF (one-click unsubscribe is POSTed by mail clients, from no origin: its signed link is the guard)
             if scope["method"] not in SAFE and not (site == "blog" and path == "/unsubscribe"):
                 origin_ok = site is not None and headers.get("origin") == s.site_url(site)
                 if not origin_ok or headers.get("sec-fetch-site", "same-origin") != "same-origin":
-                    return await reject(403, "forbidden origin")(scope, receive, out)
+                    return await reject(api, 403, "forbidden origin")(scope, receive, out)
             # 5. maintenance
             if s.maintenance and not is_asset:
                 state["maintenance"] = True
 
-        received = 0
-
-        async def capped() -> Message:
-            nonlocal received
-            message = await receive()
-            if message["type"] == "http.request":
-                received += len(message.get("body", b""))
-                if received > MAX_BODY:
-                    raise HTTPException(413, "body too large")
-            return message
-
         inner = {**scope, "method": "GET"} if scope["method"] == "HEAD" else scope
-        await self.app(inner, capped, out)
+        await self.app(inner, Capped(receive), out)

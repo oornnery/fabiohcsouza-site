@@ -10,7 +10,9 @@
 {% endif %}
 {% block main %}
     <h1>{{ title }}</h1>
-    <p class="lead">{{ description if tag else _("Posts by topic.") }}</p>
+{% if tag %}
+    <p class="lead">{{ description }}</p>
+{% endif %}
 {% set open = c.blog.tags[12:] | map("first") | select("equalto", tag) | list %}
     <nav class="filters{{ ' open' if open }}" aria-label="{{ _('Filter by tag') }}">
       <a href="{{ p.url('/tags') }}"{% if not tag %} aria-current="page"{% endif %}>{{ _("all") }} <span class="faint">{{ c.blog.posts | length }}</span></a>

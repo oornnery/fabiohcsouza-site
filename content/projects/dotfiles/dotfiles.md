@@ -12,7 +12,7 @@ My setup for Arch Linux on WSL, ready to go back to Arch on a desktop. Every scr
 
 ## How it works
 
-A new machine is one line: clone the repo and run `bootstrap`, which installs git and GNU Stow and then applies the
+Setting up a new machine takes one line: clone the repo and run `bootstrap`, which installs git and GNU Stow and then applies the
 machine's file. Each folder in `home/` is a config package linked into `$HOME` with Stow, and each machine has a file
 that lists its tools, its config packages and its folders.
 

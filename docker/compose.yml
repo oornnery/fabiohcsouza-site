@@ -3,6 +3,9 @@
 # The Cloudflare Tunnel on the VPS points fabiohcsouza.dev to localhost:8001 and blog.fabiohcsouza.dev to localhost:8002.
 name: fabiohcsouza-site
 
+# the logs rotate (Docker keeps them forever by default): 3 files of 10 MB per service
+x-logging: &logging { options: { max-size: 10m, max-file: "3" } }
+
 services:
   portfolio:
     image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
@@ -11,6 +14,7 @@ services:
     ports: ["127.0.0.1:8001:8000"]
     volumes: [portfolio-data:/data]
     restart: unless-stopped
+    logging: *logging
 
   blog:
     image: ghcr.io/oornnery/fabiohcsouza-site:${TAG:-latest}
@@ -19,6 +23,7 @@ services:
     ports: ["127.0.0.1:8002:8000"]
     volumes: [blog-data:/data]
     restart: unless-stopped
+    logging: *logging
 
 volumes:
   portfolio-data:

@@ -7,7 +7,7 @@
 {% block main %}
     <a class="back" href="{{ p.url('/projects#' ~ gid) }}">{{ ui.icon(p, "arrowLeft") }}{{ _("Projects") }}</a>
     <div class="post-meta">
-      <span>{{ _("Work") if project.kind == "work" else _("Open Source") }}</span>
+      <span>{{ _("Work") if project.kind == "work" else _("Open source") }}</span>
 {% if project.updated %}
       <span>{{ _("Updated") }} <time datetime="{{ project.updated.isoformat() }}">{{ p.date(project.updated) }}</time></span>
 {% elif project.year %}

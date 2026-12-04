@@ -11,7 +11,7 @@
       <ul class="items compact">
 {% for w in c.work[:2] %}{{ ui.project_item(p, w, badge=_("Work")) }}
 {% endfor %}
-{% for w in c.open_source[:1] %}{{ ui.project_item(p, w, badge=_("Open Source")) }}
+{% for w in c.open_source[:1] %}{{ ui.project_item(p, w, badge=_("Open source")) }}
 {% endfor %}
       </ul>
 {% if p.shows("blog") and c.blog.posts %}{#- BLOG=true (app.core.config) -#}

@@ -10,7 +10,7 @@ Fiz este site e o blog em Python. O código é aberto e está no
 
 ## Arquitetura
 
-Um código em Python 3.14 dividido em quatro partes: `api` (rotas e páginas dos dois sites), `core` (configuração, banco,
+Um único projeto em Python 3.14, em quatro partes: `api` (rotas e páginas dos dois sites), `core` (configuração, banco,
 segurança, tradução), `content` (lê o Markdown) e `utils` (renderização, e-mail, dados estruturados). Ele gera uma
 imagem Docker, e uma variável de ambiente escolhe o site que cada container serve; em desenvolvimento um processo
 serve os dois. O cabeçalho `Host` leva cada requisição ao seu site, e o prefixo `/pt` troca o idioma sem duplicar
@@ -35,7 +35,7 @@ inline, então a Content-Security-Policy só permite o próprio site.
 SQLite em modo WAL pelo SQLModel, um arquivo de banco por site. O formulário de contato grava a mensagem e manda por
 e-mail depois da resposta, por SMTP para o meu próprio servidor de e-mail (Stalwart). A newsletter confirma cada
 endereço por e-mail, assina os links com HMAC, aceita o cancelamento em um clique (RFC 8058) e envia cada post por um
-comando que eu rodo e que continua de onde parou. Os posts têm curtidas: só o total de cada post fica guardado, e o navegador lembra que curtiu.
+comando que eu rodo e que continua de onde parou. Os posts têm curtidas: só o total de cada post fica guardado, e o navegador guarda que você curtiu.
 Os dados antigos são apagados todo dia.
 
 ## Segurança

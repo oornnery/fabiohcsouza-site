@@ -3,8 +3,8 @@ title: icmpx
 summary: Biblioteca Python para diagnóstico com ICMP em raw sockets.
 ---
 
-Biblioteca Python para ping e traceroute com raw sockets, montada em partes em vez de chamar as ferramentas do
-sistema.
+Biblioteca Python para ping e traceroute com raw sockets. Monta e lê os pacotes ICMP por conta própria, em vez de
+chamar o ping e o traceroute do sistema.
 
 ![A tela de ping da interface de terminal](assets/ping-tui.png)
 

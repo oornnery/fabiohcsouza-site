@@ -6,7 +6,7 @@ Meu portfólio e posts do blog.
 
 | Site | Domínio |
 | --- | --- |
-| Portfólio profissional | [fabiohcsouza.dev](https://fabiohcsouza.dev) |
+| Portfólio | [fabiohcsouza.dev](https://fabiohcsouza.dev) |
 | Blog: textos sobre VoIP, redes, automação, desenvolvimento e IA | [blog.fabiohcsouza.dev](https://blog.fabiohcsouza.dev) |
 
 ![A home do portfólio](docs/screenshots/home-light.png)
@@ -51,6 +51,7 @@ português fica em `/pt/`. Para mudar uma configuração, ponha essa linha num `
 | `serve [--reload]` | roda os sites |
 | `leads [--last N]`, `stats` | mensagens de contato |
 | `subscribers` | assinantes da newsletter |
+| `export <email>`, `forget <email>` | tudo o que está guardado sobre um endereço, em JSON; apagar |
 | `send-post <slug> [--send]` | manda um post publicado para os assinantes (sem `--send`, só mostra o que sairia) |
 | `projects-dates` | põe em cada projeto a data do último commit no GitHub (`updated`) |
 | `images` | gera um WebP mais leve ao lado de cada PNG/JPEG em `content/` |
@@ -93,5 +94,6 @@ tests/          pytest, com posts de exemplo em tests/sample/
 - [Development](docs/development.md): testes, tradução, depuração
 - [Architecture](docs/architecture.md): como uma requisição é atendida e onde fica cada parte do código
 - [Rules](docs/business-rules.md): contato, newsletter, retenção de dados, limites
+- [Privacy](docs/privacy.md): o registro da LGPD, pedidos de titulares, incidentes
 - [Security](docs/security.md) · [Design](docs/design.md)
 - [TODO](TODO.md): o que pode vir depois (webhook, fila de envio, observabilidade)

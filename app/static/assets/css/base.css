@@ -1,6 +1,6 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-8); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-8); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body {
   margin: 0 auto;
   max-width: var(--page-max);
@@ -8,14 +8,13 @@ body {
   background: var(--bg);
   color: var(--text);
   font: var(--text-base) / var(--leading-body) var(--font-body);
-  -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, .items .title { font-family: var(--font-heading); }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }   /* width/height attributes reserve the space; the image keeps its proportions when narrowed */
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent-ui); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }   /* --accent, not -ui: 3:1 against the page */
 ::selection { background: color-mix(in srgb, var(--blue-ui) 35%, transparent); color: var(--fg); }
 .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 560px) { body { padding: var(--space-8) var(--page-pad-x-sm); } }

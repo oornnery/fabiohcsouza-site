@@ -1,30 +1,50 @@
 ---
 title: Privacidade
-lead: "O que o site guarda sobre você, por quanto tempo e como pedir para apagar."
+lead: "O que o site e o blog guardam sobre você, por quê, por quanto tempo e como pedir para apagar."
 ---
+
+Eu sou o Fabio Souza e decido o que acontece com esses dados. Para qualquer assunto desta página, escreva para
+[contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev).
 
 ## O que fica guardado
 
-**Contato.** Assunto, nome, e-mail, telefone (se informado) e a mensagem. Ficam guardados por 2 anos.
+**Contato.** Assunto, nome, e-mail, telefone (se informado) e a mensagem, para eu poder responder. Ficam 2 anos no
+banco do site e na minha caixa de e-mail, e depois são apagados. Base legal: meu legítimo interesse em responder a
+quem escreve, ou os passos antes de um contrato que você pediu.
 
-**Newsletter.** O e-mail e o idioma, até o cancelamento. Inscrições não confirmadas são apagadas em 7 dias.
+**Newsletter do blog.** Seu e-mail, o idioma da página onde você se inscreveu, as datas de inscrição e de confirmação
+e quais posts já foram enviados para você. Uso só para mandar os posts novos. Base legal: o seu consentimento, dado
+quando você confirma pelo e-mail. Se você não confirmar, o endereço é apagado em 7 dias. Todo e-mail tem um link para
+cancelar, e cancelar apaga o endereço na hora.
 
-**Visitas.** São contadas sem cookies e sem identificar quem visita.
+**Endereço IP.** Usado só para barrar abusos (requisições ou envios demais), e apagado em até 1 dia. Base legal:
+legítimo interesse em manter o site no ar.
+
+**Visitas.** Contadas pelo Cloudflare Web Analytics, sem cookies e sem identificar quem visita.
 
 **Curtidas.** Só o total de cada post, sem saber quem curtiu.
 
-**Endereço IP.** Usado só para barrar abusos e apagado em até 1 dia.
+## No seu navegador
 
-## Cookies
+Um cookie, `theme`, guarda por um ano a escolha de tema claro ou escuro. O navegador também guarda quais posts você
+curtiu (armazenamento local) e que o logo já se digitou nesta visita (armazenamento da sessão). Nada disso é enviado
+para mim. Quando um formulário usa o Cloudflare Turnstile, a Cloudflare pode gravar um cookie para confirmar que a
+visita não vem de um robô.
 
-O site grava um cookie só para lembrar a preferência de tema claro ou escuro. A Cloudflare pode gravar outro para confirmar que a visita não vem de um robô.
+## Onde ficam os dados
 
-## Quem recebe os dados
+| Quem | O quê | Para quê | País |
+| --- | --- | --- | --- |
+| Contabo | o servidor: o banco, a minha caixa de e-mail e o site | hospedagem | Alemanha |
+| Cloudflare | toda visita passa por ela, com o seu IP | entregar o site, barrar robôs, contar visitas | Estados Unidos |
 
-A Cloudflare, que entrega o site. Os dados não são vendidos nem repassados para mais ninguém.
+Ou seja, os dados saem do Brasil. Não são vendidos nem repassados para mais ninguém.
 
-## Seus dados
+## Seus direitos
 
-Para ver, corrigir ou apagar seus dados, escreva para [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev).
+Você pode pedir, sem custo, para saber se tenho dados seus, receber uma cópia, corrigir, apagar, levar para outro
+lugar, saber com quem foram compartilhados e retirar um consentimento que deu. Escreva para
+[contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev) e eu respondo em até 15 dias. Você também pode
+reclamar à ANPD, a autoridade brasileira de proteção de dados.
 
-Atualizada em 22 de novembro de 2026.
+Atualizada em 4 de dezembro de 2026.

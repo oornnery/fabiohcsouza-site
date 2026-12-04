@@ -40,7 +40,7 @@ so the Content-Security-Policy allows only the site itself.
 SQLite in WAL mode through SQLModel, one database file per site. The contact form saves the message and e-mails it
 after the response, over SMTP to my own mail server (Stalwart). The newsletter confirms each address by e-mail, signs
 its links with HMAC, supports one-click unsubscribe (RFC 8058) and sends each post by hand with a command that resumes
-where it stopped. Posts have likes: only the total per post is stored, and the browser remembers it liked. Old data
+where it stopped. Posts have likes: only the total per post is stored, and the browser remembers that you liked it. Old data
 is deleted every day.
 
 ## Security
