@@ -426,7 +426,7 @@ msgstr "Menu"
 msgid "Tell me what you need."
 msgstr "Conte o que você precisa."
 
-#: app/templates/portfolio/contact.html:11 app/templates/ui/contact.html:12
+#: app/templates/portfolio/contact.html:11 app/templates/ui/contact.html:11
 msgid "Message received. I'll reply to the e-mail you gave."
 msgstr "Mensagem recebida. Respondo no e-mail que você informou."
 
@@ -501,11 +501,6 @@ msgid "Message"
 msgstr "Mensagem"
 
 #: app/templates/ui/contact.html:10
-#, python-format
-msgid "I keep your message for 2 years to answer it. Details: <a href=\"%(privacy)s\">privacy</a>."
-msgstr "Guardo a sua mensagem por 2 anos para responder. Detalhes: <a href=\"%(privacy)s\">privacidade</a>."
-
-#: app/templates/ui/contact.html:11
 msgid "Send message"
 msgstr "Enviar mensagem"
 

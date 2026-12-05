@@ -7,7 +7,6 @@
 {{ ui.field(p, "phone", _("Phone"), type="tel", required=False, full=True, autocomplete="tel", placeholder=_("+1 555 …"), maxlength=30, optional=True, pattern="(?:[ +.\(\)\-]*[0-9]){8}[0-9 +.\(\)\-]*") }}
 {{ ui.field(p, "message", _("Message"), full=True, minlength=10, maxlength=5000, rows=6) }}
 {{ ui.guards(p) }}
-      <p class="muted full form-note">{% trans privacy=p.url("/privacy", site="portfolio") %}I keep your message for 2 years to answer it. Details: <a href="{{ privacy }}">privacy</a>.{% endtrans %}</p>
       <div class="full form-foot"><button type="submit">{{ _("Send message") }}</button><span class="form-status" role="status" aria-live="polite"></span></div>
       <p class="thanks full" role="status" tabindex="-1">{{ _("Message received. I'll reply to the e-mail you gave.") }}</p>
     </form>
