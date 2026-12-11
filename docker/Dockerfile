@@ -4,7 +4,7 @@
 #   dev             the dependencies only; docker/compose.dev.yml mounts the code and runs both sites with --reload
 # Only /data is written (the site's SQLite database). The user is not root.
 
-FROM ghcr.io/astral-sh/uv:0.13.7 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.14 AS uv
 
 FROM python:3.14.10-slim AS build
 COPY --from=uv /uv /usr/local/bin/uv
