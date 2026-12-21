@@ -10,7 +10,7 @@ minors, no automated decisions.
 
 ## Register
 
-Updated on 2026-12-04.
+Updated on 2026-12-21.
 
 | Activity | Data | Legal basis | Where | Kept |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ Updated on 2026-12-04.
 | Abuse protection | IP | legitimate interest (keeping the site up) | SQLite counters and process memory; Cloudflare | about a day in SQLite; two minutes in memory |
 | Bot check (Turnstile) | IP, browser signals | legitimate interest | Cloudflare (United States) | Cloudflare's policy |
 | Visit counts (Web Analytics) | page views, no cookie, no identifier | legitimate interest | Cloudflare (United States) | Cloudflare's policy |
+| Browser tools (blog posts) | what is typed or pasted into a tool | none: processed in the browser, never sent | the visitor's browser only | the visit |
 | Preferences | `theme` cookie; liked posts (localStorage); logo typed (sessionStorage) | needed for what the visitor chose | the visitor's browser only | 1 year / until cleared / the visit |
 
 Processors: Contabo (hosting) and Cloudflare (delivery, Turnstile, analytics). Both are outside Brazil, so this is an

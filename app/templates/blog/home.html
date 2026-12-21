@@ -25,12 +25,20 @@
 {{ ui.newsletter(p) }}
 {% endif %}
 
+{% set cats = c.blog.categories() %}
+{% if cats %}
+      {{ ui.section_head(p, "categories", _("Categories"), p.url("/posts"), count=cats | length) }}
+      <p class="tag-cloud">
+{% for key, n in cats %}        <a href="{{ p.url('/category/' ~ key) }}">{{ ui.category_label(key) }} <span class="faint">{{ n }}</span></a>
+{% endfor %}      </p>
+{% endif %}
+
       {{ ui.section_head(p, "tags", _("Tags"), p.url("/tags"), count=c.blog.tags | length) }}
       <p class="tag-cloud">
 {% for tag, n in c.blog.tags[:6] %}        <a href="{{ p.url('/tags/' ~ tag) }}">#{{ tag }} <span class="faint">{{ n }}</span></a>
 {% endfor %}      </p>
 
-      {{ ui.section_head(p, "timeline", _("Timeline"), p.url("/timeline")) }}
+      {{ ui.section_head(p, "archive", _("Archive"), p.url("/timeline")) }}
 {% set years = c.blog.years() %}
       <ul class="timeline">
 {% for year, posts in years.items() %}{% if loop.index <= 3 %}

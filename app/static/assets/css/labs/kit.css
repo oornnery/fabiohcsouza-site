@@ -1,0 +1,66 @@
+/* ---------- Labs: the kit every tool is built from (a post with `tool:` shows one at its top) ----------
+   <section class="lab"> holds the tool: a .lab-form (the inputs), then .lab-out (the result).
+   A tool that needs more than this kit has css/labs/<slug>.css. Loaded only on the posts with a tool (page_css). */
+.lab { margin: var(--space-8) 0 var(--space-4); font-family: var(--font-sans); }
+.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4) var(--space-6); align-items: end; }
+.lab-form .full { grid-column: 1 / -1; }
+.lab-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.lab-field > span, .lab-label { color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.lab-field input, .lab-field select, .lab-field textarea {
+  width: 100%; padding: var(--space-2) var(--space-3); background: var(--code-bg); border: 1px solid transparent; border-radius: var(--radius);
+  color: var(--fg); font: var(--text-sm) / 1.6 var(--font-mono); transition: border-color var(--dur);
+}
+.lab-field textarea { min-height: 9rem; resize: vertical; white-space: pre; overflow-x: auto; tab-size: 2; }
+.lab-field input:hover, .lab-field select:hover, .lab-field textarea:hover { border-color: var(--line-strong); }
+.lab-field input:focus-visible, .lab-field select:focus-visible, .lab-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lab-field small { color: var(--faint); font-size: var(--text-xs); }
+@media (pointer: coarse) { .lab-field input, .lab-field select, .lab-field textarea { font-size: 1rem; } }   /* iOS zooms fields under 16px */
+.lab-check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); color: var(--text); font-size: var(--text-sm); }
+.lab-check input { width: 1rem; height: 1rem; accent-color: var(--accent-ui); }
+
+/* buttons: plain text actions, like the rest of the site */
+.lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); font-size: var(--text-sm); }
+.lab-actions button, .lab-button {
+  min-height: var(--tap); padding: 0; background: none; border: 0; cursor: pointer; color: var(--fg); font: 500 var(--text-sm) / 1.6 var(--font-sans);
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: color var(--dur), text-decoration-color var(--dur);
+}
+.lab-actions button:hover, .lab-button:hover { color: var(--accent); text-decoration-color: var(--accent-ui); }
+.lab-actions .quiet { color: var(--muted); font-weight: 400; }
+
+/* result */
+.lab-out { margin-top: var(--space-8); }
+.lab [hidden] { display: none; }
+.lab-out h2, .lab-out h3 { margin: var(--space-6) 0 var(--space-2); color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.lab-out > :first-child { margin-top: 0; }
+.lab-error { margin: var(--space-4) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--amber-ui); color: var(--amber); font-size: var(--text-sm); }
+.lab-error:empty, .lab-error[hidden] { display: none; }
+.lab-note { margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--text-sm); }
+.lab-warn { color: var(--amber); }
+.lab-ok { color: var(--green); }
+
+/* key → value rows (a parsed URI, the fields of a subnet) */
+.lab-kv { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0 var(--space-6); margin: 0; font: var(--text-sm) / 1.6 var(--font-mono); }
+.lab-kv dt { padding: var(--space-2) 0; color: var(--faint); border-top: 1px solid var(--line); }
+.lab-kv dd { margin: 0; padding: var(--space-2) 0; color: var(--fg); border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.lab-kv dt:first-of-type, .lab-kv dt:first-of-type + dd { border-top: 0; }
+@media (max-width: 560px) { .lab-kv { grid-template-columns: 1fr; } .lab-kv dd { padding-top: 0; border-top: 0; } }
+
+/* tables of results and references */
+.lab-table-wrap { overflow-x: auto; }
+.lab-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.lab-table th, .lab-table td { padding: var(--space-2) var(--space-4) var(--space-2) 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.lab-table th { color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); white-space: nowrap; }
+.lab-table td.num, .lab-table th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lab-table code, .lab-table .mono { font-family: var(--font-mono); color: var(--fg); }
+
+/* a big number with its unit (a bandwidth, a MOS) */
+.lab-stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); margin: 0; }
+.lab-stat { display: flex; flex-direction: column; }
+.lab-stat dt { color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.lab-stat dd { margin: 0; color: var(--fg); font: 500 var(--text-2xl) / 1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.lab-stat dd small { margin-left: 0.25em; color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
+
+/* output as text: a generated message, a command */
+.lab-pre { margin: var(--space-3) 0 0; padding: var(--space-4); overflow-x: auto; background: var(--code-bg); border-radius: var(--radius); color: var(--text); font: var(--text-xs) / 1.7 var(--font-mono); }
+
+.prose .lab-privacy { margin: 0 0 var(--space-12); color: var(--faint); font-size: var(--text-xs); }

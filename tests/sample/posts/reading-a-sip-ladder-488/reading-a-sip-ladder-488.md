@@ -2,6 +2,7 @@
 title: 'Reading a SIP ladder: what a 488 really means'
 summary: Codec negotiation failures, SDP, and where to look first.
 created: 2026-08-12
+category: voice
 updated: 2026-09-02
 project: sipx
 status: draft
@@ -26,6 +27,21 @@ m=audio 49170 RTP/AVP 18 101
 a=rtpmap:18 G729/8000
 a=rtpmap:101 telephone-event/8000
 a=ptime:20
+```
+
+Here is the failing call as a ladder. The 488 comes back from the far end, and the SBC passes it on.
+
+```ladder
+title: A call refused with 488
+UA Alice | SBC | Carrier
+Alice -> SBC: INVITE (SDP: G.729)
+SBC -> Carrier: INVITE (SDP: G.729)
+Carrier -> SBC: 100 Trying
+Carrier -x SBC: 183 (lost)
+Carrier -> SBC: 488 Not Acceptable Here
+SBC -> Alice: 488 Not Acceptable Here
+Alice -> SBC: ACK
+note: no RTP, the call never starts
 ```
 
 ## Then look at the SBC

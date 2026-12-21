@@ -2,6 +2,7 @@
 title: Link or button? Start with what the person will do
 summary: A practical review of semantics, focus and keyboard navigation in page components.
 created: 2026-09-05
+category: web
 updated: 2026-09-05
 status: published
 type: tutorial

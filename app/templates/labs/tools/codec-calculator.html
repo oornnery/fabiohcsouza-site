@@ -1,0 +1,83 @@
+      {#- The rows below are the default view (20 ms, IPv4, Ethernet), so the table reads without JavaScript. js/labs/codec-calculator.js
+          recalculates them; tests/js/codec-calculator.test.js checks both give the same numbers. -#}
+      {%- macro n(v, d=0) -%}{%- set s = "{:,.{}f}".format(v, d) -%}{{ s.replace(",", "§").replace(".", ",").replace("§", ".") if p.lang == "pt" else s }}{%- endmacro -%}
+      {%- macro g(v) -%}{%- set s = "{:,g}".format(v) -%}{{ s.replace(",", "§").replace(".", ",").replace("§", ".") if p.lang == "pt" else s }}{%- endmacro -%}
+      {%- set rows = [
+  {"id": "g711u", "name": "G.711 µ-law (PCMU)", "pt": 0, "rate": 8000, "clock": 8000, "kbps": 64, "frame": none, "payload": 160, "pps": 50, "ip": 80, "eth": 87.2, "mos": 4.41},
+  {"id": "g711a", "name": "G.711 A-law (PCMA)", "pt": 8, "rate": 8000, "clock": 8000, "kbps": 64, "frame": none, "payload": 160, "pps": 50, "ip": 80, "eth": 87.2, "mos": 4.41},
+  {"id": "g722", "name": "G.722", "pt": 9, "rate": 16000, "clock": 8000, "kbps": 64, "frame": none, "payload": 160, "pps": 50, "ip": 80, "eth": 87.2, "mos": none},
+  {"id": "g726", "name": "G.726-32", "pt": "dynamic", "rate": 8000, "clock": 8000, "kbps": 32, "frame": none, "payload": 80, "pps": 50, "ip": 48, "eth": 55.2, "mos": none},
+  {"id": "g729", "name": "G.729", "pt": 18, "rate": 8000, "clock": 8000, "kbps": 8, "frame": 10, "payload": 20, "pps": 50, "ip": 24, "eth": 31.2, "mos": 4.1},
+  {"id": "gsm", "name": "GSM-FR", "pt": 3, "rate": 8000, "clock": 8000, "kbps": 13.2, "frame": 20, "payload": 33, "pps": 50, "ip": 29.2, "eth": 36.4, "mos": none},
+  {"id": "ilbc20", "name": "iLBC 20 ms", "pt": "dynamic", "rate": 8000, "clock": 8000, "kbps": 15.2, "frame": 20, "payload": 38, "pps": 50, "ip": 31.2, "eth": 38.4, "mos": none},
+  {"id": "ilbc30", "name": "iLBC 30 ms", "pt": "dynamic", "rate": 8000, "clock": 8000, "kbps": 13.33, "frame": 30, "payload": none, "pps": none, "ip": none, "eth": none, "mos": none},
+  {"id": "opus", "name": "Opus", "pt": "dynamic", "rate": 48000, "clock": 48000, "kbps": 32, "frame": none, "payload": 80, "pps": 50, "ip": 48, "eth": 55.2, "mos": none}
+      ] -%}
+      {%- set notes = {
+        "g711u": _("µ-law companding, 8 bits per sample at 8000 samples per second. The reference for Ie 0."),
+        "g711a": _("A-law companding. Same bandwidth and the same Ie as µ-law."),
+        "g722": _("Wideband audio (16 kHz). The RTP clock stays at 8000 Hz for compatibility (RFC 3551, section 4.5.2). The narrowband E-model has no Ie for it."),
+        "g726": _("ADPCM at 4 bits per sample. Payload type 2 is reserved in RFC 3551, so SDP assigns a dynamic one."),
+        "g729": _("10 ms frames, 10 bytes each. The Ie shown is for G.729A with VAD. The patents expired in 2017."),
+        "gsm": _("33 bytes per 20 ms frame, so 13.2 kbit/s (RFC 3551, section 4.5.8). Whole frames only."),
+        "ilbc20": _("Mode of 20 ms, 38 bytes per frame (RFC 3952)."),
+        "ilbc30": _("Mode of 30 ms, 50 bytes per frame (RFC 3952). Packet times of 30 and 60 ms only."),
+        "opus": _("RFC 6716, RTP payload in RFC 7587. The clock is always 48000 Hz. The payload here is bitrate × packet time ÷ 8, an estimate: real packets vary in size."),
+      } -%}
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field"><span>{{ _("Packetization time") }}</span>
+          <select name="ptime">
+            <option value="10">10 ms</option>
+            <option value="20" selected>20 ms</option>
+            <option value="30">30 ms</option>
+            <option value="40">40 ms</option>
+            <option value="60">60 ms</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("IP version") }}</span>
+          <select name="ip">
+            <option value="4" selected>IPv4 (20 {{ _("bytes") }})</option>
+            <option value="6">IPv6 (40 {{ _("bytes") }})</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("Layer 2") }}</span>
+          <select name="l2">
+            <option value="none">{{ _("None (IP level only)") }}</option>
+            <option value="eth" selected>{{ _("Ethernet, header + FCS (18 bytes)") }}</option>
+            <option value="vlan">{{ _("Ethernet with 802.1Q (22 bytes)") }}</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("Opus bitrate (kbit/s)") }}</span>
+          <input type="number" name="opusKbps" value="32" min="6" max="510" step="1" inputmode="decimal"></label>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite">
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>{{ _("Codec") }}</th><th class="num">{{ _("Payload type") }}</th><th class="num">{{ _("Sampling (Hz)") }}</th><th class="num">{{ _("RTP clock (Hz)") }}</th>
+                <th class="num">{{ _("Bitrate (kbit/s)") }}</th><th class="num">{{ _("Frame (ms)") }}</th><th class="num">{{ _("Payload (bytes)") }}</th>
+                <th class="num">{{ _("Packets/s") }}</th><th class="num">{{ _("IP (kbit/s)") }}</th><th class="num">{{ _("With layer 2 (kbit/s)") }}</th>
+                <th class="num">{{ _("MOS ceiling") }}</th><th>{{ _("Notes") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+{% for r in rows %}
+              <tr data-id="{{ r.id }}">
+                <td>{{ r.name }}</td>
+                <td class="num">{{ _("dynamic") if r.pt == "dynamic" else r.pt }}</td>
+                <td class="num">{{ n(r.rate) }}</td>
+                <td class="num">{{ n(r.clock) }}</td>
+                <td class="num" data-col="kbps">{{ g(r.kbps) }}</td>
+                <td class="num">{{ g(r.frame) if r.frame is not none else "–" }}</td>
+                <td class="num" data-col="payload">{{ n(r.payload) if r.payload is not none else "–" }}</td>
+                <td class="num" data-col="pps">{{ g(r.pps) if r.pps is not none else "–" }}</td>
+                <td class="num" data-col="ip">{{ n(r.ip, 1) if r.ip is not none else "–" }}</td>
+                <td class="num" data-col="eth">{{ n(r.eth, 1) if r.eth is not none else "–" }}</td>
+                <td class="num">{{ n(r.mos, 2) if r.mos is not none else "–" }}</td>
+                <td>{{ notes[r.id] }}</td>
+              </tr>
+{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="lab-note">{{ _("Bandwidth is per direction and per call, with RTP, UDP and IP headers (40 bytes on IPv4). A dash means the codec does not allow that packet time, or that I have no Ie value I could check. The MOS ceiling is the E-model with R = 93.2 − Ie, no delay and no loss, using the Ie values of ITU-T G.113 Appendix I.") }}</p>
+      </div>

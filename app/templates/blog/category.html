@@ -1,0 +1,17 @@
+{#- /category/<category> (context: category, posts): the posts of one category; the other categories are links. -#}
+{% extends "layout/base.html" %}
+{% set label = _(post_categories[category]) | striptags %}
+{% set title = label %}
+{% set description = _("Posts filed under %(category)s.", category=label) %}
+{% block main %}
+    <h1>{{ label }}</h1>
+    <p class="lead">{{ description }}</p>
+{{ ui.category_nav(p, c, category) }}
+    <div class="list-top" data-pager data-page-size="8">
+      <ul class="items">
+{% for post in posts %}{{ ui.post_item(p, post) }}
+{% endfor %}
+      </ul>
+      {{ ui.more(p) }}
+    </div>
+{% endblock %}

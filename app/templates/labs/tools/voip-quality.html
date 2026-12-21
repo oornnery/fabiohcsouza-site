@@ -1,0 +1,72 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field"><span>{{ _("Codec") }}</span>
+          <select name="codec">
+            <option value="g711">G.711 ({{ _("no packet loss concealment") }})</option>
+            <option value="g711plc" selected>G.711 ({{ _("with packet loss concealment") }})</option>
+            <option value="g729a">G.729A + VAD</option>
+            <option value="g7231">G.723.1 6.3 kbit/s</option>
+            <option value="custom">{{ _("Custom (enter Ie and Bpl)") }}</option>
+          </select></label>
+        <label class="lab-field"><span>Ie</span>
+          <input type="number" name="ie" value="0" min="0" max="120" step="any" inputmode="decimal"><small>{{ _("Equipment impairment factor") }}</small></label>
+        <label class="lab-field"><span>Bpl</span>
+          <input type="number" name="bpl" value="25.1" min="0.1" max="100" step="any" inputmode="decimal"><small>{{ _("Packet-loss robustness factor") }}</small></label>
+        <label class="lab-field"><span>{{ _("One-way network delay (ms)") }}</span>
+          <input type="number" name="network" value="50" min="0" max="5000" step="any" inputmode="decimal"></label>
+        <label class="lab-field"><span>{{ _("Jitter (ms)") }}</span>
+          <input type="number" name="jitter" value="10" min="0" max="2000" step="any" inputmode="decimal"></label>
+        <label class="lab-field"><span>{{ _("Jitter buffer, times the jitter") }}</span>
+          <input type="number" name="buffer" value="2" min="0" max="10" step="any" inputmode="decimal"><small>{{ _("Assumption: the playout buffer holds this many times the jitter, and that adds to the delay.") }}</small></label>
+        <label class="lab-field"><span>{{ _("Codec and packetization delay (ms)") }}</span>
+          <input type="number" name="codecDelay" value="20" min="0" max="1000" step="any" inputmode="decimal"><small>{{ _("Packet time plus the codec look-ahead.") }}</small></label>
+        <label class="lab-field"><span>{{ _("Packet loss (percent)") }}</span>
+          <input type="number" name="loss" value="0" min="0" max="100" step="any" inputmode="decimal"></label>
+        <label class="lab-field"><span>{{ _("Burst ratio (BurstR)") }}</span>
+          <input type="number" name="burst" value="1" min="1" max="10" step="any" inputmode="decimal"><small>{{ _("1 means random loss.") }}</small></label>
+        <fieldset class="lab-field full">
+          <legend class="lab-label">{{ _("Convert between R and MOS") }}</legend>
+          <div class="lab-form">
+            <label class="lab-field"><span>R</span>
+              <input type="number" name="convR" value="80" min="0" max="100" step="any" inputmode="decimal"></label>
+            <label class="lab-field"><span>MOS</span>
+              <input type="number" name="convMos" value="4.02" min="1" max="4.5" step="any" inputmode="decimal"></label>
+          </div>
+          <p class="lab-error" data-out="convError" hidden>{{ _("Enter a number.") }}</p>
+        </fieldset>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <dl class="lab-stats">
+          <div class="lab-stat"><dt>MOS</dt><dd data-out="mos"></dd></div>
+          <div class="lab-stat"><dt>R</dt><dd data-out="r"></dd></div>
+          <div class="lab-stat"><dt>{{ _("User satisfaction (G.109)") }}</dt><dd>
+            <small data-cat="5" hidden>{{ _("Very satisfied") }}</small>
+            <small data-cat="4" hidden>{{ _("Satisfied") }}</small>
+            <small data-cat="3" hidden>{{ _("Some users dissatisfied") }}</small>
+            <small data-cat="2" hidden>{{ _("Many users dissatisfied") }}</small>
+            <small data-cat="1" hidden>{{ _("Nearly all users dissatisfied") }}</small>
+            <small data-cat="0" hidden>{{ _("Not recommended") }}</small>
+          </dd></div>
+        </dl>
+        <p class="lab-note" data-dominant="delay" hidden>{{ _("Delay costs the most points here. Cut it before anything else.") }}</p>
+        <p class="lab-note" data-dominant="loss" hidden>{{ _("Packet loss costs the most points here. Look at the loss and at the concealment the codec has.") }}</p>
+        <p class="lab-note" data-dominant="codec" hidden>{{ _("The codec itself costs the most points here. Network changes will not recover them.") }}</p>
+        <p class="lab-note" data-dominant="none" hidden>{{ _("No single impairment takes more than 5 points of R.") }}</p>
+        <p class="lab-note lab-warn" data-note="150" hidden>{{ _("The one-way delay is above 150 ms, the limit ITU-T G.114 gives for most conversations. Interaction starts to suffer.") }}</p>
+        <p class="lab-note lab-warn" data-note="400" hidden>{{ _("The one-way delay is above 400 ms. G.114 considers it unacceptable for general network planning.") }}</p>
+        <h2>{{ _("Breakdown") }}</h2>
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead><tr><th>{{ _("Item") }}</th><th class="num">{{ _("Value") }}</th></tr></thead>
+            <tbody>
+              <tr><td>{{ _("Jitter buffer delay (ms)") }}</td><td class="num" data-out="buffer"></td></tr>
+              <tr><td>{{ _("Mouth-to-ear delay Ta (ms)") }}</td><td class="num" data-out="ta"></td></tr>
+              <tr><td>{{ _("Delay impairment Id") }}</td><td class="num" data-out="id"></td></tr>
+              <tr><td>{{ _("Codec impairment Ie") }}</td><td class="num" data-out="ie"></td></tr>
+              <tr><td>{{ _("Effective impairment Ie-eff (codec and loss)") }}</td><td class="num" data-out="ieEff"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>{{ _("Calculation") }}</h2>
+        <pre class="lab-pre" data-out="formula"></pre>
+      </div>

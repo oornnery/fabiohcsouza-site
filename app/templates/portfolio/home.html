@@ -1,26 +1,50 @@
+{#- The portfolio home: who I am in three lines and how to reach me, then the work. Projects (c.featured: covers as
+    cards, the rest as rows) take about 70% of the width; the latest posts the rest. With the
+    blog off or empty the projects take the whole width. The long text about me is on /about. -#}
 {% extends "layout/base.html" %}
-{% set main_class = "home" %}
+{% set main_class = "front" %}
 {% set jsonld = schema.portfolio_home(p, c) %}
+{% set posts = c.blog.posts[:4] if p.shows("blog") else [] %}
+{% set cards = c.featured | selectattr("cover") | list %}
+{% set rows = c.featured | rejectattr("cover") | list %}
 {% block main %}
-    <div class="prose">
-{% include "portfolio/_about.html" %}
-    </div>
+    <header class="intro prose">
+      <h1>{{ me.name }}</h1>
+      <p class="role">{{ me.role[p.lang] }}</p>
+      <p class="lead">{{ me.intro[p.lang] }}</p>
+      <p class="contacts">
+        <a href="mailto:{{ me.email }}">{{ ui.icon(p, "mail") }}{{ me.email }}</a>
+        <a href="{{ me.socials.github }}" rel="me">{{ ui.icon(p, "github") }}GitHub</a>
+        <a href="{{ me.socials.linkedin }}" rel="me">{{ ui.icon(p, "linkedin") }}LinkedIn</a>
+        <a href="{{ p.url('/contact') }}">{{ ui.icon(p, "send") }}{{ _("Contact") }}</a>
+      </p>
+      <p class="open-to"><span class="dot" aria-hidden="true"></span><span>{{ _("I take freelance work:") }} <a href="{{ p.url('/services') }}">{{ _("what I can do for you") }}</a>.</span></p>
+    </header>
 
-    <aside class="prose" aria-label="{{ _('Projects') }} · {{ _('Posts') }}">
-      {{ ui.section_head(p, "projects", _("Projects"), p.url("/projects")) }}
-      <ul class="items compact">
-{% for w in c.work[:2] %}{{ ui.project_item(p, w, badge=_("Work")) }}
-{% endfor %}
-{% for w in c.open_source[:1] %}{{ ui.project_item(p, w, badge=_("Open source")) }}
-{% endfor %}
-      </ul>
-{% if p.shows("blog") and c.blog.posts %}{#- BLOG=true (app.core.config) -#}
-
-      {{ ui.section_head(p, "posts", _("Posts"), p.url("/posts", site="blog")) }}
-      <ul class="items compact">
-{% for post in c.blog.posts[:2] %}{{ ui.post_item(p, post) }}
+    <section class="work prose{{ ' solo' if not posts }}" aria-labelledby="projects">
+      {{ ui.section_head(p, "projects", _("Projects")) }}
+{% if cards %}
+      <ul class="cards">
+{% for w in cards %}{{ ui.project_card(p, w, eager=loop.index <= 3, sizes="(min-width: 1100px) 20rem, (min-width: 560px) 50vw, 100vw", tags=False) }}
 {% endfor %}
       </ul>
 {% endif %}
+{% if rows %}
+      <ul class="items rows">
+{% for w in rows %}{{ ui.project_row(p, w, tags=False) }}
+{% endfor %}
+      </ul>
+{% endif %}
+      <p class="list-end"><a class="show-more" href="{{ p.url('/projects') }}">{{ _("All %(n)s projects", n=c.projects | length) }}</a></p>
+    </section>
+{% if posts %}{#- BLOG=true (app.core.config) -#}
+
+    <aside class="side prose" aria-label="{{ _('Posts') }}">
+      {{ ui.section_head(p, "posts", _("Posts"), p.url("/posts", site="blog")) }}
+      <ul class="items compact">
+{% for post in posts %}{{ ui.post_item(p, post) }}
+{% endfor %}
+      </ul>
     </aside>
+{% endif %}
 {% endblock %}

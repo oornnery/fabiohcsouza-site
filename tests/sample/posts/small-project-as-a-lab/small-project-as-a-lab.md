@@ -3,6 +3,7 @@ title: How to turn a small project into a lab
 summary: 'Pick a question, change one condition and write down the result: a study
   plan that fits in one session.'
 created: 2026-09-08
+category: til
 updated: 2026-09-08
 status: published
 type: guide

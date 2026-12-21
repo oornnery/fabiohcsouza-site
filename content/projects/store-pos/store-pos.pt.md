@@ -1,21 +1,29 @@
 ---
 title: Store POS
-summary: Ponto de venda para loja pequena, em app desktop.
+summary: "Ponto de venda desktop para loja pequena, em Python e Flet: caixa com PIX e parcelamento, sessões de caixa, estoque e painel de vendas."
 ---
 
-Um ponto de venda desktop para loja pequena, do caixa ao fechamento do dia.
+Um ponto de venda para loja pequena, escrito em Python com Flet, que desenha a interface com Flutter. Roda num
+computador só, guarda os dados num arquivo SQLite local e vira um executável de Windows com `flet pack`. A interface é
+em português e inglês.
 
-## O que faz
+## O que funciona
 
 No caixa você busca produtos, monta o carrinho, deixa uma venda em espera para retomar depois e recebe em dinheiro,
-crédito (com parcelas), débito ou PIX, ligando a venda a um cliente se quiser. O caixa tem abertura, fechamento,
-sangria e o histórico de cada sessão.
+débito, crédito parcelado ou PIX. O caixa abre e fecha sessões e registra sangrias. O painel mostra a evolução das
+vendas num gráfico e separa as vendas por forma de pagamento.
 
-O painel mostra vendas, estoque baixo e as últimas transações, com o gráfico de vendas dos últimos 7 dias e as vendas
-por forma de pagamento em qualquer período. O estoque tem produtos, categorias, importação por CSV e nível mínimo por
-produto. Tem usuários Admin e Caixa, os dados da empresa no recibo, tema claro e escuro, inglês e português.
+O estoque tem produtos e categorias, com importação e exportação por CSV a partir de um modelo. Há telas de clientes e
+de histórico de vendas, e configurações de tema, idioma, usuários e dados da empresa. Os usuários são Admin ou Caixa,
+e as senhas usam bcrypt.
 
 ## Como é feito
 
-Python com Flet, que desenha a interface com Flutter. Cada tela é uma view; as regras de venda, caixa, estoque e login
-ficam em serviços; os dados ficam em SQLite pelo SQLModel. As senhas usam bcrypt.
+Cada tela é uma view; as regras de venda, caixa, estoque e login ficam em serviços; as tabelas são modelos do SQLModel
+sobre SQLite.
+
+## Limites
+
+Não imprime recibo nem emite nota fiscal (NF-e). As vendas em espera ficam num arquivo JSON, fora do banco. Não há
+testes nem CI, e o histórico é um commit só. Impressora, leitor de código de barras, relatórios e sincronização na
+nuvem estão no roadmap, não no código.

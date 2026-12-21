@@ -9,6 +9,10 @@
 {% set main_class = "home post-layout" %}
 {% set jsonld = schema.post(p, c, post) %}
 {% set langs = post.versions | list %}
+{% if post.tool %}{#- the tool at the top: its form (labs/tools/<tool>.html), the kit and its own CSS, its script -#}
+{% set page_css = ["labs/kit"] + (["labs/" ~ post.tool] if post.tool_css else []) %}
+{% set page_js = ["labs/" ~ post.tool] %}
+{% endif %}
 {% block main %}
     <article class="prose" lang="{{ p.html_lang if post.translated(p.lang) else html_langs[post.source] }}">
 {% if post.series %}
@@ -22,6 +26,9 @@
         <span>{{ _("Updated") }} <time datetime="{{ modified }}">{{ p.date(post.updated) }}</time></span>
 {% endif %}
         <span>{{ post.read }} {{ _("min read") }}</span>
+{% if post.category %}
+        {{ ui.category_link(p, post.category) }}
+{% endif %}
 {% set project = c.project_page(post.project) if post.project else None %}
 {% if project %}
         <a class="tag-link" href="{{ p.url('/projects/' ~ project.slug, site='portfolio') }}">{{ _("Project") }}: {{ project.title(p.lang) }}</a>
@@ -30,7 +37,9 @@
       <h1>{{ v.title }}</h1>
 {% if post.tags %}
       <div class="post-meta post-tags">
-{% for tag in post.tags %}        <a class="tag-link" href="{{ p.url('/tags/' ~ tag) }}">#{{ tag }}</a>
+{% set listed = c.blog.tags | map("first") | list %}
+{% for tag in post.tags %}        {% if tag in listed %}<a class="tag-link" href="{{ p.url('/tags/' ~ tag) }}">#{{ tag }}</a>{% else %}<span>#{{ tag }}</span>{% endif %}
+
 {% endfor %}
       </div>
 {% endif %}
@@ -50,6 +59,13 @@
         <span class="toc-bar-progress" aria-hidden="true"></span>
       </details>
 {% endif %}
+{% if post.tool %}
+      <section class="lab" data-lab="{{ post.tool }}" aria-label="{{ v.title }}">
+{% include "labs/tools/" ~ post.tool ~ ".html" %}
+        <noscript><p class="lab-note">{{ _("This tool runs in your browser and needs JavaScript.") }}</p></noscript>
+      </section>
+      <p class="lab-privacy">{{ _("Runs in your browser. Nothing you type here is sent to the server.") }}</p>
+{% endif %}
 {{ v.html | safe }}
 {% if post.parts %}
       <h2 id="parts">{{ _("Parts") }}</h2>
@@ -59,6 +75,12 @@
       </ul>
 {% endif %}
 {% if post.series %}{{ ui.series(p, post, "series-end") }}{% endif %}
+{% set tools = c.blog.tools(post.labs) %}
+{% if tools %}
+      <p class="post-tools"><span class="label">{{ _("Tools") }}</span>
+{% for tool in tools %}        <a href="{{ p.url('/posts/' ~ tool.slug) }}">{{ tool.v(p.lang).title }}</a>
+{% endfor %}      </p>
+{% endif %}
       <form class="like" id="like" method="post" action="{{ p.url('/api/posts/' ~ post.slug ~ '/like') }}" data-like="{{ post.slug }}">
         <button type="submit" class="tap" aria-label="{{ _('Like this post') }}" title="{{ _('Like this post') }}">{{ ui.icon(p, "heart") }}<span data-like-count>{{ likes }}</span></button>
       </form>
@@ -66,6 +88,15 @@
       <p class="muted">{{ _("Get new posts by e-mail.") }} <a href="{{ p.url('/subscribe') }}">{{ _("Subscribe →") }}</a></p>
 {% endif %}
         {{ ui.share(p, "share-end", v.title, langs) }}
+{% if related %}
+      <section class="related" aria-labelledby="related-posts">
+        <h2 id="related-posts">{{ _("Keep reading") }}</h2>
+        <ul class="items">
+{% for r in related %}{{ ui.post_item(p, r, badge=False) }}
+{% endfor %}
+        </ul>
+      </section>
+{% endif %}
 {% if prev or next %}
       <nav class="post-nav" aria-label="{{ _('More posts') }}">
         {% if prev %}<a href="{{ p.url('/posts/' ~ prev.slug) }}" rel="prev"><small>{{ _("← previous") }}</small>{{ prev.v(p.lang).title }}</a>{% else %}<span></span>{% endif %}

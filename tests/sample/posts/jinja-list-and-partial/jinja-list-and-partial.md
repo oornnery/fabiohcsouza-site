@@ -3,6 +3,7 @@ title: A Jinja list and a reused piece of template
 summary: The route hands over the data, the template builds the list and a macro avoids
   repeating the same item on two pages.
 created: 2026-10-12
+category: web
 updated: 2026-10-12
 status: published
 type: guide

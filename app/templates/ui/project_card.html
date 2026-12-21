@@ -1,0 +1,15 @@
+{#- project_card(p, w, eager=False, sizes=…, category=True, tags=True): a project with a cover, as a visual card.
+    The title's link covers the whole card (components.css); the project's own links stay on top, each one clickable. -#}
+{% macro project_card(p, w, eager=False, sizes="(min-width: 1100px) 24rem, (min-width: 560px) 50vw, 100vw", category=True, tags=True) -%}
+{% set href = ui.project_href(p, w) %}
+        <li class="card" data-item data-cat="{{ w.category }}">
+          <div class="card-body">
+            <h3 class="title">{% if href %}<a href="{{ href }}">{{ w.title(p.lang) }}</a>{% else %}{{ w.title(p.lang) }}{% endif %}</h3>
+            <p class="desc">{{ w.desc[p.lang] }}</p>
+            <p class="card-foot"><span class="meta">{{ ui.project_meta(p, w, category) }}</span><span class="card-links">{{ ui.project_links(p, w, post=False) }}</span></p>
+{% if tags and w.tags %}            <p class="item-tags">{% for tg in w.tags %}<a class="tag-link" href="{{ ui.tag_href(p, 'projects', tg) }}">#{{ tg }}</a>{% endfor %}</p>
+{% endif %}
+          </div>
+          {{ ui.picture(p, w.cover, sizes, eager) }}
+        </li>
+{%- endmacro %}

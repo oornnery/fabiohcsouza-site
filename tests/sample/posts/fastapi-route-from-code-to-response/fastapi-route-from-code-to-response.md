@@ -3,6 +3,7 @@ title: A FastAPI route, from code to HTTP response
 summary: A small example to follow the request's path, validate the input and test
   the response from the terminal.
 created: 2026-09-28
+category: web
 updated: 2026-09-28
 status: published
 type: guide

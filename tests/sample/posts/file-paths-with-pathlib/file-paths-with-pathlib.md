@@ -3,6 +3,7 @@ title: File paths with pathlib
 summary: Read a folder, split extensions and build paths without scattering slashes
   through the code.
 created: 2026-08-31
+category: automation
 updated: 2026-08-31
 status: published
 type: tutorial

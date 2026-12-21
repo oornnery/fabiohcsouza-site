@@ -30,6 +30,9 @@ One cookie, `theme`, remembers the light or dark theme for a year. Your browser 
 (local storage) and that the logo already typed itself in this visit (session storage). None of this is sent to me.
 When a form is protected by Cloudflare Turnstile, Cloudflare may set a cookie to check that the visit isn't a bot.
 
+The tools in some of the blog's posts run in your browser. What you paste or type into them, such as a SIP message, an SDP body or
+an IP address, is processed on your device and is not sent to the server or stored.
+
 ## Where the data is
 
 | Who | What | Why | Country |
@@ -46,4 +49,4 @@ take it elsewhere, to know who else received it, and to withdraw a consent you g
 [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev) and I answer within 15 days. You can also complain to
 Brazil's data protection authority, the ANPD.
 
-Updated on December 4, 2026.
+Updated on December 21, 2026.

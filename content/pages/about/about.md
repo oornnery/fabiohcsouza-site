@@ -1,14 +1,43 @@
 ---
 title: Hey, I'm Fabio
-lead: "I work as a network engineer (VoIP/SIP) and full-stack developer."
-open_to: "If you have a SIP trunk, SBC or network problem, or a system to build, [send me a message](/contact)."
-short: "I'm Fabio, a network engineer (VoIP/SIP) and full-stack developer."
+lead: "I'm a voice engineer and software developer, in telecom since 2018."
+short: "I'm Fabio, a voice engineer in São Paulo. I work on SIP networks between carriers and write the software around them."
+open_to: "I take freelance work on VoIP, PBXs, networks and software. See [what I do](/services) or [send me a message](/contact)."
 ---
 
-I've been in telecom since 2018, and at net2phone Brazil (IDT Corporation) since 2020.
+## Where I work
 
-I configure and maintain SBCs, SIP trunks, SS7 signaling, wholesale routes and carrier interconnects, and troubleshoot signaling and audio with SIP traces and packet captures. I also work with P2P links, ISP connections and BGP.
+I started in telecom in 2018. Since 2020 I've been a voice engineer at net2phone Brazil, part of IDT Corporation,
+on the carrier side of voice: the trunks, routes and interconnects that calls cross between one operator and another.
 
-I build the software around this work. [BA Manager](/projects/ba-manager) tracks ABR Telecom's interconnection fault reports alongside Jira, and [sipx](/projects/sipx) is an async SIP library for Python. I connect LLM agents to systems like these, with RAG pipelines, MCP servers and the harnesses that run the agents.
+I write code for the same work, in Python and FastAPI: scripts that automate operations, APIs and web tools, and I
+deploy them myself. Outside my job I write open-source libraries and take freelance work.
 
-I run the Linux servers these systems live on: Docker deploys through CI/CD, firewalls and WAFs, tunnels and VPNs between environments, and the monitoring, alerts and logs that show when something breaks. When it does, I'm in the incident response.
+## What I do
+
+I configure and maintain SBCs, SIP trunks, SS7 signaling, wholesale routes and carrier interconnects. When a call
+fails or the audio drops, I read the SIP and SDP exchange and the RTP stream in traces and packet captures until I
+find which side is wrong. I set up IP PBXs on Asterisk and Issabel.
+
+On the network side I work with P2P links, ISP connections, BGP, VLANs and routing.
+
+I run Linux servers: Docker deploys through CI/CD, firewalls and WAFs, tunnels and VPNs between environments, and the
+monitoring, alerts and logs that show when something breaks. When it does, I'm in the incident response. At home I
+keep the same habits on a small server, with Docker Compose stacks documented in
+[self-hosted](/projects/self-hosted).
+
+## What I build
+
+Most of my code is about SIP: Python libraries, a softphone and command-line tools. I build web and desktop
+applications too and, more recently, connect LLM agents to these systems with RAG pipelines and MCP servers. It is
+all in [Projects](/projects).
+
+## Tools I use
+
+- Voice: SIP, SDP, RTP, DTMF, SS7, SBCs, Asterisk, Issabel, PJSIP
+- Captures and traces: Wireshark, sngrep, HOMER
+- Networks: BGP, VLANs, routing, firewalls, WAFs, VPNs
+- Infrastructure: Linux, Docker, CI/CD with GitHub Actions, AWS, Cloudflare
+- Monitoring: Grafana, Zabbix, Splunk
+- Code: Python, FastAPI, TypeScript, JavaScript, React, Astro, Lua
+- AI: LLM agents, RAG, MCP

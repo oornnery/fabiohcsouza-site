@@ -96,7 +96,7 @@ def test_post_in_one_language_has_one_canonical_url_and_its_share_image(settings
     assert client.get("/media/posts/so-pt/shot.png").headers["content-type"] == "image/png"
     for bad in ("/media/posts/so-pt/so-pt.pt.md", "/media/posts/..%2F..%2Fsite.yml/x.png", "/media/secret/so-pt/shot.png"):
         assert client.get(bad).status_code == 404, bad
-    assert 'og:image" content="http://blog.localhost:8000/og.png"' in client.get("/posts/link-or-button").text
+    assert 'og:image" content="http://blog.localhost:8000/og/posts/link-or-button.png"' in client.get("/posts/link-or-button").text
     sitemap = client.get("/sitemap.xml").text
     assert "/pt/posts/so-pt</loc>" in sitemap and "8000/posts/so-pt</loc>" not in sitemap
     assert "<link>http://blog.localhost:8000/pt/posts/so-pt</link>" in client.get("/rss.xml").text
@@ -291,3 +291,107 @@ def test_newsletter_can_be_turned_off(settings, engine):
     assert off.post("/api/subscribe", json={"email": "a@x.dev"}, headers={"Origin": B_ORIGIN}).status_code == 404
     assert off.get("/unsubscribe?id=1&t=x").status_code == 400  # links already sent still answer (here: a bad token)
 
+
+
+# ---- categories, series, related posts
+
+def test_category_pages(blog):
+    html = blog.get("/category/web").text
+    assert "<h1>Web &amp; Systems</h1>" in html and "/posts/link-or-button" in html and "/posts/file-paths-with-pathlib" not in html
+    assert 'href="/category/web" aria-current="page"' in html
+    assert blog.get("/category/ai").status_code == 404  # a category without posts
+    assert blog.get("/category/nope").status_code == 404
+    sitemap = blog.get("/sitemap.xml").text
+    assert "/category/web</loc>" in sitemap and "/category/ai</loc>" not in sitemap
+    assert 'href="/category/voice"' in blog.get("/posts/reading-a-sip-ladder-488").text  # quiet link on the post
+    assert 'href="/category/web"' in blog.get("/posts").text  # the filter works without JavaScript
+
+
+def test_series_page(blog):
+    html = blog.get("/series").text
+    assert "Python meets the web" in html and "3 parts" in html and "/posts/jinja-list-and-partial" in html
+    assert "Séries" in blog.get("/pt/series").text or "/pt/posts/python-meets-the-web" in blog.get("/pt/series").text
+
+
+def _post(slug, created, tags=(), category=None, series=None):
+    import datetime as dt
+
+    from app.content.posts import Post, Version
+
+    return Post(slug=slug, created=dt.date.fromisoformat(created), updated=dt.date.fromisoformat(created), status="published",
+                type="post", tags=list(tags), read=1, repo=None, versions={"en": Version(slug, "", "", "", [], 1)},
+                category=category, series=series)
+
+
+def test_related_posts_rule():
+    from app.content.posts import Posts
+
+    me = _post("me", "2026-01-01", ["a", "b"], "web")
+    two = _post("two-tags", "2026-02-01", ["a", "b"])
+    one_new = _post("one-tag-new", "2026-05-01", ["a"])
+    one_old = _post("one-tag-old", "2026-03-01", ["a"])
+    cat = _post("same-category", "2026-06-01", [], "web")
+    none = _post("unrelated", "2026-07-01", ["z"], "til")
+    index = _post("index", "2026-08-01", ["a", "b"], "web")
+    part = _post("part", "2026-08-02", ["a", "b"], "web", series=index)
+    me.series, index.parts = index, [me, part]
+    posts = [none, cat, one_new, one_old, two, me, part, index]
+    ps = Posts(posts=posts, project_posts=[], by_slug={p.slug: p for p in posts}, tags=[])
+    # most shared tags, then the same category, then the newest; never itself, its series or an unrelated post
+    assert [p.slug for p in ps.related(me)] == ["two-tags", "one-tag-new", "one-tag-old"]
+    assert [p.slug for p in ps.related(me, limit=5)][-1] == "same-category"
+
+
+# ---- ```ladder
+
+LADDER = "UA Alice | Proxy | UA Bob\nAlice -> Proxy: INVITE <b>\nBob -x Proxy: 486 Busy\nProxy <- Bob: 200 OK\nnote: n\n...: RTP  # media"
+
+
+def test_ladder_fence_renders_an_accessible_svg_without_inline_styles():
+    from app.utils.markdown import render
+
+    html = render(f"```ladder\n{LADDER}\n```").html
+    assert '<figure class="ladder">' in html and 'role="img"' in html and "<title>UA Alice ↔ Proxy ↔ UA Bob</title>" in html
+    assert "INVITE &lt;b&gt;" in html and "<b>" not in html and "style=" not in html  # escaped; the CSP forbids styles
+    assert '<ol class="sr-only"><li>UA Alice → Proxy: INVITE &lt;b&gt;</li>' in html and "Bob → Proxy: 200 OK" in html
+    assert "ladder-cross" in html and "ladder-ok" in html and "ladder-err" in html and "RTP" in html and "media" not in html
+
+
+@pytest.mark.parametrize("source", ["", "A\nA -> A: x", "A | B\nA -> C: x", "A | B\nnot a step", "A | B", "A | B\nA -> B: " + "x" * 200])
+def test_invalid_ladder_is_a_plain_code_block(source):
+    from app.utils.markdown import render
+
+    html = render(f"```ladder\n{source}\n```").html
+    assert '<figure class="code">' in html and "<svg" not in html
+
+
+def test_code_blocks_and_captioned_images():
+    from app.utils.markdown import render
+
+    html = render('```python run.py\nx = 1\n```\n\n![alt](/assets/img/og-blog.png "A <caption>")\n').html
+    caption = '<figcaption class="code-name"><span class="code-file">run.py</span><span class="code-lang">python</span></figcaption>'
+    assert caption + "<pre>" in html
+    assert '<figure class="image"><img src="/assets/img/og-blog.png"' in html and "<figcaption>A &lt;caption&gt;</figcaption>" in html
+    assert 'title="' not in html
+
+
+def test_post_with_a_ladder_and_a_tool(blog):
+    assert '<figure class="ladder">' in blog.get("/pt/posts/reading-a-sip-ladder-488").text
+
+
+def test_post_links_the_tools_it_uses(settings, tmp_path):
+    import shutil
+
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    root = tmp_path / "content"
+    shutil.copytree(settings.content_dir, root)
+    post = root / "posts" / "reading-a-sip-ladder-488" / "reading-a-sip-ladder-488.md"
+    post.write_text(post.read_text(encoding="utf-8").replace("status: draft", "status: draft\nlabs: [sip-flow, nope]"), encoding="utf-8")
+    with pytest.raises(ValueError, match="nope"):
+        content.load(root, include_drafts=True)
+    post.write_text(post.read_text(encoding="utf-8").replace(", nope", ""), encoding="utf-8")
+    client = TestClient(create_app(settings.model_copy(update={"content_dir": root})), base_url=B_ORIGIN)
+    assert 'href="/posts/sip-flow"' in client.get("/posts/reading-a-sip-ladder-488").text  # its post, a draft shown in development

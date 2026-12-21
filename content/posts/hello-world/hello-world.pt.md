@@ -5,13 +5,16 @@
 title: Olá, mundo!
 summary: O primeiro post.    # uma frase para as listas e o card de compartilhamento
 created: 2026-11-22
-status: published            # sem ele, o post é rascunho (só em desenvolvimento)
+status: published            # sem ele, o post é rascunho (aparece só em desenvolvimento)
 tags: [blog]
 # updated: 2026-11-30        # aparece como "Atualizado" quando é depois de created
 # image: assets/cover.png    # imagem de compartilhamento, 1200x630
 # series: <slug>             # este post é parte daquele
 # part: 2                    # a posição dele na série
+# category: web             # voice | networks | automation | observability | security | web | ai | til
 # project: <slug>            # o projeto de que ele trata; as duas páginas se linkam
+# tool: sip-flow             # a ferramenta mostrada no topo (app/templates/labs/tools/<tool>.html)
+# labs: [sip-flow]           # ferramentas de outros posts que ele usa; linkadas enquanto esses posts estão publicados
 ---
 
 ```python

@@ -20,3 +20,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# written by `python -m app images` (the production image builds them)
+content/**/assets/*.webp

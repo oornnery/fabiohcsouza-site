@@ -5,6 +5,7 @@
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6); font: var(--text-sm) var(--font-sans); }
 .nav > a { padding: var(--space-1) 0; color: var(--muted); text-decoration: none; text-underline-offset: 6px; transition: color var(--dur); }
 .nav > a:hover { color: var(--fg); }
+/* the page you are on: ember underline, the same mark as the active filter and the table of contents */
 .nav > a[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent-ui); text-decoration-thickness: 2px; }
 .nav-icons { display: inline-flex; align-items: center; gap: 0; margin-right: calc(var(--space-2) * -1); }
 .nav-icons .icon { width: 1rem; height: 1rem; }
@@ -32,30 +33,29 @@
   .js .site-header.open .nav-icons { display: inline-flex; order: 4; margin: 0 0 0 calc(var(--space-2) * -1); }   /* then RSS, language, theme */
 }
 
-/* ---------- layout ---------- */
+/* ---------- page layouts ----------
+   The frame (--page-max) is wide; running text keeps a measure (--measure).
+   .page     one column of text, centered in the frame: the blog's lists, the newsletter, errors
+   .home     text + side column (blog home, post): the text keeps its measure, the side column sits on the right
+   .front    the portfolio home: projects (about 70%) + latest posts (about 30%), portfolio.css
+   .doc      an editorial page: one centered column (about, services, privacy), portfolio.css */
+.page { max-width: var(--measure); margin-inline: auto; }
 .home, .contact-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-12); }
 .home > *, .contact-layout > * { min-width: 0; }
 @media (min-width: 768px) {
-  .home { grid-template-columns: 2fr 1fr; gap: var(--aside-gap); }
-  .contact-layout { grid-template-columns: 1fr 1.5fr; gap: var(--aside-gap); }
+  .home { grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 20rem); justify-content: space-between; gap: var(--aside-gap); }
 }
+@media (min-width: 900px) { .contact-layout { grid-template-columns: minmax(0, 24rem) minmax(0, 36rem); gap: var(--aside-gap); } }
 
-/* ---------- footer ---------- */
+/* ---------- footer: brand, the site menus, elsewhere, copyright ---------- */
 .site-footer { margin-top: var(--space-24); padding-top: var(--space-8); border-top: 1px solid var(--line); color: var(--faint); font: var(--text-sm) var(--font-sans); }
 .foot-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: var(--space-8); }
 .foot-brand p { max-width: 22rem; margin: var(--space-2) 0 0; color: var(--muted); }
 .site-footer nav { display: flex; flex-direction: column; }
-.site-footer nav h2 { margin: 0 0 var(--space-2); color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
-.site-footer nav a { display: inline-flex; align-items: center; gap: 0.5em; width: fit-content; padding: 0.3em 0; color: var(--muted); text-decoration: none; }
-.site-footer nav a .icon { width: 0.9rem; height: 0.9rem; }
-.foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin: var(--space-6) 0 0; color: var(--faint); font-size: var(--text-2xs); }
+.site-footer nav h2 { margin: 0 0 var(--space-2); color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); }
+.site-footer nav a { display: inline-flex; align-items: center; gap: 0.5em; width: fit-content; padding: 0.3em 0; color: var(--muted); text-decoration: none; transition: color var(--dur); }
+.foot-bottom { margin: var(--space-8) 0 0; color: var(--faint); font-size: var(--text-2xs); }
 .foot-bottom a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--dur), text-decoration-color var(--dur); }
-.foot-bottom a:hover { color: var(--fg); text-decoration-color: var(--blue-ui); }
-.leds { display: inline-flex; gap: 6px; }
-.leds i { width: 6px; height: 6px; border-radius: 50%; background: var(--green-ui); }
-.leds i:nth-child(2) { background: var(--blue-ui); }
-.leds i:nth-child(3) { background: var(--amber-ui); }
-.leds i:nth-child(4) { background: var(--orange-ui); }
 @media (max-width: 640px) {
   .foot-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
   .foot-brand { grid-column: 1 / -1; }

@@ -1,0 +1,24 @@
+{#- /series: every series (a post that other posts name in `series:`) with its summary and its parts, in order. -#}
+{% extends "layout/base.html" %}
+{% set title = _("Series") %}
+{% set description = _("Posts that build on each other, in reading order.") %}
+{% block main %}
+    <h1>{{ _("Series") }}</h1>
+    <p class="lead">{{ description }}</p>
+{% for s in c.blog.series() %}
+{% set v = s.v(p.lang) %}
+    <section class="series-entry" aria-labelledby="s-{{ s.slug }}">
+      <h2 id="s-{{ s.slug }}"><a href="{{ p.url('/posts/' ~ s.slug) }}">{{ v.title }}</a></h2>
+{% set n = s.parts | length %}{% set last = s.parts | map(attribute="updated") | max %}
+      <p class="meta">{{ _("1 part") if n == 1 else _("%(n)s parts", n=n) }} · {{ _("Updated") }} <time datetime="{{ last }}">{{ p.date(last) }}</time></p>
+{% if v.summary %}
+      <p class="desc">{{ v.summary }}</p>
+{% endif %}
+      <ol class="series-parts">
+{% for part in s.parts %}        <li><a href="{{ p.url('/posts/' ~ part.slug) }}">{{ part.v(p.lang).title }}</a></li>
+{% endfor %}      </ol>
+    </section>
+{% else %}
+    <p class="empty">{{ _("No series yet.") }}</p>
+{% endfor %}
+{% endblock %}

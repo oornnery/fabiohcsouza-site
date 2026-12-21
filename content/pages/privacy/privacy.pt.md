@@ -31,6 +31,9 @@ curtiu (armazenamento local) e que o logo já se digitou nesta visita (armazenam
 para mim. Quando um formulário usa o Cloudflare Turnstile, a Cloudflare pode gravar um cookie para confirmar que a
 visita não vem de um robô.
 
+As ferramentas de alguns posts do blog rodam no seu navegador. O que você cola ou digita nelas, como uma mensagem SIP, um
+SDP ou um endereço IP, é processado no seu aparelho e não é enviado ao servidor nem guardado.
+
 ## Onde ficam os dados
 
 | Quem | O quê | Para quê | País |
@@ -47,4 +50,4 @@ lugar, saber com quem foram compartilhados e retirar um consentimento que deu. E
 [contact@fabiohcsouza.dev](mailto:contact@fabiohcsouza.dev) e eu respondo em até 15 dias. Você também pode
 reclamar à ANPD, a autoridade brasileira de proteção de dados.
 
-Atualizada em 4 de dezembro de 2026.
+Atualizada em 21 de dezembro de 2026.

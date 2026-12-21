@@ -1,0 +1,6 @@
+{#- project_row(p, w, category=True, tags=True): a project without a cover (a library, a tool), as a compact row. -#}
+{% macro project_row(p, w, category=True, tags=True) -%}
+{% set links = [] %}
+{% for kind, url in w.links.items() if kind != "post" %}{% set __ = links.append((kind, url)) %}{% endfor %}
+{{ ui.item(p, w.title(p.lang), ui.project_href(p, w) or None, w.desc[p.lang], w.tags if tags else [], "projects", links, ui.project_meta(p, w, category), attrs={"data-cat": w.category}) }}
+{%- endmacro %}

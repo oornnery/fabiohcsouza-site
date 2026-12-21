@@ -1,7 +1,21 @@
+{#- /about: the personal presentation (content/pages/about/), one centered column: the photo beside the title, lead
+    and place, the text, what I am open to and where to find me. -#}
 {% extends "layout/base.html" %}
+{% set fields, html = c.page("about", p.lang, p.url) %}
 {% set title = _("About") %}
 {% set description = _("About") ~ " " ~ me.name ~ ": " ~ me.role[p.lang] ~ "." %}
 {% set jsonld = schema.about(p, c) %}
+{% set main_class = "doc prose" %}
 {% block main %}
-{% include "portfolio/_about.html" %}
+    <header class="doc-head">
+      <img class="avatar" src="{{ p.asset(me.avatar) }}" alt="{{ me.name }}" width="88" height="88" decoding="async">
+      <h1>{{ fields.title | striptags }}</h1>
+      <p class="lead">{{ fields.lead | safe }}</p>
+      <p class="where">{{ ui.icon(p, "mappin") }}{{ me.location[p.lang] }}</p>
+    </header>
+    <div class="doc-body">
+{{ html | safe }}
+      <p class="open-to"><span class="dot" aria-hidden="true"></span><span>{{ fields.open_to | safe }}</span></p>
+{{ ui.links(p, me) }}
+    </div>
 {% endblock %}

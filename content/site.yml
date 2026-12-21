@@ -1,8 +1,11 @@
 # Personal data shared by both sites. Texts that need translation live in pages/*.md.
 name: Fabio Souza
-role:                   # footer, page descriptions and structured data
-  en: Network engineer (VoIP/SIP) and full-stack developer
-  pt: Engenheiro de redes (VoIP/SIP) e desenvolvedor full-stack
+role:                   # the home, footer, page descriptions and structured data
+  en: Network & VoIP Engineer, Software Developer
+  pt: Network & VoIP Engineer, Software Developer
+intro:                  # the home, under the name: one or two lines
+  en: "I've worked in telecom since 2018, on SIP trunks, SBCs and carrier interconnects. I build libraries, command-line tools, and web and desktop applications in Python and TypeScript."
+  pt: "Trabalho com telecom desde 2018, em troncos SIP, SBCs e interconexões entre operadoras. Desenvolvo bibliotecas, ferramentas de linha de comando e aplicações web e desktop em Python e TypeScript."
 company: net2phone Brazil (IDT Corporation)
 location:
   en: São Paulo, Brazil
@@ -17,6 +20,9 @@ city: São Paulo        # structured data (schema.org) and the footer
 country: BR
 knows_about:            # schema.org structured data (knowsAbout): the specific things, no generic ones
   - SIP
+  - SDP
+  - RTP
+  - DTMF
   - VoIP
   - SIP trunking
   - SBC
@@ -24,12 +30,19 @@ knows_about:            # schema.org structured data (knowsAbout): the specific 
   - Wholesale voice
   - Call routing
   - SS7
+  - Asterisk
+  - Issabel
+  - IP PBX
+  - PJSIP
   - BGP
+  - VLANs
+  - IP routing
   - Linux
   - Firewalls
   - WAF
   - AWS
   - Docker
+  - CI/CD
   - Network monitoring
   - Wireshark
   - sngrep
@@ -46,6 +59,8 @@ knows_about:            # schema.org structured data (knowsAbout): the specific 
   - HTML
   - CSS
   - FastAPI
+  - React
+  - Astro
   - AI agents
   - Agent harness
   - RAG

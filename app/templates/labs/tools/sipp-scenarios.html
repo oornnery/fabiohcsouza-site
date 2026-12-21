@@ -1,0 +1,99 @@
+<form class="lab-form" novalidate>
+  <label class="lab-field full">
+    <span>{{ _("Scenario") }}</span>
+    <select name="scenario">
+      <option value="uac">{{ _("UAC: basic call (INVITE, ACK, pause, BYE)") }}</option>
+      <option value="uas">{{ _("UAS: answers calls") }}</option>
+      <option value="options">{{ _("OPTIONS ping (trunk keepalive)") }}</option>
+      <option value="register">{{ _("REGISTER with digest authentication") }}</option>
+      <option value="invite-auth">{{ _("INVITE with 407 authentication") }}</option>
+      <option value="dtmf-pcap">{{ _("DTMF in RTP (RFC 4733, pcap)") }}</option>
+      <option value="dtmf-info">{{ _("DTMF in SIP INFO") }}</option>
+      <option value="csv-load">{{ _("Load test with a CSV file") }}</option>
+    </select>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Target host:port") }}</span>
+    <input name="target" type="text" value="203.0.113.10:5060" spellcheck="false" autocomplete="off" autocapitalize="off">
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Transport") }}</span>
+    <select name="transport">
+      <option value="udp">UDP</option>
+      <option value="tcp">TCP</option>
+      <option value="tls">TLS</option>
+    </select>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Local IP") }}</span>
+    <input name="localIp" type="text" placeholder="192.0.2.20" spellcheck="false" autocomplete="off" inputmode="decimal">
+    <small>-i</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Local port") }}</span>
+    <input name="localPort" type="text" inputmode="numeric" placeholder="5060" autocomplete="off">
+    <small>-p</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Caller") }}</span>
+    <input name="caller" type="text" placeholder="1001" spellcheck="false" autocomplete="off" autocapitalize="off">
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Callee") }}</span>
+    <input name="callee" type="text" value="1002" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <small>-s</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Auth user") }}</span>
+    <input name="authUser" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <small>-au</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Auth password") }}</span>
+    <input name="authPass" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <small>-ap</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Call duration (seconds)") }}</span>
+    <input name="duration" type="text" inputmode="numeric" placeholder="5" autocomplete="off">
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Calls per second") }}</span>
+    <input name="rate" type="text" inputmode="numeric" placeholder="10" autocomplete="off">
+    <small>-r</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Simultaneous calls") }}</span>
+    <input name="limit" type="text" inputmode="numeric" placeholder="30" autocomplete="off">
+    <small>-l</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Total calls") }}</span>
+    <input name="total" type="text" inputmode="numeric" value="1" autocomplete="off">
+    <small>-m</small>
+  </label>
+  <div class="lab-field">
+    <span class="lab-label">{{ _("Trace") }}</span>
+    <label class="lab-check"><input name="traceErr" type="checkbox" checked> -trace_err</label>
+    <label class="lab-check"><input name="traceMsg" type="checkbox"> -trace_msg</label>
+  </div>
+</form>
+<p class="lab-error" role="alert" data-error></p>
+<div class="lab-out" data-out aria-live="polite" hidden>
+  <h2>{{ _("Command") }}</h2>
+  <pre class="lab-pre" data-command></pre>
+  <div class="lab-actions">
+    <button type="button" data-copy="command">{{ _("Copy command") }}</button>
+  </div>
+  <ul class="lab-notes" data-notes></ul>
+  <div data-csv-wrap hidden>
+    <h2>users.csv</h2>
+    <pre class="lab-pre" data-csv></pre>
+  </div>
+  <h2>{{ _("Scenario XML") }}</h2>
+  <pre class="lab-pre lab-xml" data-xml tabindex="0"></pre>
+  <div class="lab-actions">
+    <button type="button" data-copy="xml">{{ _("Copy XML") }}</button>
+    <button type="button" data-download>{{ _("Download .xml") }}</button>
+  </div>
+</div>

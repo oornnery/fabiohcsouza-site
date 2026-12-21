@@ -13,8 +13,8 @@ visitor → Cloudflare → Tunnel → the site's container → Guard (app/core/s
 
 | Site | Routers (`app/api/routes/`) |
 | --- | --- |
-| portfolio | `portfolio.py` (pages), `contact.py` (`/api/contact`), `seo.py` (sitemap, robots, og.png, /media) |
-| blog | `blog.py` (pages, `/api/posts/<slug>/like`), `newsletter.py` (`/api/subscribe`, confirm, unsubscribe), `seo.py` (+ rss.xml) |
+| portfolio | `portfolio.py` (pages, redirects, the old `/labs` addresses), `contact.py` (`/api/contact`), `seo.py` (sitemap, robots, share images, /media) |
+| blog | `blog.py` (pages, `/api/posts/<slug>/like`), `newsletter.py` (`/api/subscribe`, confirm, unsubscribe), `seo.py` (+ rss.xml, atom.xml) |
 
 - One image, one container per site (`SITE=portfolio` or `blog`); in development one process serves both. The
   `Host` header picks the site.
@@ -41,12 +41,15 @@ app/
     routes/        portfolio, blog, contact, newsletter, seo
   core/            config (Settings), db (engine), security (Guard, rate limits, Turnstile, signed links), i18n
   content/         reads content/ once (reloads in development): pages, projects.py, posts.py
-  utils/           markdown, mail (SMTP), web (Page, render), schema (JSON-LD)
-  templates/       layout/, ui/ (one component per file, `ui.<name>(…)`), portfolio/, blog/, email/, error.html
+  utils/           markdown (with the ladder diagrams), mail (SMTP), web (Page, render), schema (JSON-LD), og (share images)
+  templates/       layout/, ui/ (one component per file, `ui.<name>(…)`), portfolio/, blog/, labs/tools/ (the tools' forms), email/, error.html
   locales/         pt_BR/LC_MESSAGES/messages.po
 ```
 
 Routes are plain `def` functions at module level that take what they need from FastAPI dependencies.
+
+Outside `app/`: `content/` (the sources), `tests/` (pytest; `tests/js/` holds the tools' logic tests, run by
+`tests/test_labs.py` through `node --test`) and `docs/`.
 
 ## Pages
 
@@ -56,14 +59,45 @@ A page is declared once on its site's router:
 router.add("/projects/{slug}", "portfolio/project.html", nav="/projects", context=_project, each=…, lastmod=…)
 ```
 
-That gives the GET route, the sitemap entry with its hreflang links, the menu link (with `menu=`) and the test that
-opens every page in both languages.
+That gives the GET route, the sitemap entry with its hreflang links (and the image of a project's cover or a post), the
+menu link (with `menu=`) and the test that opens every page in both languages. `tests/test_seo.py` audits all of them: one h1, no skipped heading level, alt text, canonical, unique title and description, share
+image, valid JSON-LD and internal links that resolve.
+
+## Browser tools
+
+A tool (the series `labs` on the blog) is a post that names it with `tool: <slug>`; the post shows the tool under its
+header and its documentation as the body. Four files carry the slug:
+
+| File | What |
+| --- | --- |
+| `content/posts/<slug>/<slug>.md`, `.pt.md` | the post: `tool: <slug>`, `series: labs`, `part:`, and the documentation |
+| `app/templates/labs/tools/<slug>.html` | its form and result markup, included by `blog/post.html` |
+| `app/static/assets/js/labs/<slug>.js` | its logic and its binding to the form; loaded on that post only (`page_js`) |
+| `tests/js/<slug>.test.js` | its logic tests (the script exports its pure functions for them) |
+
+`css/labs/kit.css` is the shared kit; a tool adds `css/labs/<slug>.css` only when the kit is not enough. A post naming
+a tool without its form or script stops the app at start. The tool runs in the browser; the server only serves the
+page and the files. The portfolio's old `/labs` and `/labs/<slug>` redirect to the blog's series post and tool post
+while that post is published, and answer 404 before.
+
+## Images
+
+An image in a content folder is served at `/media/<kind>/<slug>/<file>` with its width and height. `python -m app images` writes
+a WebP copy and the 640 and 1280 px widths next to each PNG or JPEG (`app/utils/markdown.py`, `sources`); pages
+then use the WebP with a `srcset`. The copies are not in git: the Docker `prod` stage runs the command while building.
+A project's cover and gallery are `Picture`s (`src`, size, `srcset`, alt per language).
+
+Share images are drawn on request with Pillow (`app/utils/og.py`): `/og.png` for the site and `/og/<kind>/<slug>.png`
+(1200×630; `kind` is `projects` or `posts`) in the language of the request, with the project's cover when it
+has one. Each distinct card is cached in memory; the route answers with an ETag. A post's own `image:` takes
+precedence in `og:image`.
 
 ## Templates and translation
 
 Jinja2 with autoescape and `StrictUndefined` (a missing variable fails loudly). `p` builds every link, asset URL and
 date; `c` is the content; `me` is `content/site.yml`. Interface strings are English in the code and Portuguese in the
-`.po` (Babel); dates and month names come from CLDR.
+`.po` (Babel); dates and month names come from CLDR. Strings used by JavaScript (`FS.t("…")`) reach the page in a
+`<meta name="fs:strings">`, limited to the scripts that page loads (`i18n.js_dict`).
 
 ## Data and e-mail
 

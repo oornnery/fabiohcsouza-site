@@ -17,7 +17,7 @@ from babel.dates import format_date, format_skeleton
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
 
-from ..content import Content
+from ..content import Content, posts, projects
 from ..core import i18n
 from ..core.config import APP, DOMAINS, STATIC, Settings
 from . import schema
@@ -87,8 +87,12 @@ class Page:
         return self.url(self.path, lang=self.lang if self.lang in langs else langs[0], absolute=True)
 
     def og_image(self, image: str | None = None) -> str:
-        """The share image: a post's own (its URL path, /media/…) or the site's og.png."""
-        return self.settings.site_url(self.site) + (image or "/og.png")
+        """The share image: a post's own (its URL path, /media/…) or the site's card (/og.png, in this language)."""
+        return self.settings.site_url(self.site) + image if image else self.url("/og.png", absolute=True)
+
+    def og_card(self, kind: str, slug: str) -> str:
+        """The generated share image of a project or post (app.api.routes.seo), in this language."""
+        return self.url(f"/og/{kind}/{slug}.png", absolute=True)
 
     def asset(self, name: str) -> str:
         return _asset(name) if self.settings.production else _asset.__wrapped__(name)  # production: files never change
@@ -122,6 +126,10 @@ class Page:
     def og_locale(self) -> str:
         return i18n.OG_LOCALE[self.lang]
 
+    def og_alternates(self, have: list[str] | None = None) -> list[str]:
+        """The og:locale of the other languages this page exists in."""
+        return [i18n.OG_LOCALE[lang] for lang in self.langs(have) if lang != self.lang]
+
     @property
     def status_phrase(self) -> str:
         """'not found', 'too many requests'… from the standard library (no list of our own)."""
@@ -130,9 +138,9 @@ class Page:
         except ValueError:
             return "error"
 
-    @property
-    def js_strings(self) -> str:
-        return i18n.js_dict(self.lang)
+    def js_strings(self, scripts: list[str] | None = None) -> str:
+        """The translations the page's scripts need (`scripts`: the page's own, page_js in head.html)."""
+        return i18n.js_dict(self.lang, tuple(scripts or ()))
 
 
 def _json_ld(data: dict) -> Markup:
@@ -174,7 +182,11 @@ def _environment() -> Environment:
 
 
 templates = _environment()
-template_globals(templates).update(schema=schema, html_langs=i18n.HTML_LANG)
+# the vocabularies of the content, key -> English label: {{ _(project_categories[project.category]) }}
+template_globals(templates).update(
+    schema=schema, html_langs=i18n.HTML_LANG, project_categories=projects.CATEGORIES, project_states=projects.STATES,
+    post_categories=posts.CATEGORIES,
+)
 
 
 def render(template: str, p: Page, content: Content, **context) -> str:

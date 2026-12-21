@@ -1,0 +1,70 @@
+{#- subnet-calculator: the labels are here, js/labs/subnet-calculator.js fills the [data-f] fields. -#}
+<form class="lab-form" autocomplete="off">
+  <label class="lab-field full">
+    <span>{{ _("Address and prefix or mask") }}</span>
+    <input type="text" name="input" data-f="input" value="192.0.2.130/26" spellcheck="false" autocapitalize="off" aria-describedby="subnet-hint">
+    <small id="subnet-hint">{{ _("192.0.2.130/26, 192.0.2.130 255.255.255.192, 192.0.2.130 0.0.0.63 or 2001:db8:abcd::1/56") }}</small>
+  </label>
+  <label class="lab-field">
+    <span>{{ _("Split into this many subnets") }}</span>
+    <input type="text" inputmode="numeric" name="split-count" data-f="split-count" placeholder="4">
+  </label>
+  <label class="lab-field">
+    <span>{{ _("or into subnets of prefix /") }}</span>
+    <input type="text" inputmode="numeric" name="split-prefix" data-f="split-prefix" placeholder="28">
+  </label>
+</form>
+<p class="lab-error" role="alert" hidden></p>
+<div class="lab-out" aria-live="polite">
+  <div data-v="4">
+  <dl class="lab-kv">
+    <dt>{{ _("Address") }}</dt><dd data-f="address"></dd>
+    <dt>{{ _("Network") }}</dt><dd data-f="cidr"></dd>
+    <dt>{{ _("Netmask") }}</dt><dd data-f="netmask"></dd>
+    <dt>{{ _("Wildcard mask") }}</dt><dd data-f="wildcard"></dd>
+    <dt>{{ _("Broadcast") }}</dt><dd data-f="broadcast"></dd>
+    <dt>{{ _("First host") }}</dt><dd data-f="first"></dd>
+    <dt>{{ _("Last host") }}</dt><dd data-f="lastHost"></dd>
+    <dt>{{ _("Addresses") }}</dt><dd data-f="addresses"></dd>
+    <dt>{{ _("Usable hosts") }}</dt><dd data-f="usable"></dd>
+    <dt>{{ _("Previous subnet") }}</dt><dd data-f="prev"></dd>
+    <dt>{{ _("Next subnet") }}</dt><dd data-f="next"></dd>
+    <dt>{{ _("Type") }}</dt><dd data-f="scope"></dd>
+    <dt>{{ _("Class (historic)") }}</dt><dd data-f="cls"></dd>
+  </dl>
+  </div>
+  <div data-v="6" hidden>
+  <dl class="lab-kv">
+    <dt>{{ _("Address") }}</dt><dd data-f="compressed"></dd>
+    <dt>{{ _("Expanded") }}</dt><dd data-f="expanded"></dd>
+    <dt>{{ _("Network") }}</dt><dd data-f="cidr"></dd>
+    <dt>{{ _("First address") }}</dt><dd data-f="first"></dd>
+    <dt>{{ _("Last address") }}</dt><dd data-f="lastHost"></dd>
+    <dt>{{ _("Addresses") }}</dt><dd data-f="addresses"></dd>
+    <dt>{{ _("Number of /64 subnets") }}</dt><dd data-f="slash64"></dd>
+    <dt>{{ _("Previous subnet") }}</dt><dd data-f="prev"></dd>
+    <dt>{{ _("Next subnet") }}</dt><dd data-f="next"></dd>
+    <dt>{{ _("Type") }}</dt><dd data-f="scope"></dd>
+    <dt>{{ _("Reverse zone") }}</dt><dd data-f="arpa"></dd>
+  </dl>
+  </div>
+  <p class="lab-note" data-f="note"></p>
+  <div data-v="4">
+    <h2>{{ _("Binary") }}</h2>
+    <dl class="lab-kv bits">
+      <dt>{{ _("Address") }}</dt><dd data-f="bin-address"></dd>
+      <dt>{{ _("Netmask") }}</dt><dd data-f="bin-netmask"></dd>
+      <dt>{{ _("Network") }}</dt><dd data-f="bin-network"></dd>
+    </dl>
+  </div>
+  <div data-f="split-out" hidden>
+    <h2>{{ _("Split") }}</h2>
+    <p class="lab-note" data-f="split-note"></p>
+    <div class="lab-table-wrap">
+      <table class="lab-table">
+        <thead><tr><th scope="col">{{ _("Subnet") }}</th><th scope="col">{{ _("Range") }}</th></tr></thead>
+        <tbody data-f="split-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>

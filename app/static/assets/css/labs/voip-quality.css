@@ -1,0 +1,4 @@
+/* voip-quality: the kit's fields set their own display, so [hidden] needs help */
+.lab-form [hidden], .lab-out [hidden] { display: none; }
+fieldset.lab-field { padding: 0; border: 0; }
+fieldset.lab-field > .lab-form { padding: 0; }

@@ -1,0 +1,32 @@
+/* ---------- the blog: categories, series, related posts, tools, figures ---------- */
+.prose figure.image { margin: 1.75em 0; }
+.prose figure.image img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
+
+/* the category: a quiet text link, in the meta line of a post, in lists and in the archive */
+.prose a.cat-link { color: var(--muted); font-weight: 400; text-decoration: none; }
+.prose .item-tags a.cat-link { color: var(--muted); }
+.prose .item-tags a.cat-link + a { margin-left: 0; }
+@media (hover: hover) { .prose a.cat-link:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent-ui); } }
+.prose .arch-list a.cat-link { margin-left: var(--space-2); font: var(--text-2xs) var(--font-mono); color: var(--faint); }
+.post-meta .cat-link { display: inline-block; min-height: 24px; padding: 0.2em 0; }
+.categories a:not([aria-current]) { text-decoration: none; }
+
+/* the tools (posts with a tool) a post uses: `labs:` */
+.prose .post-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); margin: var(--space-8) 0 0; font: var(--text-sm) var(--font-sans); }
+.post-tools .label { color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.prose .post-tools a { padding: 0.2em 0; color: var(--muted); font-weight: 400; }
+
+/* related posts, at the end of a post */
+.related { margin-top: var(--space-12); }
+.prose .related h2 { margin-top: 0; color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.related + .post-nav { margin-top: var(--space-8); }
+
+/* /series */
+.prose .series-entry { margin-top: var(--space-12); }
+.prose .series-entry h2 { margin: 0; }
+.prose .series-entry .meta, .prose .series-entry .desc { margin: var(--space-1) 0 0; color: var(--faint); font: var(--text-xs) var(--font-mono); }
+.prose .series-entry .desc { max-width: 65ch; color: var(--muted); font: var(--text-sm) / 1.6 var(--font-sans); }
+.prose ol.series-parts { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.prose .series-parts li { margin: 0.2em 0; }
+.prose .series-parts a { color: var(--text); font-weight: 400; text-decoration: none; }
+@media (hover: hover) { .prose .series-parts a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent-ui); } }

@@ -98,14 +98,48 @@ def test_projects_newest_first_with_their_own_page(portfolio):
     from app.content.projects import set_updated
 
     html = portfolio.get("/projects").text
-    assert html.index('id="work"') < html.index('id="open-source"')  # Work first
-    assert html.index("/projects/sipx") < html.index("/projects/icmpx")  # newer commit first
-    page = portfolio.get("/pt/projects/fabiohcsouza")
-    assert page.status_code == 200 and "Atualizado em" in page.text and "/media/projects/fabiohcsouza/" in page.text
+    assert html.index('id="voip"') < html.index('id="networks"') < html.index('id="libraries"')  # in the order of the categories
+    assert html.index("/projects/simple-phone") < html.index("/projects/sipx")  # by priority, then newer commit first
+    page = portfolio.get("/pt/projects/lohanapaz")
+    assert page.status_code == 200 and "Atualizado em" in page.text and "/media/projects/lohanapaz/" in page.text
     assert portfolio.get("/projects/nope").status_code == 404
     text = "---\ntitle: x\nupdated: 2020-01-01\n---\n\nbody\n"
     assert set_updated(text, "2026-11-21") == "---\ntitle: x\nupdated: 2026-11-21\n---\n\nbody\n"
     assert "updated: 2026-11-21\n---\n" in set_updated("---\ntitle: x\n---\n", "2026-11-21")
+
+
+def test_catalog_filters_by_category_without_javascript(portfolio):
+    from app.content.projects import CATEGORIES
+
+    html = portfolio.get("/projects").text
+    used = [key for key in CATEGORIES if f'data-cat-section="{key}"' in html]
+    assert used and all(f'href="?c={key}#{key}" data-cat="{key}"' in html for key in used)  # each filter is an anchor
+    assert html.count('aria-current="true"') == 1 and 'data-cat=""' in html  # "All" is the current one
+
+
+def test_cards_for_projects_with_a_cover_rows_for_the_rest(portfolio):
+    import re
+
+    html = portfolio.get("/projects").text
+    cards = re.findall(r'<li class="card"[^>]*>.*?</li>', html, re.S)
+    lohana = next(card for card in cards if "/projects/lohanapaz" in card)
+    assert 'src="/media/projects/lohanapaz/' in lohana and 'loading="lazy"' in lohana and 'alt="' in lohana
+    assert not any("/projects/ponto" in card for card in cards) and 'href="/projects/ponto"' in html  # no cover: a row
+    assert 'fetchpriority="high"' in portfolio.get("/").text  # the first row of the home is not lazy
+
+
+def test_project_page_shows_cover_and_zoomable_gallery(portfolio):
+    html = portfolio.get("/projects/lohanapaz").text
+    assert html.count("data-zoom") == 3 and 'class="gallery"' in html  # the cover and two screenshots, plain links without JS
+    assert 'target="_blank" rel="noopener noreferrer"' in html  # its site opens in a new tab
+
+
+def test_old_addresses_redirect(portfolio):
+    r = portfolio.get("/pt/projects/ba-manager", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/pt/projects/abr-system"
+    for old, new in {"/sobre": "/about", "/projetos": "/projects", "/servicos": "/services", "/contato": "/contact"}.items():
+        r = portfolio.get(old, follow_redirects=False)
+        assert r.status_code == 301 and r.headers["location"] == "/pt" + new
 
 
 def test_export_then_forget_a_person(engine, settings, capsys):

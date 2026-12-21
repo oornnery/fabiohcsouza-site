@@ -1,0 +1,4 @@
+{#- project_meta(p, w, category=True): the quiet line of a project in lists: category, "Work" (the code is not public), year. -#}
+{% macro project_meta(p, w, category=True) -%}
+{{ [_(project_categories[w.category]) if category else "", _("Work") if w.kind == "work" else "", (w.updated.year if w.updated else (w.year or "")) | string] | select | join(" · ") }}
+{%- endmacro %}

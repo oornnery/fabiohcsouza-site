@@ -28,6 +28,14 @@
 - 20 likes per 10 minutes per IP; the CSRF check applies as for the forms. The server can't tell who liked, so anyone
   can also take likes back within that limit: the total is an indication, not a count to trust.
 
+## Browser tools (blog)
+
+- A tool is shown by a blog post (`tool:`); the posts are parts of the series `labs`. The portfolio's old `/labs` and
+  `/labs/<slug>` redirect to the series post and the tool's post while that post is published, and answer 404 before.
+- Every tool runs in the visitor's browser. What is typed or pasted (SIP traces, SDP, addresses) is never sent to the
+  server, stored or logged: the scripts make no request and use no cookie or storage.
+- A tool needs JavaScript; without it the post shows the documentation and a note.
+
 ## Data retention
 
 Applied at start and once a day (`python -m app purge` applies it now).
@@ -54,7 +62,12 @@ together. The register, the routines (mailbox, backups, requests) and the incide
 
 ## Content
 
-- `status: published` goes live; a draft shows only in development.
+- A post with `status: published` goes live; without it, it is a draft. A project is live unless it has
+  `status: draft`. Drafts show only in development, and in production nothing links to one: lists, feeds, the sitemap,
+  a series and its previous/next links, and the `labs:` lists of projects and posts leave it out.
 - A post only in Portuguese shows in Portuguese on the English site too, with a note.
-- `BLOG=false` hides every link from the portfolio to the blog.
+- `BLOG=false` hides every link from the portfolio to the blog, and the posts from the portfolio's home and
+  project pages.
+- A project is `featured` (home) and ordered by `priority`; `aliases` redirect old addresses; the Portuguese names of
+  the pages (`/projetos`, `/sobre`, `/servicos`, `/contato`) redirect to `/pt/…`.
 - How to write each item: [content](content.md).

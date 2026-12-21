@@ -1,13 +1,55 @@
-/* ---------- code blocks (app.markdown: <figure class="code"> + Pygments classes with the "hl-" prefix) ----------
-   Syntax colors reuse the signal palette so code reads like the rest of the site in both themes. */
+/* ---------- code blocks (app.utils.markdown: <figure class="code"> + Pygments classes with the "hl-" prefix) ----------
+   Syntax colors: every one is ≥ 4.5:1 on --code-bg in light and dark (checked), none is the accent (ember), which
+   means "link / current" on the rest of the site. Comments use --muted, strings --green, numbers --blue. */
+.code {
+  --hl-keyword: light-dark(#6d28d9, #c4b5fd);   /* 6.5:1 · 9.6:1 */
+  --hl-type: light-dark(#0f766e, #5eead4);      /* 5.0:1 · 12.0:1 */
+  --hl-meta: light-dark(#be185d, #f9a8d4);      /* 5.5:1 · 9.8:1 */
+  --hl-del: var(--red);
+}
 .prose figure.code { margin: 1.75em 0; border-radius: var(--radius); background: var(--code-bg); overflow: hidden; }
-.prose figure.code pre { margin: 0; border-radius: 0; background: none; }
-.code-name { padding: var(--space-2) var(--space-6); border-bottom: 1px solid var(--line); color: var(--muted); font: var(--text-2xs) / 1.6 var(--font-mono); }
+.prose figure.code pre { margin: 0; padding: var(--space-4) var(--space-6); border-radius: 0; background: none; font: var(--text-xs) / 1.7 var(--font-mono); tab-size: 4; white-space: pre; }
+.prose figure.code pre:focus-visible { outline: 2px solid var(--accent-ui); outline-offset: -2px; }
+.code-name { display: flex; align-items: center; gap: var(--space-4); min-height: 2rem; padding: 0 var(--space-3) 0 var(--space-6); border-bottom: 1px solid var(--line); color: var(--muted); font: var(--text-2xs) / 1.6 var(--font-mono); }
+.code-file { min-width: 0; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
+.code-lang { margin-left: auto; color: var(--faint); }
+.code-copy { flex: none; min-height: 1.5rem; padding: 0 var(--space-2); border-radius: var(--radius); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color var(--dur), background var(--dur); }
+.code-copy.done { color: var(--green); }
+@media (hover: hover) { .code-copy:hover { background: var(--bg); color: var(--fg); } }
+@media (pointer: coarse) { .code-copy { min-height: var(--tap); } }
+@media (max-width: 560px) {
+  .prose figure.code pre { padding: var(--space-3) var(--space-4); font-size: 0.78rem; line-height: 1.6; }
+  .code-name { padding-left: var(--space-4); }
+}
 
-.code .hl-c, .code .hl-c1, .code .hl-cm, .code .hl-cs, .code .hl-ch, .code .hl-cp, .code .hl-cpf { color: var(--muted); font-style: italic; }
-.code .hl-k, .code .hl-kn, .code .hl-kd, .code .hl-kr, .code .hl-kc, .code .hl-ow, .code .hl-kt { color: var(--green); }
-.code .hl-s, .code .hl-s1, .code .hl-s2, .code .hl-sb, .code .hl-sd, .code .hl-se, .code .hl-sh, .code .hl-si, .code .hl-sx, .code .hl-sr, .code .hl-ss, .code .hl-sa, .code .hl-dl { color: var(--amber); }
-.code .hl-m, .code .hl-mi, .code .hl-mf, .code .hl-mh, .code .hl-mo, .code .hl-il { color: var(--orange); }
-.code .hl-nf, .code .hl-fm, .code .hl-nc, .code .hl-nd, .code .hl-nb, .code .hl-bp { color: var(--blue); }
-.code .hl-nt, .code .hl-na { color: var(--green); }
+.code .hl-c, .code .hl-c1, .code .hl-cm, .code .hl-cs, .code .hl-ch, .code .hl-go, .code .hl-gp { color: var(--muted); font-style: italic; }
+.code .hl-k, .code .hl-kn, .code .hl-kd, .code .hl-kr, .code .hl-kc, .code .hl-kp, .code .hl-ow, .code .hl-nt { color: var(--hl-keyword); }
+.code .hl-kt, .code .hl-nb, .code .hl-bp, .code .hl-ne, .code .hl-nn { color: var(--hl-type); }
+.code .hl-cp, .code .hl-cpf, .code .hl-nd, .code .hl-na, .code .hl-nl { color: var(--hl-meta); }
+.code .hl-s, .code .hl-s1, .code .hl-s2, .code .hl-sb, .code .hl-sd, .code .hl-se, .code .hl-sh, .code .hl-si, .code .hl-sx, .code .hl-sr, .code .hl-ss, .code .hl-sa, .code .hl-dl { color: var(--green); }
+.code .hl-m, .code .hl-mi, .code .hl-mf, .code .hl-mh, .code .hl-mo, .code .hl-mb, .code .hl-il, .code .hl-no { color: var(--blue); }
+.code .hl-nf, .code .hl-fm, .code .hl-nc { color: var(--fg); font-weight: 600; }
+.code .hl-gd { color: var(--hl-del); }
+.code .hl-gi { color: var(--green); }
+.code .hl-gh, .code .hl-gu, .code .hl-gs { color: var(--fg); font-weight: 600; }
+.code .hl-ge { font-style: italic; }
 .code .hl-err { color: inherit; }
+
+/* ---------- ```ladder: SIP ladder as inline SVG (colors from tokens, so both themes work) ---------- */
+.prose figure.ladder { margin: 1.75em 0; }
+.ladder-scroll { overflow-x: auto; padding: var(--space-3) var(--space-2); border-radius: var(--radius); background: var(--code-bg); }
+.ladder-scroll:focus-visible { outline: 2px solid var(--accent-ui); outline-offset: -2px; }
+.ladder svg { display: block; width: auto; max-width: none; height: auto; margin-inline: auto; color: var(--text); font: 400 13px var(--font-mono); }
+@media (min-width: 560px) { .ladder svg { max-width: 100%; } }
+.ladder-life { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.ladder-actor, .ladder-note { fill: var(--bg); stroke: var(--line-strong); }
+.ladder-name { fill: var(--fg); font-weight: 600; }
+.ladder-text { fill: var(--text); }
+.ladder-arrow { stroke: var(--fg); stroke-width: 1.5; }
+.ladder-head { fill: var(--fg); }
+.ladder-band { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.ladder-cross { stroke: var(--red); stroke-width: 2; fill: none; }
+.ladder-prov { fill: var(--muted); }
+.ladder-ok { fill: var(--green); }
+.ladder-err { fill: var(--red); }
+.prose figure.ladder figcaption, .prose figure.image figcaption { margin-top: var(--space-2); color: var(--faint); font: var(--text-xs) / 1.5 var(--font-mono); }

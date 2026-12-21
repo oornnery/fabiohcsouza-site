@@ -1,22 +1,35 @@
 ---
 title: dotfiles
-summary: "Meu ambiente de trabalho: configurações, scripts e as ferramentas que uso."
+summary: Meu desktop Arch Linux com Hyprland em pacotes do GNU Stow, com um script de instalação, um comando de tema que recolore tudo e o mesmo ambiente no WSL.
 ---
 
-Meu ambiente com Arch Linux no WSL, pronto para voltar ao Arch num desktop. Todo script pode rodar de novo sem quebrar.
+A configuração da minha máquina: Arch Linux com Hyprland e o shell Noctalia, zsh e bash, Helix e Neovim, Zellij,
+Alacritty. Cada pasta da raiz é um pacote do GNU Stow ligado no `$HOME`, sem framework em volta. No WSL os mesmos
+pacotes entram sem o desktop.
 
-## Como funciona
+## Máquina nova
 
-Para preparar uma máquina nova basta uma linha: clonar o repositório e rodar o `bootstrap`, que instala o git e o GNU Stow e aplica o
-arquivo da máquina. Cada pasta em `home/` é um pacote de configuração ligado no `$HOME` pelo Stow, e cada máquina tem
-um arquivo com as ferramentas, os pacotes de configuração e as pastas dela.
+```bash
+git clone https://github.com/oornnery/dotfiles ~/dotfiles
+cd ~/dotfiles && ./install.sh
+```
 
-O comando `dots` faz o resto: `apply` deixa a máquina igual ao arquivo, `status` mostra o que falta, `doctor` o que
-está quebrado e `migrate` roda mudanças que só acontecem uma vez. Ele também salva a lista de pacotes, troca o tema e
-abre as colas de comandos.
+O `install.sh` instala os pacotes, cria os links, as pastas da home, aplica o primeiro tema, troca o shell para zsh e
+sobe os serviços. Cada etapa pode rodar de novo e também sozinha, como em `./install.sh links`. O Stow liga arquivo
+por arquivo, então o que os programas gravam em tempo de execução nunca cai no repositório.
 
-## O que mais tem
+## No dia a dia
 
-O lado do Windows fica no mesmo repositório: GlazeWM, YASB, Windows Terminal, PowerShell, as configurações do WSL e os
-pacotes do winget. Tem também as configurações e prompts dos meus agentes de IA, e os arquivos compose dos serviços
-que hospedo. Um script de teste confere todos os scripts, também no CI.
+O `dots` é a porta de entrada, com um arquivo por subcomando: `pull` puxa o repositório, aplica o que mudou e
+recarrega; `status` mostra o que falta commitar ou enviar; os outros editam, ligam, testam, atualizam, abrem a
+documentação ou a lista de atalhos. O `theme <nome>` recolore terminal, shell, editores e desktop a partir de 24
+paletas, e cada atalho, comando e script está documentado em `docs/`, com busca também por um menu do desktop.
+
+O repositório guarda ainda o lado do Windows (PowerShell, Windows Terminal, GlazeWM, YASB, pacotes do winget) e a
+configuração dos meus agentes de IA: Claude Code, opencode e skills compartilhadas.
+
+## Limites
+
+Por enquanto só Arch; suporte a Debian está na lista de pendências. As configurações do desktop pressupõem Hyprland e
+Noctalia. Um script de teste roda shellcheck, actionlint, stow e as checagens de shell e Lua num contêiner Arch a cada
+push; as checagens de WSL e do desktop rodam só na minha máquina.

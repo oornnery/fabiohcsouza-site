@@ -1,0 +1,47 @@
+<form class="lab-form" data-form novalidate>
+  <label class="lab-field">
+    <span>{{ _("Example") }}</span>
+    <select data-example>
+      <option value="">{{ _("Choose an example") }}</option>
+      <option value="proxy">{{ _("Call through a proxy (100, 180, 200, ACK, BYE)") }}</option>
+      <option value="auth">{{ _("Call with 407 authentication") }}</option>
+      <option value="busy">{{ _("Call rejected with 486 (Asterisk debug format)") }}</option>
+      <option value="timeout">{{ _("INVITE retransmitted, then 408 (ngrep format)") }}</option>
+    </select>
+  </label>
+  <label class="lab-field full">
+    <span>{{ _("SIP trace") }}</span>
+    <textarea data-input rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{{ _('Paste the messages here: INVITE sip:... SIP/2.0, SIP/2.0 200 OK, and so on') }}"></textarea>
+    <small>{{ _("Accepted: sngrep and ngrep text, Asterisk sip set debug and pjsip logger output, or plain messages one after another.") }}</small>
+  </label>
+</form>
+<div class="lab-actions">
+  <button type="button" data-run>{{ _("Draw the flow") }}</button>
+  <button type="button" class="quiet" data-clear>{{ _("Clear") }}</button>
+</div>
+<p class="lab-error" role="alert" data-error></p>
+<div class="lab-out" data-out hidden aria-live="polite">
+  <div class="lab-form" data-call-row hidden>
+    <label class="lab-field full">
+      <span>{{ _("Dialog (Call-ID)") }}</span>
+      <select data-call></select>
+    </label>
+  </div>
+  <h2>{{ _("Ladder") }}</h2>
+  <div class="lab-ladder" data-ladder role="region" tabindex="0" aria-label="{{ _('Call flow diagram, scrolls sideways') }}"></div>
+  <p class="lab-note">{{ _("Click or focus an arrow, then use the arrow keys to move between messages. A dashed arrow is a retransmission.") }}</p>
+  <h2>{{ _("Endpoint names") }}</h2>
+  <div class="lab-form lab-aliases" data-aliases></div>
+  <h2>{{ _("Selected message") }}</h2>
+  <dl class="lab-kv" data-detail></dl>
+  <pre class="lab-pre" data-raw></pre>
+  <h2>{{ _("Findings") }}</h2>
+  <ul class="lab-findings" data-findings></ul>
+  <h2>{{ _("Summary") }}</h2>
+  <div class="lab-table-wrap" tabindex="0" role="region" aria-label="{{ _('Message summary, scrolls sideways') }}">
+    <table class="lab-table" data-table></table>
+  </div>
+  <div class="lab-actions">
+    <button type="button" data-copy>{{ _("Copy as text") }}</button>
+  </div>
+</div>

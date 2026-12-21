@@ -1,0 +1,5 @@
+{#- picture(p, pic, sizes, eager=False): an <img> of a content image (app.utils.markdown.Picture): the WebP and its
+    smaller widths when `python -m app images` wrote them, the size reserved, lazy unless it is in the first fold. -#}
+{% macro picture(p, pic, sizes, eager=False) -%}
+<img src="{{ pic.src }}"{% if pic.srcset %} srcset="{{ pic.srcset }}" sizes="{{ sizes }}"{% endif %} width="{{ pic.width }}" height="{{ pic.height }}" alt="{{ pic.alt[p.lang] }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}

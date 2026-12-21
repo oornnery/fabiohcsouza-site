@@ -1,7 +1,8 @@
 /* Client-side search over [data-item] rows (title, summary, tags), accent- and case-insensitive.
    Every word must match. Escape or the × button clears it; a live count says how many rows match, and when nothing
    does, one message under the field offers to clear it. ?q=#tag pre-fills it, and tag links pointing at this same
-   page fill it instead of reloading. No one-key shortcut: it would fire for speech and keyboard users (WCAG 2.1.4). */
+   page fill it instead of reloading. Rows hidden by a filter (data-out) don't count. After each run it fires
+   "fs:search" on the document. No one-key shortcut: it would fire for speech and keyboard users (WCAG 2.1.4). */
 FS.on(function () {
   "use strict";
   var input = document.querySelector("[data-search]");
@@ -25,6 +26,7 @@ FS.on(function () {
     if (empty) empty.hidden = !terms.length || n > 0;
     clear.hidden = !q;
     box.classList.toggle("has-value", !!q);
+    document.dispatchEvent(new Event("fs:search"));  // filters.js hides the sections left empty
   }
 
   clear.addEventListener("click", function () { run(""); input.focus(); });

@@ -1,0 +1,4 @@
+{#- category_link(p, key, cls=""): the category of a post as a quiet text link to its page. -#}
+{% macro category_link(p, key, cls="") -%}
+<a class="cat-link {{ cls }}" href="{{ p.url('/category/' ~ key, site='blog') }}">{{ ui.category_label(key) }}</a>
+{%- endmacro %}

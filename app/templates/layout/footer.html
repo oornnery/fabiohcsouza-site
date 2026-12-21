@@ -1,4 +1,4 @@
-{#- Footer: brand, the menus of the sites present (app.api.pages), elsewhere (with icons), copyright + the four status LEDs. -#}
+{#- Footer: brand + role, the menus of the sites present (app.api.pages: Services and Privacy live here), elsewhere, copyright. -#}
   <footer class="site-footer">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -21,5 +21,5 @@
         <a href="{{ me.socials.whatsapp }}">{{ ui.icon(p, "whatsapp") }}WhatsApp</a>
       </nav>
     </div>
-    <p class="foot-bottom"><span>© {{ now().year }} {{ me.name }} · <a href="{{ p.url('/about', site='portfolio') }}">{{ me.location[p.lang] }}</a></span><span class="leds" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+    <p class="foot-bottom">© {{ now().year }} {{ me.name }} · <a href="{{ p.url('/about', site='portfolio') }}">{{ me.location[p.lang] }}</a></p>
   </footer>

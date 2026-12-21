@@ -3,6 +3,7 @@ title: A form with a plain POST, no JavaScript
 summary: The browser already knows how to send a form. The route validates, saves
   and redirects; JavaScript comes later, if it's missed.
 created: 2026-10-05
+category: web
 updated: 2026-10-05
 status: published
 type: guide

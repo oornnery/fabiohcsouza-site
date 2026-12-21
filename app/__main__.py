@@ -10,7 +10,7 @@
     send-post <slug> [--send]   e-mail a published post to the subscribers (a dry run without --send)
     projects-dates              set each project's `updated` to the date of its last commit on GitHub
     i18n                        collect the strings to translate into app/locales/*/messages.po
-    images                      a WebP next to each PNG/JPEG in content/ (the pages then serve it)
+    images                      WebP copies of each PNG/JPEG in content/, full size and smaller widths (the pages then serve them)
 """
 
 import argparse
@@ -182,16 +182,23 @@ def i18n(_settings: Settings, _args: argparse.Namespace) -> int:
 
 
 def images(settings: Settings, _args: argparse.Namespace) -> int:
-    """A WebP next to each PNG/JPEG in content/. Originals stay (share images must be PNG/JPEG)."""
+    """A WebP next to each PNG/JPEG in content/, and the smaller widths the pages offer in `srcset`
+    (<name>.640.webp, <name>.1280.webp). Originals stay (share images must be PNG/JPEG); the copies are not in git:
+    the production image writes them when it is built."""
     from PIL import Image
+
+    from .utils.markdown import WIDTHS
 
     root = settings.content_dir
     for src in sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg")):
-        out = src.with_suffix(".webp")
-        if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
-            with Image.open(src) as im:
-                im.save(out, "WEBP", quality=82, method=6)
-            print(f"{src.relative_to(root)}: {src.stat().st_size // 1024} KB -> {out.stat().st_size // 1024} KB")
+        with Image.open(src) as im:
+            for width in (None, *(w for w in WIDTHS if w < im.width)):
+                out = src.with_suffix(f".{width}.webp" if width else ".webp")
+                if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
+                    continue
+                copy = im.resize((width, round(im.height * width / im.width)), Image.Resampling.LANCZOS) if width else im
+                copy.save(out, "WEBP", quality=82, method=6)
+                print(f"{out.relative_to(root)}: {out.stat().st_size // 1024} KB (original {src.stat().st_size // 1024} KB)")
     return 0
 
 

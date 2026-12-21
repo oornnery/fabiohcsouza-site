@@ -9,15 +9,19 @@ body {
   color: var(--text);
   font: var(--text-base) / var(--leading-body) var(--font-body);
 }
-h1, h2, h3, h4, .items .title { font-family: var(--font-heading); }
+h1, h2, h3, h4, .items .title, .card .title { font-family: var(--font-heading); }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }   /* width/height attributes reserve the space; the image keeps its proportions when narrowed */
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }   /* --accent, not -ui: 3:1 against the page */
-::selection { background: color-mix(in srgb, var(--blue-ui) 35%, transparent); color: var(--fg); }
+::selection { background: color-mix(in srgb, var(--accent-ui) 28%, transparent); color: var(--fg); }
 .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 560px) { body { padding: var(--space-8) var(--page-pad-x-sm); } }
+/* big monitors: everything grows a little (every size is in rem), so the frame fills more of the screen without
+   stretching lines; 2560px gets a ~1600px frame */
+@media (min-width: 1800px) { html { font-size: 106.25%; } }
+@media (min-width: 2400px) { html { font-size: 118.75%; } }
 
 /* ---------- utilities ---------- */
 .muted { color: var(--muted); }
@@ -29,7 +33,7 @@ button { font: inherit; color: inherit; }
   background: var(--fg); color: var(--bg); font: 500 var(--text-sm) var(--font-sans); text-decoration: none; border-radius: var(--radius);
 }
 .skip:focus { top: var(--space-4); }
-[hidden], [data-item][hidden], .show-more[hidden] { display: none !important; }
+[hidden], [data-item][hidden], [data-item][data-miss], [data-item][data-out], .show-more[hidden] { display: none !important; }   /* data-miss: search, data-out: a filter */
 
 /* tap-sized icon button (≥ 32px hit area, icon stays small) */
 .tap { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); padding: 0; background: none; border: 0; cursor: pointer; color: var(--muted); text-decoration: none; transition: color var(--dur); }
