@@ -7,6 +7,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
 
 ### Added
 
+- Blog: a post may have a `cover` (an image in its `assets/`, with `cover_alt` per language) shown under the
+  title; the eleven tool posts have one, a code block drawn in the site's dark theme.
 - Blog: eleven browser tools (SIP URI parser, SIP message parser, SIP flow, SIP response codes, SDP inspector, codec
   calculator, VoIP bandwidth, VoIP quality, SIPp scenarios, subnet calculator, IP converter), each shown at the top of
   a post that names it with `tool:`; the posts are the parts of the series `labs`, all drafts for now. The tools run

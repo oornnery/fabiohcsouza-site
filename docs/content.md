@@ -153,7 +153,9 @@ updated: 2026-10-20          # optional: shown as "Updated" when later than crea
 status: published            # without it, a draft: shown only in development
 category: web                # voice | networks | automation | observability | security | web | ai | til
 tags: [python, fastapi]
-image: assets/cover.png      # optional share image, 1200x630; without it the post gets a generated card
+cover: assets/cover.png      # optional: an image shown under the title, before the tool and the text
+cover_alt: What the cover shows.   # optional (the title when empty); <slug>.pt.md may have its own
+image: assets/share.png      # optional share image, 1200x630; without it the post gets a generated card
 series: python-meets-the-web # optional: this post is a part of that one
 part: 2                      # its position in the series
 project: sipx                # optional: the project it is about; both pages link to each other
