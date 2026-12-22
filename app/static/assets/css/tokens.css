@@ -31,7 +31,7 @@
   --space-6: 1.5rem;  --space-8: 2rem;   --space-12: 3rem;   --space-16: 4rem;  --space-24: 6rem;
 
   /* layout */
-  --page-max: 84rem;       /* 1344: the frame of header, main and footer; lists and grids use all of it */
+  --page-max: 66rem;       /* 1056, 960 inside the side padding: the one width of header, main and footer on every page */
   --measure: 42rem;        /* 672: a column of running text (~70 characters) */
   --page-pad-x: 3rem;
   --page-pad-x-sm: 1.5rem;

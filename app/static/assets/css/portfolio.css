@@ -95,7 +95,6 @@
 
 /* ---------- editorial pages (.doc: about, services, privacy) ----------
    Flat Markdown: on wide screens each h2 sits in a left column and what follows it in the right one (subgrid). */
-.doc { max-width: var(--measure); }   /* About, Services, Privacy: one column, at the left edge of the frame like every other page */
 .doc-head:has(.avatar) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }   /* the photo beside the name, lead and place */
 .prose .doc-head img.avatar { grid-row: 1 / span 3; float: none; width: 5.5rem; height: 5.5rem; margin: var(--space-1) 0 0; }
 .doc-head > :not(.avatar) { grid-column: -2; }
@@ -103,6 +102,5 @@
 .prose .doc-head .where { display: flex; align-items: center; gap: 0.4em; margin: var(--space-2) 0 0; color: var(--faint); font: var(--text-xs) var(--font-mono); }
 @media (max-width: 559px) { .prose .doc-head img.avatar { width: 3.5rem; height: 3.5rem; } .doc-head:has(.avatar) { column-gap: var(--space-4); } }
 .prose .doc-head .lead { margin-bottom: 0; }
-.doc-body { max-width: var(--measure); }
 .prose .doc-body h2 a { color: inherit; font-weight: inherit; }
 .doc-form .contact-form { margin-top: var(--space-6); }

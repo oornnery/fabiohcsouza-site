@@ -34,12 +34,11 @@
 }
 
 /* ---------- page layouts ----------
-   The frame (--page-max) is wide; running text keeps a measure (--measure).
-   .page     one column of text at the left edge of the frame: the blog's lists, the newsletter, errors
+   Every page fills the frame (--page-max); running text beside a side column keeps a measure (--measure).
+   .page     one column, the width of the frame: the blog's lists, the newsletter, errors
    .home     text + side column (blog home, post): the text keeps its measure, the side column sits on the right
    .front    the portfolio home: projects (about 70%) + latest posts (about 30%), portfolio.css
-   .doc      an editorial page: one column at the left edge of the frame (about, services, privacy), portfolio.css */
-.page { max-width: var(--measure); }
+   .doc      an editorial page: one column, the width of the frame (about, services, privacy), portfolio.css */
 /* with no side column to match, a list fills the frame like the blog's home does */
 @media (max-width: 1099px) { .page:has(.items, .series-entry) { max-width: none; } }
 .home, .contact-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-12); }
