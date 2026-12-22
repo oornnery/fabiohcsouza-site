@@ -280,6 +280,32 @@ def test_draft_post_images_stay_private_in_production(settings, tmp_path):
     assert client.get("/media/posts/secret/x.png").status_code == 404
 
 
+def test_post_cover_shows_under_the_title_with_its_alt_per_language(settings, tmp_path):
+    import shutil
+
+    import pytest
+    from fastapi.testclient import TestClient
+    from PIL import Image
+
+    from app.content import posts
+    from app.main import create_app
+
+    root = tmp_path / "content"
+    shutil.copytree(settings.content_dir, root)
+    folder = root / "posts" / "covered"
+    (folder / "assets").mkdir(parents=True)
+    front = "---\ntitle: Covered\ncreated: 2026-01-01\ncover: assets/cover.png\ncover_alt: A code block\n---\n\nText.\n"
+    (folder / "covered.md").write_text(front, encoding="utf-8")
+    (folder / "covered.pt.md").write_text("---\ntitle: Com capa\ncover_alt: Um bloco de código\n---\n\nTexto.\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="cover"):  # the file must exist in assets/
+        posts.load(root, include_drafts=True)
+    Image.new("RGB", (40, 25)).save(folder / "assets" / "cover.png")
+    client = TestClient(create_app(settings.model_copy(update={"content_dir": root})), base_url=B_ORIGIN)
+    en, pt = client.get("/posts/covered").text, client.get("/pt/posts/covered").text
+    assert '<figure class="post-cover"><img src="/media/posts/covered/cover.png"' in en and 'alt="A code block"' in en
+    assert 'alt="Um bloco de código"' in pt
+
+
 def test_newsletter_can_be_turned_off(settings, engine):
     from fastapi.testclient import TestClient
 

@@ -1,6 +1,7 @@
 ---
 title: Comparação de codecs VoIP
 summary: Os codecs VoIP mais comuns lado a lado, com a banda de cada um.
+cover_alt: "Um dicionário Python com os kbit/s de G.711, G.722 e G.729 com 20 ms, no nível IP e com a camada 2."
 ---
 
 ## O que mostra

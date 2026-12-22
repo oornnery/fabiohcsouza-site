@@ -1,6 +1,7 @@
 ---
 title: Conversor de endereços IP
 summary: Converte um endereço IPv4 ou IPv6 entre as notações.
+cover_alt: "192.0.2.130 como inteiro, em hexadecimal, octal e binário, IPv4-mapped e como nome DNS reverso."
 ---
 
 ## O que aceita

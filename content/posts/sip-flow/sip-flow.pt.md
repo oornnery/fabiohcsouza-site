@@ -1,6 +1,7 @@
 ---
 title: Fluxo de chamada SIP
 summary: Cole um trace SIP e veja a escada da chamada.
+cover_alt: "A escada em texto de uma chamada por um proxy: INVITE, 100, 180, 200, ACK, RTP e BYE."
 ---
 
 Um trace SIP é mais fácil de ler como escada do que como bloco de texto. Cole o que você capturou. A ferramenta desenha uma coluna por endpoint e uma seta por mensagem, e anota o que consegue concluir. O texto de cada mensagem fica a um clique. A tabela embaixo do diagrama tem a mesma informação, para leitor de tela ou para colar num chamado.

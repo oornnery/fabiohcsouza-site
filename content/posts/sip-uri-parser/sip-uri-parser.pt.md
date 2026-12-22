@@ -1,6 +1,7 @@
 ---
 title: SIP URI Parser
 summary: Separa uma URI SIP em partes e aponta o que está malformado.
+cover_alt: "Uma URI SIP separada em esquema, usuário, host, porta, parâmetro e header."
 ---
 
 ## O que ele lê

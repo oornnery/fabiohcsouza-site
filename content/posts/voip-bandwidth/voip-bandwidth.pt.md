@@ -1,6 +1,7 @@
 ---
 title: Calculadora de banda VoIP
 summary: Banda de N chamadas simultâneas, a partir do codec e do tempo de pacote.
+cover_alt: "Um trecho em Python que calcula a banda de uma chamada G.711 com 20 ms: 80 kbit/s no nível IP e 87,2 com Ethernet."
 ---
 
 ## O que calcula

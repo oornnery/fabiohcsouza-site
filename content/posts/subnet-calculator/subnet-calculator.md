@@ -1,6 +1,8 @@
 ---
 title: Subnet calculator (IPv4 and IPv6)
 summary: Network, range and mask of an IPv4 or IPv6 address with a prefix.
+cover: assets/cover.png
+cover_alt: "192.0.2.130/26 split into network, netmask, wildcard, broadcast and host range."
 created: 2026-12-21
 status: draft
 category: networks

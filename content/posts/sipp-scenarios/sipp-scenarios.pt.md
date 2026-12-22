@@ -1,6 +1,7 @@
 ---
 title: Cenários SIPp
 summary: Oito cenários SIPp, com o comando de cada um.
+cover_alt: "Dois comandos sipp: um atende na porta 5070, o outro faz uma chamada para 1002."
 ---
 
 O SIPp executa uma chamada SIP a partir de um arquivo XML. Estes são os cenários com que começo quando testo um PBX, um SBC ou um tronco: uma chamada, o lado que atende, um keepalive, autenticação, DTMF e um teste de carga. O gerador acima reescreve a linha de comando e o XML do cenário escolhido. Ele roda no navegador, e o XML só é baixado se você apertar o botão.

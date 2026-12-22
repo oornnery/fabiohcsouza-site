@@ -49,6 +49,9 @@
 {% if v.goal %}
       <p class="lead">{{ v.goal }}</p>
 {% endif %}
+{% if post.cover %}
+      <figure class="post-cover">{{ ui.picture(p, post.cover, "(min-width: 48rem) 42rem, 100vw", eager=True) }}</figure>
+{% endif %}
 {% if v.toc %}
       {#- phones (no side column): a bar that sticks to the top, names the section in view and fills as you read;
           tap it for the full table of contents -#}

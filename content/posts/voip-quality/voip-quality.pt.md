@@ -1,6 +1,7 @@
 ---
 title: Qualidade de chamada VoIP (E-model)
 summary: Estima R e MOS de uma chamada a partir de atraso, jitter e perda.
+cover_alt: "Uma função Python que converte R em MOS; R 93,2 dá 4,41."
 ---
 
 ## O que calcula

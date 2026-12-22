@@ -1,6 +1,7 @@
 ---
 title: SDP Inspector
 summary: Lê um SDP e aponta o que costuma quebrar o áudio.
+cover_alt: "Uma oferta SDP com um stream de áudio: PCMU, PCMA e telephone-event."
 ---
 
 ## O que ele lê

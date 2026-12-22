@@ -1,6 +1,8 @@
 ---
 title: VoIP bandwidth calculator
 summary: Bandwidth of N simultaneous calls, from the codec and the packet time.
+cover: assets/cover.png
+cover_alt: "A Python snippet that works out the bandwidth of a G.711 call at 20 ms: 80 kbit/s at IP level and 87.2 with Ethernet."
 created: 2026-12-21
 status: draft
 category: voice

@@ -407,3 +407,4 @@ class Translation(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     summary: str = ""
     goal: str = ""
+    cover_alt: str = ""  # a post's cover

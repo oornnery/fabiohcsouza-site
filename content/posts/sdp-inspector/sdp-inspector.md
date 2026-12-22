@@ -1,6 +1,8 @@
 ---
 title: SDP Inspector
 summary: Reads an SDP body and flags what usually breaks the audio.
+cover: assets/cover.png
+cover_alt: "An SDP offer with one audio stream: PCMU, PCMA and telephone-event."
 created: 2026-12-21
 status: draft
 category: voice

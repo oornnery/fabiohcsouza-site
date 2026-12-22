@@ -1,6 +1,7 @@
 ---
 title: Calculadora de sub-redes (IPv4 e IPv6)
 summary: Rede, faixa e máscara de um endereço IPv4 ou IPv6 com prefixo.
+cover_alt: "192.0.2.130/26 separado em rede, máscara, wildcard, broadcast e faixa de hosts."
 ---
 
 ## O que aceita

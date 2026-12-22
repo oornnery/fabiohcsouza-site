@@ -1,6 +1,7 @@
 ---
 title: SIP Message Parser
 summary: Lê uma mensagem SIP crua e explica cada header.
+cover_alt: "Um INVITE SIP com os headers Via, From, To, Call-ID, CSeq e Contact."
 ---
 
 ## O que ele lê

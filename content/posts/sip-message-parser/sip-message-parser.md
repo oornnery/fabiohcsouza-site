@@ -1,6 +1,8 @@
 ---
 title: SIP Message Parser
 summary: Reads a raw SIP message and explains each header.
+cover: assets/cover.png
+cover_alt: "A SIP INVITE with its Via, From, To, Call-ID, CSeq and Contact headers."
 created: 2026-12-21
 status: draft
 category: voice

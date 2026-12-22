@@ -1,6 +1,7 @@
 ---
 title: Códigos de resposta SIP
 summary: Os códigos de resposta SIP, com a RFC e o que cada um costuma significar.
+cover_alt: "Dez códigos de resposta SIP, do 100 Trying ao 503 Service Unavailable."
 ---
 
 ## O que tem na tabela

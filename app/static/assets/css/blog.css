@@ -1,6 +1,6 @@
 /* ---------- the blog: categories, series, related posts, tools, figures ---------- */
-.prose figure.image { margin: 1.75em 0; }
-.prose figure.image img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
+.prose figure.image, .prose figure.post-cover { margin: 1.75em 0; }
+.prose figure.image img, .prose figure.post-cover img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
 
 /* the category: a quiet text link, in the meta line of a post, in lists and in the archive */
 .prose a.cat-link { color: var(--muted); font-weight: 400; text-decoration: none; }
