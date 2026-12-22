@@ -3,6 +3,7 @@ title: Type hints don't speed Python up. Compiling with them does
 summary: The same three algorithms in plain Python, typed Python compiled with mypyc
   and Cython with C types, actually measured and explained one by one.
 created: 2026-10-02
+category: web
 updated: 2026-10-02
 tags:
 - python

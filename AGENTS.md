@@ -16,9 +16,10 @@ uv sync                                   # dependencies
 uv run task dev                           # both sites: http://portfolio.localhost:8000, http://blog.localhost:8000
 uv run task check                         # ruff, ty, bandit, djlint and pytest: what CI runs
 uv run task i18n                          # after changing interface strings; then fill the empty msgstr lines
+uv run python -m app images               # WebP copies of the content images (git-ignored; production builds them)
 ```
 
-Run `uv run task check` before saying a change is done. CI runs the same, plus `pip-audit` and the image build.
+Run `uv run task check` before saying a change is done (the Labs logic tests need Node.js). CI runs the same, plus `pip-audit` and the image build.
 
 ## Where things are
 
@@ -31,13 +32,14 @@ Run `uv run task check` before saying a change is done. CI runs the same, plus `
 | `app/api/deps.py` | settings, database, content, `render_page`, `Submit` (validation, rate limit, Turnstile for forms) |
 | `app/core/` | `config` (Settings), `db`, `security` (Guard, rate limits, Turnstile, signed links), `i18n` |
 | `app/models.py`, `app/crud.py` | tables and form input; reads, writes and data retention |
-| `app/content/` | reads `content/`: pages, `projects.py`, `posts.py` |
-| `app/utils/` | `markdown`, `mail` (SMTP), `web` (Page, render), `schema` (JSON-LD) |
-| `app/templates/` | `layout/`, `ui/` (one macro per file, called as `ui.<name>(…)`), `portfolio/`, `blog/`, `email/` |
-| `content/` | `pages/`, `projects/`, `posts/`: one folder per item, `<slug>.md` (English) + `<slug>.pt.md`, images in `assets/` |
-| `tests/` | pytest; `tests/sample/posts/` are the sample posts (production ships no fake posts) |
-| `app/static/` | CSS, JavaScript, fonts and icons, served at `/assets` |
+| `app/content/` | reads `content/`: pages, `projects.py`, `posts.py` (a post with `tool:` shows a browser tool) |
+| `app/utils/` | `markdown` (and the `ladder` diagrams), `mail` (SMTP), `web` (Page, render), `schema` (JSON-LD), `og` (share images) |
+| `app/templates/` | `layout/`, `ui/` (one macro per file, called as `ui.<name>(…)`), `portfolio/`, `blog/`, `labs/tools/<slug>.html` (a tool's form, shown by the post that names it in `tool:`), `email/` |
+| `content/` | `pages/`, `projects/`, `posts/` (the tools are posts of the series `labs`): one folder per item, `<slug>.md` (English) + `<slug>.pt.md`, images in `assets/` |
+| `tests/` | pytest; `tests/sample/posts/` are the sample posts (production ships no fake posts); `tests/js/` are the tools' logic tests (`node --test`, run by `tests/test_labs.py`) |
+| `app/static/` | CSS, JavaScript, fonts and icons, served at `/assets`; `js/labs/` and `css/labs/` are the browser tools |
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose files; CI that publishes the image to GHCR |
+| `docs/` | the documentation; `docs/editorial/` is the backlog of posts to write; `CHANGELOG.md` at the root |
 | `.env.example` | every setting, with the development values; production reads `.env` at the root |
 
 ## Rules

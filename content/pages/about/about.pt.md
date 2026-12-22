@@ -1,14 +1,35 @@
 ---
-title: Oi, eu sou o Fabio
-lead: "Trabalho como engenheiro de redes (VoIP/SIP) e desenvolvedor full-stack."
-open_to: "Se você tem um problema com tronco SIP, SBC ou rede, ou um sistema para construir, [me mande uma mensagem](/contact)."
-short: "Sou o Fabio, engenheiro de redes (VoIP/SIP) e desenvolvedor full-stack."
+title: Oi, eu sou o Fabio Souza
+lead: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+short: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+open_to: "Precisando de ajuda com algo? [Fale comigo](/contact)."
 ---
 
-Trabalho com telecom desde 2018 e estou na net2phone Brazil (IDT Corporation) desde 2020.
+## O que eu faço
 
-Configuro e mantenho SBCs, troncos SIP, sinalização SS7, rotas wholesale e as interconexões com operadoras, e faço troubleshooting de sinalização e áudio com traces SIP e capturas de pacotes. Também trabalho com links P2P, conexões com ISPs e BGP.
+Gerencio a sinalização de troncos SIP, rotas e interconexões e respondo a incidentes críticos. Também sou responsável
+por ativar novas interconexões P2P, da cotação à ativação física em datacenter.
 
-Desenvolvo o software em volta desse trabalho. O [Gestor de BAs](/projects/ba-manager) acompanha os BAs de interconexão da ABR Telecom junto com o Jira, e o [sipx](/projects/sipx) é uma biblioteca SIP assíncrona em Python. Ligo agentes de LLM a sistemas assim, com pipelines de RAG, servidores MCP e os harnesses que executam os agentes.
+Em voz, configuro SBCs, troncos SIP, sinalização SS7 e rotas wholesale, e monto PABX IP com Asterisk e Issabel. Faço
+análise e troubleshooting de SIP, SDP e RTP em traces e capturas de pacotes.
 
-Cuido dos servidores Linux onde esses sistemas rodam: deploys com Docker por CI/CD, firewalls e WAF, túneis e VPNs entre os ambientes, e o monitoramento, os alertas e os logs que mostram quando algo quebra. Quando quebra, eu entro na resposta ao incidente.
+Em redes e infraestrutura, trabalho com links P2P, conexões com ISPs, BGP, VLANs e roteamento, e administro
+servidores Linux: deploys com Docker por CI/CD, firewalls e WAF, túneis e VPNs, monitoramento, alertas e logs.
+
+Como desenvolvedor, implemento desde automações do dia a dia até sistemas full stack, desktop e web, da arquitetura
+ao deploy e ao monitoramento.
+
+## O que eu construo
+
+Construo bibliotecas em Python para SIP, um softphone e ferramentas de linha de comando. Também faço aplicações web
+e desktop e, mais recentemente, agentes de LLM com RAG e servidores MCP ligados a esses sistemas. Veja mais em [Projetos](/projects).
+
+## Ferramentas que eu uso
+
+- Voz: SIP, SDP, RTP, DTMF, SS7, SBCs, Aligera, Asterisk, Issabel, PJSIP
+- Capturas e traces: Wireshark, sngrep, HOMER
+- Redes: BGP, VLANs, roteamento, firewalls, WAF, VPNs, Juniper
+- Infraestrutura: Linux, Docker, CI/CD com GitHub Actions, AWS, Cloudflare
+- Monitoramento: Grafana, Zabbix, Splunk
+- Código: Python, FastAPI, TypeScript, JavaScript, React, Astro, Lua
+- IA: agentes de LLM, RAG, MCP

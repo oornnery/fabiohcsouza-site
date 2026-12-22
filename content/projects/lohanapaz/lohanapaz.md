@@ -1,28 +1,37 @@
 ---
 title: Lohana Paz website
 kind: work
-summary: Landing page that presents Lohana Paz's advertising work and brings clients to WhatsApp. Static Astro on Cloudflare.
-tags: [astro, typescript, cloudflare, web]
+category: web
+updated: 2026-12-09
+summary: Portfolio of Lohana Paz, who works in advertising and video in São Paulo.
+tags: [astro, typescript, css, cloudflare]
 site: https://lohanapaz.com
-year: 2026
-updated: 2026-10-23
+featured: true
+priority: 30
+cover: assets/home.png
+cover_alt: The top of lohanapaz.com on a desktop, a dark section with the headline in a serif face, two buttons and three tilted video stills of her work.
+gallery:
+  - image: assets/mobile.png
+    alt: The same headline on a phone, with the menu button at the top and the green WhatsApp button floating at the bottom right.
+  - image: assets/services.png
+    alt: The services section on a desktop, the heading on the left and three numbered services on the right, social strategy, visual direction and photo and audiovisual, above a card about event coverage.
 ---
 
-The website of Lohana Paz, who works in advertising: a single page in Portuguese with who she is, her services, her
-work, how a project goes and a way to talk to her on WhatsApp.
+The site of Lohana Paz, who works in advertising, communication and audiovisual in São Paulo. The goal is to present
+her work and lead the visitor to a conversation on WhatsApp. I built the site and maintain the code and the deploys.
 
-![The home page](assets/home.png)
+## What it delivers
 
-## How it is built
+- One page with the presentation, services, work, process and contact
+- Each piece of work opens a modal with a gallery and video
+- Her latest Vimeo videos come in on each deploy
 
-Astro renders the whole page to HTML at build time. Each section is a component with its own CSS and a small
-TypeScript script for what moves: the menu, the work carousel, the project modal and the animations. The copy and the
-projects are JSON files in content collections, checked with zod, and the images are resized and hashed at build.
+## Architecture
 
-Cloudflare serves the files from a Worker's static assets. The only code that runs on the server is one route that
-records clicks in Analytics Engine, with an origin check and a rate limit. Visits come from Cloudflare Web Analytics,
-and Google Ads only loads after the visitor accepts cookies.
+Astro builds static HTML, served by a Cloudflare Worker. Each section is a component with its own CSS, and the texts
+are content collections validated with zod. There is no Tailwind and no front-end framework.
 
-Each push runs type checks, tests and the build on GitHub Actions, and Cloudflare deploys the Worker.
+## Challenges
 
-![The page on a phone](assets/mobile.png)
+Measuring clicks without a cookie: a route records the kind of click, the country and whether it came from a phone,
+with no IP or identifier. The Google Ads tag loads only after the visitor accepts cookies.

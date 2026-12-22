@@ -3,6 +3,7 @@ title: What to keep after solving a problem
 summary: The discarded hypothesis, the command that helped and the decision you made.
   Notes that pay off when the problem comes back.
 created: 2026-09-01
+category: til
 updated: 2026-09-01
 status: published
 type: note

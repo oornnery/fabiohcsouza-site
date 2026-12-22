@@ -12,8 +12,10 @@ To report a problem: [SECURITY.md](../SECURITY.md).
 | Newsletter links | signed with `SECRET_KEY` (HMAC), compared in constant time |
 | Settings | production refuses to start with an http URL, no mail server, no `CLIENT_IP_HEADER` or a short `SECRET_KEY` |
 | Files | `/assets` and `/media` serve only their own folders; `/media` serves only images, and no draft post's images in production |
+| Share images | `/og/<kind>/<slug>.png` draws a card only for a project or post that exists (404 otherwise, nothing of a draft in production); the slug is checked against the same pattern as `/media`, and a project's cover is read only from its own `assets/` |
+| Browser tools | the tools in blog posts process what is typed in the browser only: no request, no storage; their scripts are plain files under the same CSP (no inline script or style) |
 | Privacy | fonts on the same domain, no ads or tracking, logs without message contents or addresses, no access log in production (the newsletter links carry tokens), logs rotate |
-| Dependencies | `pip-audit` in CI; pinned base images; Dependabot pull requests every week |
+| Dependencies | `pip-audit` in CI (CVE-2026-137940 in Pillow's ImageMath is ignored until a fixed release exists: the site does not call it); pinned base images; Dependabot pull requests every week |
 
 ## Up to you in production
 

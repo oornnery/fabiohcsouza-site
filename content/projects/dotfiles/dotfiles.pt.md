@@ -1,22 +1,24 @@
 ---
 title: dotfiles
-summary: "Meu ambiente de trabalho: configurações, scripts e as ferramentas que uso."
+summary: Meu Arch Linux com Hyprland, em pacotes do GNU Stow.
 ---
 
-Meu ambiente com Arch Linux no WSL, pronto para voltar ao Arch num desktop. Todo script pode rodar de novo sem quebrar.
+A configuração da minha máquina: Arch Linux com Hyprland, zsh, Helix, Neovim, Zellij e Alacritty. O objetivo é
+montar uma máquina nova com um comando.
 
-## Como funciona
+## O que entrega
 
-Para preparar uma máquina nova basta uma linha: clonar o repositório e rodar o `bootstrap`, que instala o git e o GNU Stow e aplica o
-arquivo da máquina. Cada pasta em `home/` é um pacote de configuração ligado no `$HOME` pelo Stow, e cada máquina tem
-um arquivo com as ferramentas, os pacotes de configuração e as pastas dela.
+- `install.sh` instala os pacotes, cria os links, aplica o tema e sobe os serviços
+- `dots` para o dia a dia: puxar, aplicar, ver o status e abrir a documentação
+- `theme <nome>` recolore terminal, shell, editores e desktop a partir de 24 paletas
+- O lado do Windows e a configuração dos meus agentes de IA
 
-O comando `dots` faz o resto: `apply` deixa a máquina igual ao arquivo, `status` mostra o que falta, `doctor` o que
-está quebrado e `migrate` roda mudanças que só acontecem uma vez. Ele também salva a lista de pacotes, troca o tema e
-abre as colas de comandos.
+## Arquitetura
 
-## O que mais tem
+Cada pasta da raiz é um pacote do GNU Stow ligado no `$HOME`, sem framework em volta. No WSL os mesmos pacotes entram
+sem o desktop.
 
-O lado do Windows fica no mesmo repositório: GlazeWM, YASB, Windows Terminal, PowerShell, as configurações do WSL e os
-pacotes do winget. Tem também as configurações e prompts dos meus agentes de IA, e os arquivos compose dos serviços
-que hospedo. Um script de teste confere todos os scripts, também no CI.
+## Desafios
+
+O Stow liga arquivo por arquivo, para o que os programas gravam em tempo de execução não cair no repositório. Cada
+etapa do `install.sh` pode rodar de novo e também sozinha.

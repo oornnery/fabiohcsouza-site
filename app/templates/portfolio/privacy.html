@@ -2,8 +2,13 @@
 {% set fields, html = c.page("privacy", p.lang, p.url) %}
 {% set title = fields.title %}
 {% set description = fields.lead %}
+{% set main_class = "doc prose" %}
 {% block main %}
+    <header class="doc-head">
       <h1>{{ fields.title }}</h1>
       <p class="lead">{{ fields.lead }}</p>
+    </header>
+    <div class="doc-body">
 {{ html | safe }}
+    </div>
 {% endblock %}

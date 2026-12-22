@@ -1,33 +1,35 @@
 ---
 title: sipx
 kind: open_source
-year: 2025
-summary: An async SIP library for Python, in the style of httpx.
-tags: [python, sip, voip, rtp, asyncio]
-repo: https://github.com/oornnery/sipx
+category: voip
 updated: 2026-06-14
+summary: Async SIP client for Python, with an httpx-style API.
+tags: [python, sip, sdp, rtp, asyncio]
+featured: true
+priority: 80
+repo: https://github.com/oornnery/sipx
+pypi: https://pypi.org/project/sipx/
+labs: [sip-message-parser, sip-uri-parser]
+cover: assets/code.png
+cover_alt: A Python example with sipx, registering extension 1001 on a PBX with digest authentication and printing the status of the response.
 ---
 
-`sipx` sends SIP from Python the way httpx sends HTTP: one async client, one settings object and optional Digest
-authentication. It has no runtime dependencies and needs Python 3.14.
+sipx is a SIP client in Python shaped like httpx: an `AsyncClient`, a `Settings` object and Digest authentication.
+The goal is to send SIP from a script in a few lines. It has no runtime dependencies.
 
-```python
-async with AsyncClient(settings=settings, auth=auth) as client:
-    response = await client.register("sip:pbx.example.com:5060")
-    print(response.status_code, response.reason)
-```
+## What it delivers
 
-## What it does
+- REGISTER, OPTIONS, MESSAGE, INVITE, SUBSCRIBE, ACK, BYE and CANCEL, and `request()` for any other method
+- The `history` of each response, with the provisionals and the authentication challenges
+- Digest with MD5 and SHA-256, over UDP, TCP and TLS
+- A SIP parser, an SDP model and RTP code with G.711 and DTMF, with no I/O
 
-As a client it sends REGISTER, OPTIONS, MESSAGE, INVITE, SUBSCRIBE, ACK, BYE, CANCEL and any other method, and it
-can also answer requests as a server. It follows the RFC rules that matter on a real network: UDP retransmission,
-the automatic ACK on a failed INVITE, rport, reliable provisional responses (PRACK), and Digest with MD5 or SHA-256.
+## Architecture
 
-For media it negotiates SDP (PCMU, PCMA and DTMF events) and has RTP with G.711, RFC 4733 DTMF and a jitter buffer,
-so an example can place a call and play audio.
+In layers: parser and serializer, then transactions, dialogs and authentication, then the transports and finally the
+client. The lower layers do no I/O and are tested on their own.
 
-## How it is organized
+## Challenges
 
-The SIP, SDP and RTP code is sans-I/O: parsers and serializers that don't touch the network, tested on their own.
-Above them sit the transactions, dialogs and authentication, then the UDP, TCP and TLS transports, and the client on
-top. Event hooks see every request and response, which helps when debugging a call.
+Following RFC 3261 where a real network needs it: UDP retransmission with T1/T2 backoff, the automatic ACK of a
+non-2xx response, rport and PRACK. G.711 is written in Python because `audioop` left the standard library in 3.13.

@@ -1,26 +1,25 @@
 ---
 title: Store POS
 kind: open_source
-year: 2025
-summary: A point of sale for small shops, as a desktop app.
+category: software
+updated: 2025-12-22
+summary: Desktop point of sale for a small shop, in Python and Flet.
 tags: [python, flet, sqlmodel, sqlite]
 repo: https://github.com/oornnery/Store-POS
-updated: 2025-12-22
 ---
 
-A desktop point of sale for a small shop, from the checkout to the end of the day.
+Store POS is a point of sale for a small shop, written in Python with Flet. The goal is to run on a single computer,
+with no server.
 
-## What it does
+## What it delivers
 
-At the checkout you search products, build the cart, put an order on hold and resume it later, and take cash, credit
-(with installments), debit or PIX, linking the sale to a customer if you want. The cash register has opening,
-closing, cash drops and the history of each session.
+- A checkout with product search, a cart, sales on hold and payment in cash, debit, credit or PIX
+- Opening and closing the register, with cash withdrawals
+- Stock with CSV import and export
+- Customers, sales history and a dashboard with charts
+- Admin and Cashier users, in Portuguese and English
 
-The dashboard shows sales, low stock and recent transactions, with a 7-day sales chart and sales by payment method for
-any date range. Stock has products, categories, CSV import and a minimum level per product. There are Admin and
-Cashier users, the company's details on receipts, light and dark themes, and English and Portuguese.
+## Architecture
 
-## How it is built
-
-Python with Flet, which draws the interface with Flutter. Each screen is a view; the rules for sales, cash, stock and
-login live in services; the data is SQLite through SQLModel. Passwords are hashed with bcrypt.
+Each screen is a view, the rules for sales, cash, stock and login live in services and the data in SQLite, with
+SQLModel. It becomes a Windows executable with `flet pack`.

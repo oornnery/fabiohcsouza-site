@@ -1,0 +1,4 @@
+{#- project_href(p, w): where a project opens: its page, or (a blog post with `type: project`) the post. -#}
+{% macro project_href(p, w) -%}
+{%- if w.slug %}{{ p.url('/projects/' ~ w.slug, site='portfolio') }}{% elif w.links.post and p.shows("blog") %}{{ p.url('/posts/' ~ w.links.post, site='blog') }}{% endif -%}
+{%- endmacro %}

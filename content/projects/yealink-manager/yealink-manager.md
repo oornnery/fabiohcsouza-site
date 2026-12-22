@@ -1,26 +1,30 @@
 ---
 title: Yealink Manager
 kind: open_source
+category: voip
 year: 2024
-summary: Controls Yealink phones over the network from Python.
-tags: [python, voip, yealink]
+updated: 2024-04-16
+summary: Python class that controls a Yealink desk phone over HTTP.
+tags: [python, httpx, yealink, voip]
 repo: https://github.com/oornnery/yealink-manager
-updated: 2024-04-17
+cover: assets/code.png
+cover_alt: A Python example with yealink-manager, selecting line 1 on a phone, reading its status, dialing 1234 and hanging up.
 ---
 
-Controls a Yealink desk phone over the network, through its Action URI.
+Yealink Manager controls a Yealink IP phone from Python. The goal is to dial, answer and read the phone's status
+from a script.
 
-```python
-yl = YealinkController("admin", "admin", "192.168.1.10")
-yl.set_line(1)
-yl.dial("1234")
-yl.screenshot()
-yl.hangup()
-```
+## What it delivers
 
-A script picks the line, reads the status, dials, hangs up and saves a screenshot of the display. The phone has to
-allow Action URI requests from the computer and accept remote control once:
+- Dial, answer, hang up, redial, hold, mute, speaker, line, volume and DTMF
+- The phone's status, a screenshot of the display, reboot and auto provisioning
 
-![Action URI allowed in the phone's web interface](assets/action-uri-allowed.png)
+## Architecture
 
-![The phone asking to allow remote control](assets/allow-remote-control.png)
+One class, `YealinkController`, sends HTTP GET requests to the phone's Action URI with httpx. Each method is one
+request.
+
+## Challenges
+
+The Action URI comes blocked: the computer's address has to be in the Allow IP List and someone has to press OK on
+the phone on the first request. Requests go over HTTP, with the user and password in clear text.

@@ -1,22 +1,23 @@
 ---
 title: ponto
-summary: CLI para o Secullum Ponto Web.
+summary: Cliente de linha de comando não oficial do Secullum Ponto Web.
 ---
 
-Usa a Central do Funcionário da Secullum pelo terminal: espelho de ponto, ajustes e justificativas, sem abrir o
-navegador.
+O ponto é um cliente de linha de comando para a Central do Funcionário da Secullum. O objetivo é ler o espelho de
+ponto, enviar ajustes e lançar justificativas sem abrir o navegador.
 
-## Comandos
+## O que entrega
 
-- `ponto status` mostra o espelho de ponto de um período. Os horários ainda aguardando aprovação vêm marcados, para
-  não passarem por batidas registradas.
-- `ponto adjust` preenche os dias que precisam de ajuste. Com `--dry-run` mostra o plano antes; fins de semana,
-  feriados, folgas e dias com solicitação pendente ficam de fora.
-- `ponto justify` lista os motivos e lança a justificativa de um dia.
-- `ponto requests` mostra as solicitações já enviadas.
-- `--json` escreve só JSON, para scripts.
+- `status` mostra o espelho de ponto de um período
+- `adjust` monta o plano de ajustes e envia, com `--dry-run` para conferir antes
+- `justify` lança a justificativa de uma data
+- `requests` lista as solicitações já enviadas
 
-## Como é feito
+## Arquitetura
 
-Python com Typer nos comandos, Rich nas tabelas e httpx na API da Central. A configuração vem de flags, variáveis de
-ambiente, um `.env` ou um arquivo TOML que o `ponto setup` cria. Os testes rodam contra uma versão falsa da API.
+Python com Typer nos comandos, Rich nas tabelas e httpx na API.
+
+## Desafios
+
+É um cliente não oficial: o contrato da API eu li no JavaScript público do portal, e ele pode quebrar quando a
+Secullum mudar. Os testes rodam contra uma versão falsa da API.

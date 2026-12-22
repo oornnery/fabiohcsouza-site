@@ -1,21 +1,23 @@
 ---
 title: Yealink Manager
-summary: Controla telefones Yealink pela rede com Python.
+summary: Classe Python que controla um telefone Yealink por HTTP.
+cover_alt: Um exemplo em Python com o yealink-manager, que seleciona a linha 1 de um telefone, lê o status, disca 1234 e desliga.
 ---
 
-Controla um telefone de mesa Yealink pela rede, pela Action URI.
+O Yealink Manager controla um telefone IP Yealink por Python. O objetivo é discar, atender e ler o status do
+telefone a partir de um script.
 
-```python
-yl = YealinkController("admin", "admin", "192.168.1.10")
-yl.set_line(1)
-yl.dial("1234")
-yl.screenshot()
-yl.hangup()
-```
+## O que entrega
 
-Um script escolhe a linha, lê o status, disca, desliga e salva um print da tela. O telefone precisa aceitar
-requisições Action URI do computador e liberar o controle remoto uma vez:
+- Discar, atender, desligar, rediscar, hold, mudo, viva-voz, linha, volume e DTMF
+- Status do telefone, screenshot do display, reboot e auto provisioning
 
-![Action URI liberada na interface web do telefone](assets/action-uri-allowed.png)
+## Arquitetura
 
-![O telefone pedindo para liberar o controle remoto](assets/allow-remote-control.png)
+Uma classe, `YealinkController`, manda requisições HTTP GET para a Action URI do telefone com httpx. Cada método é uma
+requisição.
+
+## Desafios
+
+A Action URI vem bloqueada: o endereço do computador precisa estar na Allow IP List e alguém precisa apertar OK no
+telefone na primeira requisição. As requisições vão por HTTP, com usuário e senha em texto claro.

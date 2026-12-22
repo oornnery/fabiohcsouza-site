@@ -1,0 +1,53 @@
+      <form class="lab-form" novalidate>
+        <label class="lab-field full">
+          <span>{{ _("SDP body") }}</span>
+          <textarea data-input rows="18" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off">v=0
+o=pbx 1735689600 1735689600 IN IP4 192.168.1.20
+s=Call
+c=IN IP4 192.168.1.20
+b=AS:84
+t=0 0
+m=audio 10000 RTP/AVP 8 0 9 101
+a=rtpmap:8 PCMA/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:9 G722/8000
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+a=ptime:20
+a=maxptime:40
+a=sendrecv
+m=video 0 RTP/AVP 96
+</textarea>
+          <small>{{ _("Only the body: the lines from v=0 down, without the SIP headers.") }}</small>
+        </label>
+        <label class="lab-check full"><input type="checkbox" data-reveal> {{ _("Show SRTP keys") }}</label>
+      </form>
+      <div class="lab-actions">
+        <button type="button" data-example>{{ _("Load a SIP trunk example") }}</button>
+        <button type="button" data-example-webrtc>{{ _("Load a WebRTC example") }}</button>
+        <button type="button" class="quiet" data-clear>{{ _("Clear") }}</button>
+      </div>
+      <template data-webrtc>v=0
+o=- 4611731400430051336 2 IN IP4 127.0.0.1
+s=-
+t=0 0
+a=group:BUNDLE 0
+m=audio 9 UDP/TLS/RTP/SAVPF 111 0 8 126
+c=IN IP4 0.0.0.0
+a=rtcp:9 IN IP4 0.0.0.0
+a=ice-ufrag:Qx7k
+a=ice-pwd:8f2a1c9d0e5b4a7f3c6d2e
+a=candidate:1 1 udp 2113937151 192.0.2.30 54400 typ host
+a=candidate:2 1 udp 1677729535 203.0.113.30 54400 typ srflx raddr 192.0.2.30 rport 54400
+a=fingerprint:sha-256 0B:30:55:7A:9F:C4:E9:0E:33:58:7D:A2:C7:EC:11:36:5B:80:A5:CA:EF:14:39:5E:83:A8:CD:F2:17:3C:61:86
+a=setup:actpass
+a=mid:0
+a=sendrecv
+a=rtcp-mux
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=rtpmap:126 telephone-event/8000
+</template>
+      <div class="lab-out" data-out aria-live="polite"></div>

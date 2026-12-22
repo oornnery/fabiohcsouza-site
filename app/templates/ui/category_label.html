@@ -1,0 +1,4 @@
+{#- category_label(key): a category's name, translated and escaped (a translation is trusted as HTML, so "&" must go through striptags). -#}
+{% macro category_label(key) -%}
+{{ _(post_categories[key]) | striptags }}
+{%- endmacro %}

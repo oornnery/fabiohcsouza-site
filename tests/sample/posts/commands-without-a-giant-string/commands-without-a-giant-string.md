@@ -2,6 +2,7 @@
 title: Running commands without building a giant string
 summary: Arguments, output and exit code when calling another program from Python.
 created: 2026-08-30
+category: automation
 updated: 2026-08-30
 status: published
 type: article

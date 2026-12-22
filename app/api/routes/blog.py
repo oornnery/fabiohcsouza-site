@@ -30,7 +30,7 @@ def subscribe_page(request: Request, sent: bool = False):
 def _post(c: Content, slug: str) -> dict:
     if (post := c.blog.by_slug.get(slug)) is None:
         raise HTTPException(404)
-    return {"post": post, **c.blog.neighbors(post)}
+    return {"post": post, "related": c.blog.related(post), **c.blog.neighbors(post)}
 
 
 def post_page(request: Request, slug: str, c: ContentDep, engine: EngineDep):
@@ -69,11 +69,19 @@ def _tag(c: Content, tag: str) -> dict:
     return {"tag": tag, "posts": posts}
 
 
+def _category(c: Content, category: str) -> dict:
+    if not (posts := c.blog.in_category(category)):  # unknown or empty
+        raise HTTPException(404)
+    return {"category": category, "posts": posts}
+
+
 router.add("/", "blog/home.html", menu=N_("Home"))
 router.add("/posts", "blog/posts.html", menu=N_("Posts"))
+router.add("/category/{category}", "blog/category.html", nav="/posts", context=_category,
+           each=lambda c: [{"category": k} for k, _ in c.blog.categories()])
 router.add("/tags", "blog/tags.html", menu=N_("Tags"))
 router.add("/tags/{tag}", "blog/tags.html", nav="/tags", context=_tag, each=lambda c: [{"tag": t} for t, _ in c.blog.tags])
-router.add("/timeline", "blog/timeline.html", menu=N_("Timeline"))
+router.add("/timeline", "blog/timeline.html", menu=N_("Archive"))
 router.link(N_("Portfolio"), "/", site="portfolio", footer=False)
 router.link("RSS", "/rss.xml", header=False)
 router.add("/posts/{slug}", "blog/post.html", endpoint=post_page, nav="/posts", context=_post,

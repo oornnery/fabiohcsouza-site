@@ -1,21 +1,20 @@
 ---
 title: Store POS
-summary: Ponto de venda para loja pequena, em app desktop.
+summary: Ponto de venda desktop para loja pequena, em Python e Flet.
 ---
 
-Um ponto de venda desktop para loja pequena, do caixa ao fechamento do dia.
+O Store POS é um ponto de venda para loja pequena, escrito em Python com Flet. O objetivo é rodar num computador só,
+sem servidor.
 
-## O que faz
+## O que entrega
 
-No caixa você busca produtos, monta o carrinho, deixa uma venda em espera para retomar depois e recebe em dinheiro,
-crédito (com parcelas), débito ou PIX, ligando a venda a um cliente se quiser. O caixa tem abertura, fechamento,
-sangria e o histórico de cada sessão.
+- Caixa com busca de produtos, carrinho, venda em espera e pagamento em dinheiro, débito, crédito ou PIX
+- Abertura e fechamento de caixa, com sangrias
+- Estoque com importação e exportação por CSV
+- Clientes, histórico de vendas e painel com gráficos
+- Usuários Admin e Caixa, em português e inglês
 
-O painel mostra vendas, estoque baixo e as últimas transações, com o gráfico de vendas dos últimos 7 dias e as vendas
-por forma de pagamento em qualquer período. O estoque tem produtos, categorias, importação por CSV e nível mínimo por
-produto. Tem usuários Admin e Caixa, os dados da empresa no recibo, tema claro e escuro, inglês e português.
+## Arquitetura
 
-## Como é feito
-
-Python com Flet, que desenha a interface com Flutter. Cada tela é uma view; as regras de venda, caixa, estoque e login
-ficam em serviços; os dados ficam em SQLite pelo SQLModel. As senhas usam bcrypt.
+Cada tela é uma view, as regras de venda, caixa, estoque e login ficam em serviços e os dados em SQLite, com
+SQLModel. Vira um executável de Windows com `flet pack`.

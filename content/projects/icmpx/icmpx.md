@@ -1,32 +1,40 @@
 ---
 title: icmpx
 kind: open_source
+category: networks
 year: 2025
-summary: A Python library for ICMP diagnostics over raw sockets.
-tags: [python, networking, icmp, textual]
+updated: 2026-12-21
+summary: Ping and traceroute in Python, with a terminal UI and a desktop UI.
+tags: [python, icmp, raw-sockets, tuitela, ardor]
+featured: true
+priority: 90
+cover: assets/gui.png
+cover_alt: The icmpx desktop UI in the dark theme after 40 pings to 1.1.1.1, with sent, loss, average and min/max cards and a latency chart.
+gallery:
+  - image: assets/gui-light.png
+    alt: The same ping page in the light theme, with the latency chart in orange.
+  - image: assets/gui-settings.png
+    alt: The settings page of the desktop UI, with timeout, payload size and ping interval, the hops and probes of traceroute and MTR, the theme and the keyboard shortcuts.
 repo: https://github.com/oornnery/icmpx
-updated: 2025-10-15
+pypi: https://pypi.org/project/icmpx/
+labs: [subnet-calculator, ip-converter]
 ---
 
-A Python library for ping and traceroute over raw sockets. It builds and reads the ICMP packets itself instead of calling the system's ping and traceroute.
+icmpx does ping and traceroute over ICMP in Python, on Linux, Windows and macOS. The goal is to use the same library
+in a script, in the terminal and in a window.
 
-![The ping view of the terminal UI](assets/ping-tui.png)
+## What it delivers
 
-## The library
+- `icmpx.ping`, `icmpx.traceroute` and `icmpx.probe` for scripts, and a `Client` that keeps the socket open
+- A command line: `uvx icmpx@latest ping 1.1.1.1`
+- A terminal UI and a desktop UI with Ping, Multi-ping, Traceroute and MTR
 
-A `Client` opens and closes the raw socket. `probe()` sends one packet with a given TTL, `ping()` repeats it and
-`traceroute()` walks the hops; each returns dataclasses with the times and the replies, ready to print or store.
-Reverse DNS is optional per request. When Python lacks `CAP_NET_RAW`, the error says so, and
-`uvx icmpx --bootstrap-cap` grants it.
+## Architecture
 
-## The terminal UI
+The library returns `Reply`, `Hop` and `Stats`. The terminal UI is made with [tuitela](/projects/tuitela) and the
+desktop one with [Ardor](/projects/ardor), both on top of the same library.
 
-`uvx icmpx` opens a Textual app with four views: ping with a live loss and RTT summary, ping to several hosts at once,
-traceroute, and an MTR view that keeps refreshing the stats of each hop. The examples folder has the same flows as
-short scripts, including an MTR table made with Rich.
+## Challenges
 
-![Ping to several hosts](assets/multiping-tui.png)
-
-![Traceroute](assets/traceroute-tui.png)
-
-![The MTR view](assets/mtr-tui.png)
+Each system opens ICMP its own way. Windows uses the system's ICMP API and macOS the unprivileged socket. On Linux it
+tries the unprivileged ping socket and falls back to the raw socket, which needs root or `CAP_NET_RAW`.

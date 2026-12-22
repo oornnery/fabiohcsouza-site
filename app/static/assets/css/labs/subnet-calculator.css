@@ -1,0 +1,3 @@
+/* subnet-calculator: the network bits of the binary form against the host bits */
+.bits .net { font-weight: 600; }
+.bits .host { color: var(--accent); }

@@ -3,6 +3,7 @@ title: Python meets the web
 summary: A lab of server-rendered pages with FastAPI and Jinja. Browser interactions
   come in as the page needs them.
 created: 2026-09-01
+category: web
 updated: 2026-09-01
 status: published
 type: project

@@ -9,7 +9,6 @@
 .prose .lead { font-size: var(--text-lg); color: var(--muted); }
 .prose strong { color: var(--fg); font-weight: 600; }
 .prose a { color: var(--fg); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color var(--dur), color var(--dur); }
-.prose a:hover { text-decoration-color: var(--blue-ui); }
 .prose ul, .prose ol { margin: 1.25em 0; padding-left: 1.625em; }
 .prose li { margin: 0.6em 0; padding-left: 0.375em; }
 .prose li::marker { color: var(--line-strong); }

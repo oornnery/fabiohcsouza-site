@@ -4,7 +4,7 @@
     content/pages/<name>/<name>.md      a page (about, privacy) in English: front matter fields + Markdown body
     content/pages/<name>/<name>.pt.md   the same page in Portuguese; images in content/pages/<name>/assets/
     content/projects/                   the portfolio's projects (app.content.projects)
-    content/posts/                      the blog's posts (app.content.posts)
+    content/posts/                      the blog's posts, the browser tools among them (app.content.posts)
 
 Both sites read all of it: the portfolio home lists the latest posts, and a `type: project` post is also a project."""
 
@@ -55,6 +55,16 @@ class Content:
     def project_page(self, slug: str) -> Project | None:
         return next((p for p in self.project_pages if p.slug == slug), None)
 
+    @property
+    def projects(self) -> list[Project]:
+        """Every project, in the order of the lists: by priority, then last updated."""
+        return projects.newest([*self.work, *self.open_source])
+
+    @property
+    def featured(self) -> list[Project]:
+        """The projects of the home."""
+        return [p for p in self.projects if p.featured]
+
 
 def load(root: Path, include_drafts: bool = False) -> Content:
     pages: dict[str, dict[str, PageText]] = {}
@@ -67,6 +77,9 @@ def load(root: Path, include_drafts: bool = False) -> Content:
     blog = posts.load(root, include_drafts)
     if missing := {p.project for p in blog.by_slug.values() if p.project} - {p.slug for p in all_projects}:
         raise ValueError(f"posts about projects that don't exist: {sorted(missing)}")
+    pointed = {slug for item in [*all_projects, *blog.by_slug.values()] for slug in item.labs}
+    if missing := pointed - {f.stem for f in posts.TOOLS.glob("*.html")}:
+        raise ValueError(f"`labs:` names tools that don't exist in app/templates/labs/tools/: {sorted(missing)}")
     open_source = [*map(posts.as_project, blog.project_posts), *(p for p in all_projects if p.kind == "open_source")]
     return Content(
         site=yaml.safe_load((root / "site.yml").read_text(encoding="utf-8")), pages=pages,

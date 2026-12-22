@@ -1,0 +1,37 @@
+{#- ip-converter: the labels are here, js/labs/ip-converter.js fills the [data-f] fields. -#}
+<form class="lab-form" autocomplete="off">
+  <label class="lab-field full">
+    <span>{{ _("IP address in any notation") }}</span>
+    <input type="text" name="input" data-f="input" value="192.0.2.130" spellcheck="false" autocapitalize="off" aria-describedby="ipc-hint">
+    <small id="ipc-hint">{{ _("192.0.2.130, 3221226114, 0xC0000282, 030000001202, 11000000.00000000.00000010.10000010, 130.2.0.192.in-addr.arpa, 2001:db8::1, ::ffff:192.0.2.130") }}</small>
+  </label>
+</form>
+<p class="lab-error" role="alert" hidden></p>
+<div class="lab-out" aria-live="polite">
+  <p class="lab-note">{{ _("Read as") }}: <span data-f="detected"></span></p>
+  <div data-v="4">
+    <dl class="lab-kv">
+      <dt>{{ _("Dotted decimal") }}</dt><dd data-f="dotted"></dd>
+      <dt>{{ _("32-bit integer") }}</dt><dd data-f="integer"></dd>
+      <dt>{{ _("Hexadecimal") }}</dt><dd data-f="hex"></dd>
+      <dt>{{ _("Octal") }}</dt><dd data-f="octal"></dd>
+      <dt>{{ _("Binary, by octet") }}</dt><dd data-f="binary"></dd>
+      <dt>{{ _("IPv4-mapped IPv6") }}</dt><dd data-f="mapped"></dd>
+      <dt>{{ _("NAT64 (64:ff9b::/96)") }}</dt><dd data-f="nat64"></dd>
+      <dt>{{ _("6to4 prefix (deprecated, RFC 7526)") }}</dt><dd data-f="sixToFour"></dd>
+      <dt>{{ _("Reverse DNS name") }}</dt><dd data-f="reverse"></dd>
+    </dl>
+  </div>
+  <div data-v="6" hidden>
+    <dl class="lab-kv">
+      <dt>{{ _("Compressed (RFC 5952)") }}</dt><dd data-f="compressed"></dd>
+      <dt>{{ _("Expanded") }}</dt><dd data-f="expanded"></dd>
+      <dt>{{ _("Decimal") }}</dt><dd data-f="decimal"></dd>
+      <dt>{{ _("Hexadecimal, no colons") }}</dt><dd data-f="hex"></dd>
+      <dt>{{ _("Binary, by group") }}</dt><dd data-f="binary"></dd>
+      <dt>{{ _("Reverse DNS name") }}</dt><dd data-f="reverse"></dd>
+      <dt>{{ _("Embedded IPv4") }}</dt><dd data-f="embedded"></dd>
+      <dt>{{ _("MAC from EUI-64 (a guess)") }}</dt><dd data-f="mac"></dd>
+    </dl>
+  </div>
+</div>

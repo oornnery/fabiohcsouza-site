@@ -8,7 +8,7 @@
     document.documentElement.setAttribute("data-theme", t);
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       m.media = "";
-      m.content = t === "dark" ? "#0c0a09" : "#fafaf9";  // --bg in tokens.css
+      m.content = t === "dark" ? "#09090b" : "#fafafa";  // --bg in tokens.css
     });
   };
   // the wordmark types itself once per visit (wordmark.js); the class hides the name before first paint

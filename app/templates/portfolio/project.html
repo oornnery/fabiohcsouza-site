@@ -1,41 +1,68 @@
-{#- /projects/<slug>: one project. The summary is the lead; the body of its .md (details, images) follows. -#}
+{#- /projects/<slug>: one project. Head (meta line, title, the summary as lead, its links), the cover, the text of its
+    .md and the gallery (lightbox.js opens the images larger); beside the text (under it on phones) its tags, the
+    posts of the tools it relates to (`labs:`, published only) and the posts about it. -#}
 {% extends "layout/base.html" %}
 {% set title = project.title(p.lang) %}
 {% set description = project.desc[p.lang] %}
 {% set jsonld = schema.project(p, c, project) %}
-{% set gid = "work" if project.kind == "work" else "open-source" %}
-{% block main %}
-    <a class="back" href="{{ p.url('/projects#' ~ gid) }}">{{ ui.icon(p, "arrowLeft") }}{{ _("Projects") }}</a>
-    <div class="post-meta">
-      <span>{{ _("Work") if project.kind == "work" else _("Open source") }}</span>
-{% if project.updated %}
-      <span>{{ _("Updated") }} <time datetime="{{ project.updated.isoformat() }}">{{ p.date(project.updated) }}</time></span>
-{% elif project.year %}
-      <span>{{ project.year }}</span>
-{% endif %}
-{% set links = [] %}
-{% for kind in ["repo", "site", "post"] if project.links.get(kind) and (kind != "post" or p.shows("blog")) %}
-{% set _ = links.append((kind, p.url('/posts/' ~ project.links.post, site='blog') if kind == "post" else project.links[kind])) %}
-{% endfor %}
-{% for kind, url in links %}
-      <a class="tag-link meta-link" href="{{ url }}"{% if url.startswith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ ui.icon(p, {'repo': 'github', 'site': 'external', 'post': 'filetext'}[kind]) }}{{ {'repo': _('repo'), 'site': _('site'), 'post': _('post')}[kind] }}</a>
-{% endfor %}
-    </div>
-    <h1>{{ title }}</h1>
-{% if project.tags %}
-    <div class="post-meta post-tags">
-{% for tag in project.tags %}      <a class="tag-link" href="{{ ui.tag_href(p, 'projects', tag) }}">#{{ tag }}</a>
-{% endfor %}
-    </div>
-{% endif %}
-    <p class="lead">{{ project.desc[p.lang] }}</p>
-{{ project.html[p.lang] | safe }}
+{% set main_class = "project prose" %}
+{% set tools = c.blog.tools(project.labs) if p.shows("blog") else [] %}
 {% set posts = c.blog.about(project.slug) if p.shows("blog") else [] %}
+{% block main %}
+    <header class="project-head">
+      <a class="back" href="{{ p.url('/projects') }}">{{ ui.icon(p, "arrowLeft") }}{{ _("Projects") }}</a>
+      <p class="post-meta">
+        <a class="tag-link" href="{{ p.url('/projects?c=' ~ project.category ~ '#' ~ project.category) }}">{{ _(project_categories[project.category]) }}</a>
+{% if project.state %}        <span>{{ _(project_states[project.state]) }}</span>
+{% endif %}
+{% if project.kind == "work" %}        <span>{{ _("Work") }}</span>
+{% endif %}
+{% if project.updated %}        <span>{{ _("Updated") }} <time datetime="{{ project.updated.isoformat() }}">{{ p.date(project.updated) }}</time></span>
+{% elif project.year %}        <span>{{ project.year }}</span>
+{% endif %}
+      </p>
+      <h1>{{ title }}</h1>
+      <p class="lead">{{ project.desc[p.lang] }}</p>
+{% if project.links %}      <p class="project-links">{{ ui.project_links(p, project) }}</p>
+{% endif %}
+    </header>
+{% if project.cover %}
+    <figure class="project-cover">
+      <a href="{{ project.cover.src }}" data-zoom>{{ ui.picture(p, project.cover, "(min-width: 84rem) 78rem, 100vw", eager=True) }}</a>
+    </figure>
+{% endif %}
+    <div class="project-main">
+      <div class="project-body">
+{{ project.html[p.lang] | safe }}
+{% if project.gallery %}
+        <h2 id="gallery"><a href="#gallery">{{ _("Screenshots") }}</a></h2>
+        <ul class="gallery">
+{% for shot in project.gallery %}          <li><a href="{{ shot.src }}" data-zoom>{{ ui.picture(p, shot, "(min-width: 560px) 20rem, 50vw") }}</a></li>
+{% endfor %}
+        </ul>
+{% endif %}
+      </div>
+{% if project.tags or tools or posts %}
+      <aside class="project-aside" aria-label="{{ _('About this project') }}">
+{% if project.tags %}
+        <h2 id="tags">{{ _("Tags") }}</h2>
+        <p class="item-tags">{% for tag in project.tags %}<a class="tag-link" href="{{ ui.tag_href(p, 'projects', tag) }}">#{{ tag }}</a>{% endfor %}</p>
+{% endif %}
+{% if tools %}
+        <h2 id="tools">{{ _("Related tools") }}</h2>
+        <ul class="items compact">
+{% for post in tools %}{{ ui.post_item(p, post) }}
+{% endfor %}
+        </ul>
+{% endif %}
 {% if posts %}
-    <h2 id="posts">{{ _("Posts") }}</h2>
-    <ul class="items">
+        <h2 id="posts">{{ _("Posts") }}</h2>
+        <ul class="items compact">
 {% for post in posts %}{{ ui.post_item(p, post) }}
 {% endfor %}
-    </ul>
+        </ul>
 {% endif %}
+      </aside>
+{% endif %}
+    </div>
 {% endblock %}

@@ -40,12 +40,6 @@ FS.on(function () {
     });
   });
 
-  // code and tables wider than the screen: the cut edge fades until the end is scrolled into view (prose.css)
-  document.querySelectorAll(".prose pre, .prose .table-wrap").forEach(function (el) {
-    function edge() { el.classList.toggle("at-end", el.scrollLeft + el.clientWidth >= el.scrollWidth - 2); }
-    if (el.scrollWidth > el.clientWidth + 2) { el.classList.add("scrolls"); el.addEventListener("scroll", edge, { passive: true }); edge(); }
-  });
-
   var links = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
   if (!links.length) return;
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);

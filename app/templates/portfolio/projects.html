@@ -1,23 +1,44 @@
+{#- /projects: every project, one section per category (in the order of project_categories; empty ones left out).
+    Without JavaScript the filters are anchors to the sections; filters.js filters in place and keeps ?c=<category>
+    in the address. Covers as cards, the rest as rows; search.js searches both. -#}
 {% extends "layout/base.html" %}
 {% set title = _("Projects") %}
 {% set description = _("Projects by Fabio Souza: open source code and internal work on SIP, voice networks, automation and web apps.") %}
 {% set jsonld = schema.projects(p, c, title) %}
+{% set main_class = "catalog prose" %}
+{% set groups = [] %}
+{% for key, label in project_categories.items() %}
+{% set items = c.projects | selectattr("category", "equalto", key) | list %}
+{% if items %}{% set __ = groups.append((key, _(label), items)) %}{% endif %}
+{% endfor %}
 {% block main %}
     <h1>{{ _("Projects") }}</h1>
+    <div class="catalog-tools">
 {{ ui.search(p, "projects") }}
-{% for gid, gtitle, note, items in [
-  ("work", _("Work"), _("Built at my job and for clients; the code isn't public."), c.work),
-  ("open-source", _("Open source"), _("Code on GitHub."), c.open_source)] %}
-    <section aria-labelledby="{{ gid }}">
-      <h2 id="{{ gid }}"><a href="#{{ gid }}">{{ gtitle }}</a></h2>
-      <p class="muted section-note">{{ note }}</p>
-      <div data-pager data-page-size="5">
-        <ul class="items">
-{% for w in items %}{{ ui.project_item(p, w) }}
+      <nav class="filters" aria-label="{{ _('Categories') }}" data-cats>
+        <a href="{{ p.url('/projects') }}" aria-current="true" data-cat="">{{ _("All") }} <span class="faint">{{ c.projects | length }}</span></a>
+{% for key, label, items in groups %}
+        <a href="?c={{ key }}#{{ key }}" data-cat="{{ key }}">{{ label }} <span class="faint">{{ items | length }}</span></a>
 {% endfor %}
-        </ul>
-        {{ ui.more(p) }}
-      </div>
+      </nav>
+    </div>
+{% for key, label, items in groups %}
+{% set cards = items | selectattr("cover") | list %}
+{% set rows = items | rejectattr("cover") | list %}
+    <section class="cat" aria-labelledby="{{ key }}" data-cat-section="{{ key }}">
+      <h2 id="{{ key }}"><a href="#{{ key }}">{{ label }}</a></h2>
+{% if cards %}
+      <ul class="cards">
+{% for w in cards %}{{ ui.project_card(p, w, category=False) }}
+{% endfor %}
+      </ul>
+{% endif %}
+{% if rows %}
+      <ul class="items rows">
+{% for w in rows %}{{ ui.project_row(p, w, category=False) }}
+{% endfor %}
+      </ul>
+{% endif %}
     </section>
 {% endfor %}
 {% endblock %}

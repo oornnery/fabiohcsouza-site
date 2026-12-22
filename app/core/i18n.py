@@ -98,10 +98,13 @@ def install(env: Environment) -> None:
     cast("Any", env).install_gettext_callables(gettext, ngettext, newstyle=True)
 
 
-def js_dict(lang: str) -> str:
-    """The strings marked in static/assets/js ({english: translation}) for <meta name="fs:strings">."""
+def js_dict(lang: str, scripts: tuple[str, ...] = ()) -> str:
+    """The strings marked in static/assets/js ({english: translation}) for <meta name="fs:strings">: those of the
+    scripts every page loads (js/*.js) and of this page's own (`scripts`: "labs/sdp-inspector")."""
     if lang == LANGS[0]:
         return "{}"
+    own = tuple(f"/js/{name}.js" for name in scripts)
     found = {m.id: m.string for m in catalog(lang) if m.id and m.string and not m.fuzzy
-             and any(path.endswith(".js") for path, _ in m.locations)}
+             and any(path.endswith(own) or (path.endswith(".js") and path.count("/js/") and "/" not in path.split("/js/", 1)[1])
+                     for path, _ in m.locations)}
     return json.dumps(found, ensure_ascii=False, separators=(",", ":"))

@@ -30,8 +30,12 @@ ENV ENVIRONMENT=development
 CMD ["python", "-m", "app", "serve", "--reload"]
 
 FROM base AS prod
+USER root
 COPY app ./app
 COPY content ./content
+# WebP copies and smaller widths of the content images (not in git), written before the content turns read-only
+RUN python -m app images
+USER app
 ENV ENVIRONMENT=production
 # no access log: the newsletter links carry their tokens in the query string, and Cloudflare already counts visits
 CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--no-proxy-headers", "--no-access-log"]

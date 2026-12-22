@@ -1,27 +1,28 @@
 ---
 title: ponto
 kind: open_source
-year: 2026
-summary: A CLI for Secullum Ponto Web, a time-tracking system.
-tags: [python, cli, typer, automation]
-repo: https://github.com/oornnery/ponto
+category: ai
 updated: 2026-09-11
+summary: Unofficial command-line client for Secullum Ponto Web.
+tags: [python, cli, typer, httpx, rich]
+repo: https://github.com/oornnery/ponto
 ---
 
-Uses the Secullum employee portal (Central do Funcionário) from the terminal: the timesheet, adjustments and
-justifications, without opening the browser.
+ponto is a command-line client for Secullum's Central do Funcionário, a Brazilian time-clock portal. The goal is to
+read the timesheet, send adjustments and file justifications without opening the browser.
 
-## Commands
+## What it delivers
 
-- `ponto status` shows the timesheet for a period. Times still waiting for approval are marked, so they aren't
-  mistaken for approved punches.
-- `ponto adjust` fills the days that need an adjustment. With `--dry-run` it shows the plan first; weekends,
-  holidays, days off and days with a pending request are skipped.
-- `ponto justify` lists the reasons and files a justification for a day.
-- `ponto requests` shows the requests already sent.
-- `--json` writes only JSON, for scripts.
+- `status` shows the timesheet for a period
+- `adjust` builds the plan of adjustments and sends it, with `--dry-run` to check first
+- `justify` files the justification for a date
+- `requests` lists the requests already sent
 
-## How it is built
+## Architecture
 
-Python with Typer for the commands, Rich for the tables and httpx for the portal's API. The settings come from flags,
-the environment, a `.env` or a TOML file that `ponto setup` writes. The tests run against a fake of the API.
+Python with Typer for the commands, Rich for the tables and httpx for the API.
+
+## Challenges
+
+It is an unofficial client: I read the API contract in the portal's public JavaScript, and it can break when
+Secullum changes it. The tests run against a fake version of the API.

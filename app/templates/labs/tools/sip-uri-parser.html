@@ -1,0 +1,13 @@
+      <form class="lab-form" novalidate>
+        <label class="lab-field full">
+          <span>{{ _("SIP, SIPS or TEL URI") }}</span>
+          <textarea data-input rows="3" spellcheck="false" autocomplete="off" autocapitalize="off">"Alice" &lt;sip:alice@example.com:5061;transport=tls;lr?subject=x&gt;;tag=1</textarea>
+          <small>{{ _("A bare URI or a name-addr, as it appears in From, To, Contact or Route.") }}</small>
+        </label>
+        <label class="lab-check full"><input type="checkbox" data-reveal> {{ _("Show the password if the URI has one") }}</label>
+      </form>
+      <div class="lab-actions">
+        <button type="button" data-example>{{ _("Load example") }}</button>
+        <button type="button" class="quiet" data-clear>{{ _("Clear") }}</button>
+      </div>
+      <div class="lab-out" data-out aria-live="polite"></div>

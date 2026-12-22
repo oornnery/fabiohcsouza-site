@@ -3,6 +3,7 @@ title: What does an article component really need?
 summary: Title, summary and link. An exercise in separating presentation, data and
   behavior without abstracting too early.
 created: 2026-09-10
+category: web
 updated: 2026-09-10
 status: published
 type: article

@@ -1,0 +1,6 @@
+{#- project_links(p, w, post=True): the links of a project in the order of w.links; the post only while the blog is on. -#}
+{% macro project_links(p, w, post=True) -%}
+{%- for kind, url in w.links.items() if kind != "post" or (post and p.shows("blog")) -%}
+{{ ui.out_link(p, kind, p.url('/posts/' ~ url, site='blog') if kind == "post" else url) }}
+{%- endfor -%}
+{%- endmacro %}

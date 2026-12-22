@@ -1,28 +1,26 @@
 ---
 title: sipx
-summary: Biblioteca SIP assíncrona em Python, no estilo do httpx.
+summary: Cliente SIP assíncrono para Python, com API no estilo do httpx.
+cover_alt: Um exemplo em Python com o sipx, que registra o ramal 1001 num PABX com autenticação digest e imprime o status da resposta.
 ---
 
-O `sipx` manda SIP com Python do jeito que o httpx manda HTTP: um cliente assíncrono, um objeto de configuração e
-autenticação Digest opcional. Não tem dependências e usa Python 3.14.
+O sipx é um cliente SIP em Python com a mesma forma do httpx: um `AsyncClient`, um objeto `Settings` e autenticação
+Digest. O objetivo é mandar SIP de um script com poucas linhas. Não tem dependências em tempo de execução.
 
-```python
-async with AsyncClient(settings=settings, auth=auth) as client:
-    response = await client.register("sip:pbx.example.com:5060")
-    print(response.status_code, response.reason)
-```
+## O que entrega
 
-## O que faz
+- REGISTER, OPTIONS, MESSAGE, INVITE, SUBSCRIBE, ACK, BYE e CANCEL, e `request()` para qualquer outro método
+- O `history` de cada resposta, com as provisórias e os desafios de autenticação
+- Digest com MD5 e SHA-256, UDP, TCP e TLS
+- Parser SIP, modelo SDP e código RTP com G.711 e DTMF, sem I/O
 
-Como cliente, manda REGISTER, OPTIONS, MESSAGE, INVITE, SUBSCRIBE, ACK, BYE, CANCEL e qualquer outro método, e também
-responde requisições como servidor. Segue as regras das RFCs que contam numa rede de verdade: retransmissão em UDP, o
-ACK automático num INVITE recusado, rport, respostas provisórias confiáveis (PRACK) e Digest com MD5 ou SHA-256.
+## Arquitetura
 
-Na mídia, negocia SDP (PCMU, PCMA e eventos DTMF) e tem RTP com G.711, DTMF pela RFC 4733 e jitter buffer, então um
-exemplo consegue fazer uma ligação e tocar áudio.
+Em camadas: parser e serializador, depois transações, diálogos e autenticação, depois os transportes e por fim o
+cliente. As camadas de baixo não fazem I/O e são testadas separadamente.
 
-## Como é organizado
+## Desafios
 
-O código de SIP, SDP e RTP não faz I/O: são parsers e serializadores que não tocam a rede e são testados sozinhos.
-Acima deles ficam as transações, os diálogos e a autenticação, depois os transportes UDP, TCP e TLS, e o cliente por
-cima. Os event hooks veem cada requisição e resposta, o que ajuda a depurar uma ligação.
+Seguir a RFC 3261 nos pontos que aparecem numa rede de verdade: retransmissão em UDP com backoff T1/T2, ACK
+automático de resposta não-2xx, rport e PRACK. O G.711 é escrito em Python porque o `audioop` saiu da biblioteca
+padrão no 3.13.

@@ -1,0 +1,5 @@
+{#- out_link(p, kind, url): one link of a project (site, demo, docs, repo, pypi, post), an icon and a text label.
+    Links that leave the site open in a new tab. -#}
+{% macro out_link(p, kind, url) -%}
+<a href="{{ url }}"{% if url.startswith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ ui.icon(p, {'site': 'external', 'demo': 'external', 'docs': 'filetext', 'repo': 'github', 'pypi': 'link', 'post': 'filetext'}[kind]) }}{{ {'site': _('site'), 'demo': _('demo'), 'docs': _('docs'), 'repo': _('repo'), 'pypi': 'PyPI', 'post': _('post')}[kind] }}</a>
+{%- endmacro %}

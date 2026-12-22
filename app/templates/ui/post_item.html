@@ -1,6 +1,19 @@
-{#- post_item(p, post, year=True, attrs={}, badge=True): a blog post as an item; a part of a series carries its name, linked to the series. -#}
+{#- post_item(p, post, year=True, attrs={}, badge=True): a blog post as an item (the markup of ui.item, plus the post's
+    category as a quiet link before its tags, and its cover as a thumbnail); a part of a series carries its name, linked to the series. -#}
 {% macro post_item(p, post, year=True, attrs={}, badge=True) -%}
 {% set v = post.v(p.lang) %}
 {% set s = post.series if badge else None %}
-{{ ui.item(p, v.title, p.url('/posts/' ~ post.slug, site='blog'), v.summary, post.tags, "blog", [], p.date(post.created, year), s.v(p.lang).title if s else None, attrs, p.url('/posts/' ~ s.slug, site='blog') if s else None) }}
+        <li class="item" data-item{% for k, a in attrs.items() %} {{ k }}="{{ a }}"{% endfor %}>
+          {% if post.cover %}<span class="item-thumb">{{ ui.picture(p, post.cover, "20rem", alt="") }}</span>{% endif %}
+          <span class="item-main">
+            {%- set t -%}<a class="title" href="{{ p.url('/posts/' ~ post.slug, site='blog') }}">{{ v.title }}</a>{%- endset -%}
+            {%- if s %}<span class="title-row">{{ t }}<a class="badge" href="{{ p.url('/posts/' ~ s.slug, site='blog') }}">{{ s.v(p.lang).title }}</a></span>{% else %}{{ t }}{% endif -%}
+            <span class="desc">{{ v.summary }}</span>
+            <span class="item-foot"><span class="item-tags">
+              {%- if post.category %}{{ ui.category_link(p, post.category) }}{% endif -%}
+              {%- for tg in post.tags %}<a class="tag-link" href="{{ ui.tag_href(p, 'blog', tg) }}">#{{ tg }}</a>{% endfor -%}
+            </span><span class="item-links"></span></span>
+          </span>
+          <span class="meta">{{ p.date(post.created, year) }}</span>
+        </li>
 {%- endmacro %}

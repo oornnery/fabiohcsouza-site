@@ -1,5 +1,7 @@
 /* ---------- wordmark: status LED + ~/name ----------
    <a class="wordmark"><span class="led"></span><span class="wm-path">~/</span><span class="wm-name">fabiohcsouza.dev</span></a>
+   The LED is green, like the link light of network gear: it says the site is up. Ember (the accent) marks what is
+   current or asks for an action; the LED is not an action, so it keeps its own color.
    Header: the green LED pulses twice and the terminal cursor blinks four times, then both rest (moving things stop
    within 5 seconds, WCAG 2.2.2). Hover or focus: the path lights up and the LED pulses until the pointer leaves.
    The footer copy stays still. On error pages <html data-status="404|500|503…"> the status color goes to the error
@@ -30,18 +32,20 @@
 @keyframes fs-ring { 0% { inset: 0; border-width: 2px; opacity: 1; } 75% { inset: -4px; border-width: 1px; opacity: 0; } 100% { opacity: 0; } }
 @keyframes fs-caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-/* ---------- signal colors on hover ----------
-   green = go / action · blue = information / reading · (amber and orange stay for warnings and labels)
+/* ---------- hover: one accent ----------
+   Links and titles turn ember (text variant, 4.5:1) and their underline takes the ui variant. The four signal
+   colors stay for status: the LED (green), notes (blue), errors and warnings (amber, red).
    Only where a pointer can hover: on touch screens a tapped element would keep the hover color. */
 @media (hover: hover) {
-  .site-header .nav > a:hover { text-decoration: underline; text-decoration-color: var(--green-ui); text-decoration-thickness: 1px; }
-  .tap:hover { color: var(--green); }
-  .prose .aside-head .all:hover, .prose .item-links a:hover, .show-more:hover, .form-foot button:hover:not([disabled]) { color: var(--green); }
-  .prose .items a.title:hover, .prose .arch-list a:hover, .prose .post-nav a:hover { color: var(--blue); }
-  .prose .item-tags a:hover, .prose .tag-cloud a:hover, .post-meta .tag-link:hover, .prose .filters a:hover { color: var(--blue); }
-  .prose ul.timeline a:hover, .prose .year-jump a:hover, .prose .arch-month h3 a:hover { color: var(--green); }
-  .prose .links a:hover, .prose .lead .where:hover, .site-footer nav a:hover, .prose .toc a:hover { color: var(--blue); }
-  .share-btn:hover { color: var(--blue); }
+  .site-header .nav > a:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; }
+  .site-header .nav > a[aria-current="page"]:hover { text-decoration-color: var(--accent-ui); text-decoration-thickness: 2px; }
+  .tap:hover, .prose .aside-head .all:hover, .prose .item-links a:hover, .show-more:hover, .form-foot button:hover:not([disabled]),
+  .prose .items a.title:hover, .prose .arch-list a:hover, .prose .post-nav a:hover,
+  .prose .item-tags a:hover, .prose .tag-cloud a:hover, .post-meta .tag-link:hover, .prose .filters a:hover, .filters button:hover,
+  .prose ul.timeline a:hover, .prose .year-jump a:hover, .prose .arch-month h3 a:hover,
+  .prose .links a:hover, .site-footer nav a:hover, .foot-bottom a:hover, .prose .toc a:hover, .share-btn:hover,
+  .prose .back:hover, .contacts a:hover, .card-links a:hover { color: var(--accent); }
+  .prose a:hover, .show-more:hover, .form-foot button:hover:not([disabled]), .foot-bottom a:hover, .link-button:hover { text-decoration-color: var(--accent-ui); }
 }
 
 /* status dots pulse with the same ring: "open to" (available) and the error code (its color in --c) */

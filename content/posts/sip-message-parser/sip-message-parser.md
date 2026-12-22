@@ -1,0 +1,40 @@
+---
+title: SIP Message Parser
+summary: Reads a raw SIP message and explains each header.
+cover: assets/cover.png
+cover_alt: "A SIP INVITE with its Via, From, To, Call-ID, CSeq and Contact headers."
+created: 2026-12-21
+status: draft
+category: voice
+tags: [SIP]
+series: labs
+part: 2
+tool: sip-message-parser
+---
+
+## What it does
+
+You paste a SIP message and the tool lists the headers in the order they arrived, expands the compact forms and
+splits the headers that carry a list. Below come the Via hops, From and To with their tags, CSeq, Call-ID, Contact,
+the route set and the body. It runs in the browser.
+
+## What it checks
+
+- The mandatory headers of a request and of a response (RFC 3261 §8.1.1 and §8.2.6)
+- The CSeq method equal to the one in the request line
+- A `branch` in every Via, with the magic cookie `z9hG4bK`
+- The From and To tags
+- A Contact in the INVITE and in the 2xx
+- `lr` in Route and Record-Route
+- Content-Length against the real size of the body
+- Content-Type when there is a body
+- Max-Forwards 0
+- WWW-Authenticate in a 401 and Proxy-Authenticate in a 407
+
+## References
+
+- [RFC 3261](https://www.rfc-editor.org/rfc/rfc3261) §7 (messages), §8.1.1 and §8.2.6 (mandatory headers), §18.3 (framing), §20 (header fields)
+- [RFC 3263](https://www.rfc-editor.org/rfc/rfc3263), locating SIP servers
+- [RFC 3581](https://www.rfc-editor.org/rfc/rfc3581), `rport`
+- [RFC 7118](https://www.rfc-editor.org/rfc/rfc7118) §5, SIP over WebSocket
+- [RFC 3265](https://www.rfc-editor.org/rfc/rfc3265) and [RFC 3515](https://www.rfc-editor.org/rfc/rfc3515), the compact forms for Event and Refer-To

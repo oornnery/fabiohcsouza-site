@@ -1,0 +1,89 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field"><span>{{ _("Codec") }}</span>
+          <select name="codec">
+            <option value="g711u" selected>G.711 µ-law (PCMU)</option>
+            <option value="g711a">G.711 A-law (PCMA)</option>
+            <option value="g722">G.722</option>
+            <option value="g726">G.726-32</option>
+            <option value="g729">G.729</option>
+            <option value="gsm">GSM-FR</option>
+            <option value="ilbc20">iLBC 20 ms</option>
+            <option value="ilbc30">iLBC 30 ms</option>
+            <option value="opus">Opus</option>
+          </select></label>
+        <label class="lab-field" data-show="opus" hidden><span>{{ _("Opus bitrate (kbit/s)") }}</span>
+          <input type="number" name="opusKbps" value="32" min="6" max="510" step="1" inputmode="decimal"></label>
+        <label class="lab-field"><span>{{ _("Packetization time") }}</span>
+          <select name="ptime">
+            <option value="10">10 ms</option>
+            <option value="20" selected>20 ms</option>
+            <option value="30">30 ms</option>
+            <option value="40">40 ms</option>
+            <option value="60">60 ms</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("Simultaneous calls") }}</span>
+          <input type="number" name="calls" value="1" min="1" max="100000" step="1" inputmode="numeric"></label>
+        <label class="lab-field"><span>{{ _("IP version") }}</span>
+          <select name="ip">
+            <option value="4" selected>IPv4 (20 {{ _("bytes") }})</option>
+            <option value="6">IPv6 (40 {{ _("bytes") }})</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("Media") }}</span>
+          <select name="srtp">
+            <option value="none" selected>{{ _("RTP (12 + UDP 8 bytes)") }}</option>
+            <option value="80">{{ _("SRTP, 80-bit tag (+10 bytes)") }}</option>
+            <option value="32">{{ _("SRTP, 32-bit tag (+4 bytes)") }}</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("Layer 2") }}</span>
+          <select name="l2">
+            <option value="none">{{ _("None (IP level only)") }}</option>
+            <option value="eth" selected>{{ _("Ethernet, header + FCS (18 bytes)") }}</option>
+            <option value="vlan">{{ _("Ethernet with 802.1Q (22 bytes)") }}</option>
+          </select></label>
+        <label class="lab-field"><span>{{ _("MPLS labels") }}</span>
+          <input type="number" name="mpls" value="0" min="0" max="8" step="1" inputmode="numeric"><small>{{ _("4 bytes each") }}</small></label>
+        <label class="lab-field"><span>{{ _("Tunnel") }}</span>
+          <select name="tunnel">
+            <option value="none" selected>{{ _("None") }}</option>
+            <option value="esp">{{ _("IPsec ESP, tunnel mode (estimate)") }}</option>
+            <option value="gre">GRE (+24 / +44 {{ _("bytes") }})</option>
+            <option value="wg">WireGuard (+60 / +80 {{ _("bytes") }})</option>
+          </select></label>
+        <label class="lab-field" data-show="activity" hidden><span>{{ _("Voice activity (percent of the time)") }}</span>
+          <input type="number" name="activity" value="60" min="1" max="100" step="1" inputmode="numeric"></label>
+        <div class="full">
+          <label class="lab-check"><input type="checkbox" name="preamble"> {{ _("Count preamble and inter-frame gap (20 bytes), for wire rate") }}</label><br>
+          <label class="lab-check"><input type="checkbox" name="pppoe"> {{ _("PPPoE (+8 bytes)") }}</label><br>
+          <label class="lab-check"><input type="checkbox" name="vad"> {{ _("Silence suppression (VAD)") }}</label><br>
+          <label class="lab-check"><input type="checkbox" name="rtcp"> {{ _("Add RTCP (5 percent of the session bandwidth)") }}</label>
+        </div>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <dl class="lab-stats">
+          <div class="lab-stat"><dt>{{ _("Per call, IP level") }}</dt><dd><span data-out="callIp"></span><small>kbit/s</small></dd></div>
+          <div class="lab-stat"><dt>{{ _("Per call, with layer 2") }}</dt><dd><span data-out="callL2"></span><small>kbit/s</small></dd></div>
+          <div class="lab-stat"><dt>{{ _("All calls, with layer 2") }}</dt><dd><span data-out="totalL2"></span><small>kbit/s</small></dd></div>
+          <div class="lab-stat"><dt>{{ _("All calls, with layer 2") }}</dt><dd><span data-out="totalMbit"></span><small>Mbit/s</small></dd></div>
+        </dl>
+        <p class="lab-note">{{ _("Each figure is for one direction. Calls are symmetric, so the other direction needs the same.") }}</p>
+        <p class="lab-note" data-show="vadnote" hidden>{{ _("With silence suppression the result is an estimate: it scales the bandwidth by the activity you entered. Real traffic depends on the codec and the talkers.") }}</p>
+        <p class="lab-note" data-show="esp" hidden>{{ _("The IPsec figure is an estimate: it assumes AES-CBC with HMAC-SHA1-96, no NAT traversal, and the same IP version outside.") }}</p>
+        <h2>{{ _("Bytes per packet") }}</h2>
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead><tr><th>{{ _("Layer") }}</th><th class="num">{{ _("Bytes") }}</th></tr></thead>
+            <tbody>
+              <tr><td>{{ _("Codec payload") }}</td><td class="num" data-out="payload"></td></tr>
+              <tr><td>RTP</td><td class="num" data-out="rtp"></td></tr>
+              <tr><td>UDP</td><td class="num" data-out="udp"></td></tr>
+              <tr><td>{{ _("IP packet") }}</td><td class="num" data-out="ip"></td></tr>
+              <tr><td>{{ _("After the tunnel (IP level)") }}</td><td class="num" data-out="tunnel"></td></tr>
+              <tr><td>{{ _("Layer 2 frame") }}</td><td class="num" data-out="frame"></td></tr>
+              <tr><td>{{ _("Packets per second") }}</td><td class="num" data-out="pps"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>{{ _("Calculation") }}</h2>
+        <pre class="lab-pre" data-out="formula"></pre>
+      </div>

@@ -1,23 +1,29 @@
 ---
 title: Site da Lohana Paz
-summary: Landing page que apresenta o trabalho da publicitária Lohana Paz e leva clientes para o WhatsApp. Astro estático na Cloudflare.
+summary: Portfólio da Lohana Paz, que trabalha com publicidade e audiovisual em São Paulo.
+cover_alt: O topo do lohanapaz.com no desktop, uma seção escura com a chamada em fonte serifada, dois botões e três frames inclinados de vídeos dela.
+gallery:
+  - image: assets/mobile.png
+    alt: A mesma chamada no celular, com o botão de menu no topo e o botão verde do WhatsApp flutuando no canto inferior direito.
+  - image: assets/services.png
+    alt: A seção de serviços no desktop, o título à esquerda e três serviços numerados à direita, estratégia social, direção visual e foto e audiovisual, acima de um card sobre cobertura de eventos.
 ---
 
-O site da Lohana Paz, publicitária: uma página em português com quem ela é, os serviços, os trabalhos, como funciona
-um projeto com ela e um jeito de falar com ela pelo WhatsApp.
+O site da Lohana Paz, que trabalha com publicidade, comunicação e audiovisual em São Paulo. O objetivo é apresentar
+o trabalho dela e levar a pessoa a uma conversa no WhatsApp. Eu fiz o site e mantenho o código e os deploys.
 
-![A página inicial](assets/home.png)
+## O que entrega
 
-## Como é feito
+- Uma página com apresentação, serviços, trabalhos, processo e contato
+- Cada trabalho abre um modal com galeria e vídeo
+- Os vídeos mais recentes dela no Vimeo entram a cada deploy
 
-O Astro gera a página inteira em HTML no build. Cada seção é um componente com o próprio CSS e um script pequeno em
-TypeScript para o que se mexe: o menu, o carrossel de trabalhos, o modal de projeto e as animações. Os textos e os
-projetos são arquivos JSON em content collections, validados com zod, e as imagens são redimensionadas no build.
+## Arquitetura
 
-A Cloudflare serve os arquivos pelos static assets de um Worker. O único código que roda no servidor é uma rota que
-registra cliques no Analytics Engine, com checagem de origem e limite de requisições. As visitas vêm do Cloudflare Web
-Analytics, e o Google Ads só carrega depois que a pessoa aceita os cookies.
+O Astro gera HTML estático, servido por um Worker da Cloudflare. Cada seção é um componente com o próprio CSS, e os
+textos são content collections validadas com zod. Não tem Tailwind nem framework de front-end.
 
-Cada push roda checagem de tipos, testes e o build no GitHub Actions, e a Cloudflare publica o Worker.
+## Desafios
 
-![A página no celular](assets/mobile.png)
+Medir os cliques sem cookie: uma rota registra o tipo do clique, o país e se veio do celular, sem IP nem
+identificador. A tag do Google Ads só carrega depois que a pessoa aceita os cookies.

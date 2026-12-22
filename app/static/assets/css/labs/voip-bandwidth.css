@@ -1,0 +1,2 @@
+/* voip-bandwidth: the kit's fields set their own display, so [hidden] needs help */
+.lab-form [hidden], .lab-out [hidden] { display: none; }

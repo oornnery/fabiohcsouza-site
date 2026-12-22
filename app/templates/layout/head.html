@@ -1,10 +1,16 @@
 {#- <head>: SEO (title, description, canonical, hreflang, Open Graph, Twitter, JSON-LD), icons, feeds, CSS, JS.
     Pages set: title, description, og_type, og_image, jsonld (dict or list), published/modified (posts),
-    langs (the languages this page exists in; default: all).
+    langs (the languages this page exists in; default: all), page_css and page_js (lists of files of this page
+    alone, without extension: ["labs/kit", "labs/sdp-inspector"] on a post with a tool).
     No inline script or style: the CSP only allows files from 'self' (JSON-LD is data, not script). -#}
 {% set page_title = title | default("") %}
 {% set langs = langs | default(none) %}
-{% set page_desc = description | default(_("%(role)s in %(city)s. I work with SBCs, SIP trunks and BGP at %(company)s and build systems in Python.", role=me.role[p.lang], city=me.city, company=me.company.split(" (")[0]) if p.site == "portfolio" else _("Fabio Souza's blog: VoIP, networks, automation, development and AI.")) %}
+{% set page_desc = description | default((me.role[p.lang] ~ ". " ~ me.intro[p.lang]) if p.site == "portfolio" else _("Fabio Souza's blog: VoIP, networks, automation, development and AI.")) %}
+{#- the share image: the page's own (a post's image: front matter), else the card of its project or post, else the site's -#}
+{% if og_image is defined and og_image != p.og_image() %}{% set card = og_image %}
+{% elif post is defined %}{% set card = p.og_card("posts", post.slug) %}
+{% elif project is defined %}{% set card = p.og_card("projects", project.slug) %}
+{% else %}{% set card = p.og_image() %}{% endif %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 {#- search results cut titles around 60 chars: the site suffix only goes in when it fits -#}
@@ -25,10 +31,16 @@
   <meta property="og:type" content="{{ og_type | default('website') }}">
   <meta property="og:site_name" content="{{ p.domain }}">
   <meta property="og:locale" content="{{ p.og_locale }}">
+{% for locale in p.og_alternates(langs) %}
+  <meta property="og:locale:alternate" content="{{ locale }}">
+{% endfor %}
   <meta property="og:title" content="{{ page_title or me.name }}">
   <meta property="og:description" content="{{ page_desc }}">
   <meta property="og:url" content="{{ p.canonical(langs) }}">
-  <meta property="og:image" content="{{ og_image | default(p.og_image()) }}">
+  <meta property="og:image" content="{{ card }}">
+{% if card.endswith(".png") %}
+  <meta property="og:image:type" content="image/png">
+{% endif %}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ page_title or me.name }}">
@@ -36,29 +48,43 @@
   <meta property="article:published_time" content="{{ published }}">
   <meta property="article:modified_time" content="{{ modified }}">
   <meta property="article:author" content="{{ p.settings.portfolio_url }}">
+{% if post is defined %}
+{% if post.category %}
+  <meta property="article:section" content="{{ _(post_categories[post.category]) | striptags }}">
+{% endif %}
+{% for t in post.tags %}
+  <meta property="article:tag" content="{{ t }}">
+{% endfor %}
+{% endif %}
 {% endif %}
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+  <meta name="twitter:title" content="{{ page_title or me.name }}">
+  <meta name="twitter:description" content="{{ page_desc }}">
+  <meta name="twitter:image" content="{{ card }}">
+  <meta name="twitter:image:alt" content="{{ page_title or me.name }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta name="fs:sprite" content="{{ p.asset('img/icons.svg') }}">
-{% if p.lang != "en" %}  <meta name="fs:strings" content="{{ p.js_strings }}">
+{% if p.lang != "en" %}  <meta name="fs:strings" content="{{ p.js_strings(page_js | default([])) }}">
 {% endif %}
 {#- favicon dot = header LED: green, amber on 4xx, orange on 500, blue on 503 (maintenance) -#}
 {% set fav = "" if p.status < 400 else "-maint" if p.status == 503 else "-error" if p.status >= 500 else "-warn" %}
   <link rel="icon" href="{{ p.asset('img/favicon' ~ fav ~ '.svg') }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {% if p.shows("blog") %}
-  <link rel="alternate" type="application/rss+xml" title="{{ me.name }} · Blog" href="{{ p.url('/rss.xml', site='blog', absolute=True) }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ me.name }} · Blog (RSS)" href="{{ p.url('/rss.xml', site='blog', absolute=True) }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ me.name }} · Blog (Atom)" href="{{ p.url('/atom.xml', site='blog', absolute=True) }}">
 {% endif %}
 {#- the two fonts above the fold, fetched with the CSS instead of after it (same URL as fonts.css: no ?v=) -#}
 {% for font in ["fraunces-opsz-normal", "geist-wght-normal"] %}
   <link rel="preload" href="/assets/fonts/{{ font }}.woff2" as="font" type="font/woff2" crossorigin>
 {% endfor %}
-{% for css in ["fonts", "tokens", "base", "layout", "prose", "components", "forms", "pages", "code", "effects"] %}
+{% for css in ["fonts", "tokens", "base", "layout", "prose", "components", "forms", "pages", "portfolio", "blog", "code", "effects"] + page_css | default([]) %}
   <link rel="stylesheet" href="{{ p.asset('css/' ~ css ~ '.css') }}">
 {% endfor %}
   <script src="{{ p.asset('js/theme-init.js') }}"></script>
-{% for js in ["core", "theme", "wordmark", "nav", "pager", "search", "filters", "post", "forms"] %}
+{% for js in ["core", "theme", "wordmark", "nav", "pager", "search", "filters", "post", "code", "lightbox", "forms"] + page_js | default([]) %}
   <script src="{{ p.asset('js/' ~ js ~ '.js') }}" defer></script>
 {% endfor %}
 {% if p.settings.cf_analytics_token %}
@@ -66,4 +92,8 @@
 {% endif %}
 {% if jsonld is defined %}
   <script type="application/ld+json">{{ jsonld | json_ld }}</script>
+{% elif tag is defined %}
+  <script type="application/ld+json">{{ schema.tag(p, tag) | json_ld }}</script>
+{% elif title is defined and p.status < 400 %}{#- category, series, privacy and the other pages without their own -#}
+  <script type="application/ld+json">{{ (schema.posts(p, title | striptags) if p.site == "blog" else schema.page(p, c, title | striptags)) | json_ld }}</script>
 {% endif %}

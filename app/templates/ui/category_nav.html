@@ -1,0 +1,10 @@
+{#- category_nav(p, c, current=None): the blog's categories as links to their pages (they work without JavaScript);
+    `current` is the key of the page being shown, none for /posts. -#}
+{% macro category_nav(p, c, current=None) -%}
+    <nav class="filters categories" aria-label="{{ _('Filter by category') }}">
+      <a href="{{ p.url('/posts') }}"{% if not current %} aria-current="page"{% endif %}>{{ _("all") }} <span class="faint">{{ c.blog.posts | length }}</span></a>
+{% for key, n in c.blog.categories() %}
+      <a href="{{ p.url('/category/' ~ key) }}"{% if key == current %} aria-current="page"{% endif %}>{{ ui.category_label(key) }} <span class="faint">{{ n }}</span></a>
+{% endfor %}
+    </nav>
+{%- endmacro %}
