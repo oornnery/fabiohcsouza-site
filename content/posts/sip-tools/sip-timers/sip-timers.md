@@ -1,11 +1,13 @@
 ---
 title: SIP timer calculator
 summary: Retransmission times and RFC 3261 timers from T1, T2, T4 and the transport.
+cover: assets/cover.png
+cover_alt: "Elapsed times for the first UDP REGISTER retransmissions with T1 at 500 ms."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, VoIP]
-part: 17
+part: 14
 tool: sip-timers
 ---
 

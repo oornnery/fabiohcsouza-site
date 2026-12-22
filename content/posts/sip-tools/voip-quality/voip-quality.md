@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [VoIP, MOS]
-part: 12
+part: 25
 tool: voip-quality
 ---
 

@@ -1,13 +1,14 @@
 ---
 title: "RTCP: de onde vêm jitter, perda e RTT"
 summary: Os campos do receiver report e do RTCP-XR que viram os números de qualidade de um softphone.
+cover_alt: "Leitura de perda e jitter num relatório RTCP para um sentido."
 ---
 
-O jitter, a perda e o RTT que um softphone mostra saem do RTCP. Cada lado conta o que recebeu e manda um relatório para o outro, a cada poucos segundos. Quando o número parece errado, leio o relatório na captura.
+O softphone pode medir jitter e perda no fluxo que recebe. Com RTCP, as pontas trocam estatísticas de recepção e podem medir RTT. Cada lado conta o que recebeu e manda um relatório para o outro, a cada poucos segundos. Quando o número parece errado, leio o relatório na captura.
 
 ## Onde ele trafega
 
-Na porta seguinte à do RTP, ou na mesma porta quando o SDP tem `a=rtcp-mux`. No Wireshark o filtro é `rtcp`.
+Por padrão, na porta seguinte à do RTP. O SDP pode indicar outra porta com `a=rtcp` ou negociar a mesma porta com `a=rtcp-mux`. No Wireshark o filtro é `rtcp`.
 
 | Pacote | Tipo | O que leva |
 | --- | --- | --- |
@@ -47,11 +48,12 @@ O RTT só existe quando os dois lados mandam RTCP. LSR e DLSR vêm em unidades d
 
 Com `a=rtcp-xr:voip-metrics` no SDP, o XR leva um bloco com perda, descarte no jitter buffer, densidade de rajada, atraso de ida e volta, fator R e MOS já calculados pelo aparelho. Alguns telefones mandam o mesmo resumo num PUBLISH com `application/vq-rtcpxr` no fim da chamada.
 
-Levo perda, jitter e metade do RTT à [calculadora de MOS](./voip-quality) e comparo com o R que o aparelho informou.
+Levo perda e jitter daquele sentido à [calculadora de MOS](./voip-quality). Para o atraso, prefiro uma medição de ida. Uso RTT ÷ 2 apenas como aproximação quando o caminho parece simétrico.
 
 ## Referências
 
 - [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550) §6.4 (os relatórios) e apêndice A.8 (o jitter)
+- [RFC 3605](https://www.rfc-editor.org/rfc/rfc3605), porta RTCP no SDP
 - [RFC 5761](https://www.rfc-editor.org/rfc/rfc5761), `rtcp-mux`
 - [RFC 3611](https://www.rfc-editor.org/rfc/rfc3611), RTCP-XR
 - [RFC 6035](https://www.rfc-editor.org/rfc/rfc6035), o relatório de qualidade por SIP

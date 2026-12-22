@@ -1,11 +1,13 @@
 ---
 title: Dialplan pattern tester
 summary: Tests a dialed number against Asterisk patterns and regular expressions.
+cover: assets/cover.png
+cover_alt: "Extension 2001 matches the Asterisk pattern _2XXX."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, Asterisk]
-part: 20
+part: 17
 tool: dialplan-tester
 ---
 

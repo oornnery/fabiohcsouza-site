@@ -1,11 +1,13 @@
 ---
 title: Where the caller's number comes from
 summary: From, P-Asserted-Identity, Remote-Party-ID, Privacy and Diversion, and what I check when the number arrives wrong.
+cover: assets/cover.png
+cover_alt: "Example From, asserted identity and privacy headers."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, Caller ID]
-part: 26
+part: 18
 labs: [sip-message-parser, e164-normalizer]
 ---
 
@@ -30,7 +32,7 @@ Privacy: none
 Diversion: <sip:+551140005678@carrier.example>;reason=unconditional;counter=1
 ```
 
-With `Privacy: id`, From leaves as `"Anonymous" <sip:anonymous@anonymous.invalid>` and the destination sees a private number.
+`Privacy: id` requests privacy for the asserted identity. I check whether the proxy removed P-Asserted-Identity before forwarding to an untrusted hop. If From is also anonymized, I check that header separately.
 
 ## What I check
 

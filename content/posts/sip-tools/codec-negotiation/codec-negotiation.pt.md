@@ -1,6 +1,7 @@
 ---
 title: Negociação de codec, transcoding e T.38
 summary: Como a oferta e a resposta escolhem o codec, quando o PABX transcodifica e como o fax muda a chamada para T.38.
+cover_alt: "Oferta SDP com dois codecs e resposta que mantém PCMA."
 ---
 
 O codec de uma chamada sai da comparação entre duas listas no SDP. Quando a chamada falha com 488, fica sem DTMF ou o fax não passa, a resposta está nessas listas.
@@ -12,7 +13,7 @@ oferta:    m=audio 40000 RTP/AVP 8 0 18 101
 resposta:  m=audio 52000 RTP/AVP 0 101
 ```
 
-A oferta lista os payload types em ordem de preferência. A resposta devolve os que aceita, e os dois lados usam o primeiro em comum: aqui PCMU (0), mais o `telephone-event` (101). Colo os dois SDPs no [SDP Inspector](./sdp-inspector) para ver os nomes.
+A resposta mantém os formatos que aceita da oferta. Aqui PCMU (0) é o codec de áudio e `telephone-event` (101) carrega os eventos. Se a resposta lista mais de um formato de áudio, confiro o payload type no próprio RTP para saber qual codec foi enviado. Colo os dois SDPs no [SDP Inspector](./sdp-inspector) para ver os nomes.
 
 ## O que quebra
 

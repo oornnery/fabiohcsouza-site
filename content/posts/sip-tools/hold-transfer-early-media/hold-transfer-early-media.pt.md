@@ -1,6 +1,7 @@
 ---
 title: Hold, transferência e early media no trace
 summary: Como cada um aparece na sinalização e onde costuma falhar.
+cover_alt: "Três exemplos de sinalização: mídia antecipada, espera e transferência."
 ---
 
 Os três mudam uma chamada que já existe, ou que ainda não foi atendida. No trace aparecem como re-INVITE, REFER e 183. Sabendo o desenho normal de cada um, fica fácil ver onde quebrou.

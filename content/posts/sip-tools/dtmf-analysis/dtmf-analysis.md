@@ -7,11 +7,14 @@ created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, RTP, DTMF]
-part: 11
+part: 23
+tool: dtmf-events
 labs: [sdp-inspector, sipp-scenarios]
 ---
 
 When an IVR ignores a key, I start by finding how the digit was sent. I press a single key on a lab call, note the time and check both legs if there is a PBX or an SBC between them.
+
+The table above shows the two frequencies and event code of each key. To convert a duration to milliseconds, I multiply the clock ticks by 1000 and divide by the negotiated clock rate.
 
 ## RTP events
 
@@ -58,9 +61,10 @@ Duration=160
 
 I compare the INFO and its response on both legs. A `200 OK` to INFO shows that SIP accepted the request. I then check the IVR log to see whether it used the digit.
 
-With in-band DTMF, I follow the decoded audio for the right direction and time. The tones are part of that audio, so they only survive in an uncompressed codec such as G.711. The [DTMF table](./dtmf-events) has the two frequencies of each key. In [Sonare](./sonare-call-quality) I can set the DTMF mode per account and see the local events under **Logs → DTMF**.
+With in-band DTMF, I follow the decoded audio for the right direction and time. The tones are part of the audio. Low-bit-rate speech codecs can distort the frequency pair, so I check whether both ends use the same DTMF mode. In [Sonare](./sonare-call-quality) I can set the DTMF mode per account and see the local events under **Logs → DTMF**.
 
 ## References
 
 - [RFC 4733, RTP telephone events](https://www.rfc-editor.org/rfc/rfc4733)
 - [Wireshark RTP event filter fields](https://www.wireshark.org/docs/dfref/r/rtpevent.html)
+- [ITU-T Q.23](https://www.itu.int/rec/T-REC-Q.23)

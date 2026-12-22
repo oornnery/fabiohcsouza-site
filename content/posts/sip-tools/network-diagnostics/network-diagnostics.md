@@ -82,13 +82,7 @@ On TLS I look at three things: the name in the certificate (`subject` or SAN) eq
 
 ## NAT and SIP ALG
 
-```bash
-dig +short myip.opendns.com @resolver1.opendns.com
-```
-
-I compare the public address with what the client put in the Via, the Contact and the `c=` line of the SDP. A private address in `c=` is the most common cause of one-way audio: the other side sends RTP to an address that does not exist on the internet.
-
-If the message that reaches the server differs from the one that left the client (a rewritten Contact, a changed Call-ID, another port in the SDP), there is a SIP ALG in the router. I capture on both sides to confirm it and turn the ALG off.
+I compare the RTP source and destination with the SDP on each side of the NAT. If addresses differ or one direction goes missing, I follow the [one-way audio guide](./nat-one-way-audio).
 
 ## MTU and fragmentation
 

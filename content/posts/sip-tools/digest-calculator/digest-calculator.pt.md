@@ -1,6 +1,7 @@
 ---
 title: Calculadora de digest SIP
 summary: Calcula HA1, HA2 e o response da autenticação digest do SIP.
+cover_alt: "Desafio de registro SIP seguido de um pedido com Authorization."
 ---
 
 ## O que faz

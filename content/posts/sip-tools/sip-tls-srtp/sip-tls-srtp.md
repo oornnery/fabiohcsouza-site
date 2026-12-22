@@ -1,11 +1,13 @@
 ---
 title: SIP over TLS and SRTP
 summary: What I check in the certificate and the SDP when an encrypted call does not register, does not connect or sounds like noise.
+cover: assets/cover.png
+cover_alt: "Signaling protected by TLS and media protected separately by SRTP."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, TLS, SRTP, SDP]
-part: 24
+part: 15
 labs: [sdp-inspector]
 ---
 
@@ -16,7 +18,8 @@ TLS encrypts the signaling and SRTP encrypts the audio. They are two separate se
 The default port is 5061 and the URI carries `transport=tls`. A `sips:` URI requires TLS on every hop.
 
 ```bash
-openssl s_client -connect pbx.lab.example:5061 -servername pbx.lab.example -showcerts </dev/null
+openssl s_client -connect pbx.lab.example:5061 -servername pbx.lab.example \
+  -verify_hostname pbx.lab.example -showcerts </dev/null
 ```
 
 I read the last line of the output:
@@ -25,11 +28,11 @@ I read the last line of the output:
 | --- | --- |
 | `0 (ok)` | The certificate is valid for this machine |
 | `10 (certificate has expired)` | Expired |
-| `21 (unable to verify the first certificate)` | The server did not send the intermediate certificate |
+| `21 (unable to verify the first certificate)` | The client could not build a trusted chain. I check the intermediates and the local trust store |
 | `18` or `19 (self-signed…)` | Self-signed, or the CA is not installed on the client |
 | `62 (hostname mismatch)` | The name in the certificate is not the one the client uses |
 
-Two cases `openssl` does not show: an old device that only speaks TLS 1.0 or 1.1 against a server that turned those off, and a server that requires a client certificate (mTLS). In both the handshake fails and the phone only says it did not register.
+Two cases I check in the handshake and server logs: an old device that only speaks TLS 1.0 or 1.1 against a server that turned those off, and a server that requires a client certificate (mTLS). In both the handshake fails and the phone only says it did not register.
 
 ## SRTP
 
@@ -37,7 +40,7 @@ The SDP says how the audio is encrypted. There are two ways:
 
 ```text
 m=audio 40000 RTP/SAVP 0 8 101
-a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:WVNfX19zZW1jdGwgKCkgewkyMjA7fQp9CnVubGVz
+a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:<redacted>
 ```
 
 This is SDES. The key travels in the SDP itself, so it only makes sense with TLS on the signaling.

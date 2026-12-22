@@ -6,6 +6,8 @@ cover_alt: Wireshark com seis pacotes RTP para o dígito DTMF 5.
 
 Quando uma URA ignora uma tecla, começo conferindo como o dígito foi enviado. Aperto uma tecla numa chamada de laboratório, anoto o horário e olho as duas legs se houver um PABX ou SBC no caminho.
 
+A tabela acima mostra as duas frequências de cada tecla e o código do evento. Para converter a duração em milissegundos, multiplico as unidades por 1000 e divido pelo clock negociado.
+
 ## Eventos RTP
 
 Procuro `telephone-event` no SDP negociado. Nesta chamada, `a=rtpmap:101 telephone-event/8000` associa o payload type 101 ao `telephone-event` com clock de 8000 Hz. Leio o número no SDP da leg que estou analisando, porque o payload type é dinâmico e muda de uma leg para outra.
@@ -51,9 +53,10 @@ Duration=160
 
 Comparo o INFO e sua resposta nas duas legs. Um `200 OK` ao INFO confirma que a requisição SIP foi aceita. Depois olho o log da URA para ver se ela usou o dígito.
 
-No DTMF in-band, sigo o áudio decodificado no sentido e horário certos. Os tons fazem parte daquele áudio, então só sobrevivem em codec sem compressão, como G.711. A [tabela de DTMF](./dtmf-events) tem as duas frequências de cada tecla. No [Sonare](./sonare-call-quality) consigo escolher o modo de DTMF por conta e acompanhar os eventos locais em **Logs → DTMF**.
+No DTMF in-band, sigo o áudio decodificado no sentido e horário certos. Os tons fazem parte do áudio. Codecs de voz de taxa baixa podem deformar o par de frequências, por isso confiro se as duas pontas usam o mesmo modo de DTMF. No [Sonare](./sonare-call-quality) consigo escolher o modo de DTMF por conta e acompanhar os eventos locais em **Logs → DTMF**.
 
 ## Referências
 
 - [RFC 4733, `telephone-event` em RTP](https://www.rfc-editor.org/rfc/rfc4733)
 - [Campos de filtro dos eventos RTP no Wireshark](https://www.wireshark.org/docs/dfref/r/rtpevent.html)
+- [ITU-T Q.23](https://www.itu.int/rec/T-REC-Q.23)

@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [VoIP, RTP]
-part: 14
+part: 27
 tool: voip-bandwidth
 ---
 

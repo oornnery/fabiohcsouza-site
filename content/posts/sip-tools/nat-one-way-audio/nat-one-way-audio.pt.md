@@ -1,9 +1,10 @@
 ---
 title: Áudio unilateral e NAT
 summary: Onde olho quando a chamada completa e o áudio passa num sentido só, ou em nenhum.
+cover_alt: "O SDP anuncia um endereço privado e a captura vê o destino RTP traduzido."
 ---
 
-Áudio num sentido só quase sempre é RTP indo para o endereço errado. A sinalização funcionou, então o problema está no SDP ou no caminho da mídia.
+Quando a chamada completa e falta áudio em um sentido, começo conferindo para onde o RTP foi enviado. A sinalização funcionou, então o problema está no SDP ou no caminho da mídia.
 
 ## Onde olho
 
@@ -25,7 +26,7 @@ summary: Onde olho quando a chamada completa e o áudio passa num sentido só, o
 
 ## Chamada que cai sozinha
 
-- Aos 32 segundos: o ACK não chegou. Quem atendeu repete o 200 OK por 64 × T1 e desliga. A causa comum é o Contact do 200 OK com endereço privado, que faz o ACK ir para o lugar errado.
+- Por volta de 32 segundos, com T1 padrão: procuro respostas 200 repetidas ao INVITE e se faltou o ACK. Quem atendeu repete o 200 OK por 64 × T1 e desliga. A causa comum é o Contact do 200 OK com endereço privado, que faz o ACK ir para o lugar errado.
 - Em 15 ou 30 minutos exatos: o session timer. O re-INVITE ou UPDATE de renovação não teve resposta.
 - Depois de alguns segundos em silêncio: o servidor desliga por falta de RTP (`rtp_timeout`).
 

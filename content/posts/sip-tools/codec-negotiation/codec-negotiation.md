@@ -1,11 +1,13 @@
 ---
 title: Codec negotiation, transcoding and T.38
 summary: How the offer and the answer pick the codec, when the PBX transcodes and how fax moves the call to T.38.
+cover: assets/cover.png
+cover_alt: "An SDP offer with two codecs and an answer that keeps PCMA."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SDP, Codecs, Fax]
-part: 28
+part: 20
 labs: [sdp-inspector, codec-calculator]
 ---
 
@@ -18,7 +20,7 @@ offer:   m=audio 40000 RTP/AVP 8 0 18 101
 answer:  m=audio 52000 RTP/AVP 0 101
 ```
 
-The offer lists payload types in order of preference. The answer returns the ones it accepts, and both sides use the first one in common: here PCMU (0), plus `telephone-event` (101). I paste both SDPs into the [SDP Inspector](./sdp-inspector) to see the names.
+The answer keeps the formats it accepts from the offer. Here PCMU (0) is the audio codec and `telephone-event` (101) carries events. When the answer lists several audio formats, I check the payload type in the actual RTP before deciding which codec was sent. I paste both SDPs into the [SDP Inspector](./sdp-inspector) to see the names.
 
 ## What breaks
 

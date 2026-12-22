@@ -93,13 +93,9 @@ O primeiro comando lista uma mensagem por linha, com horário, origem, destino, 
 
 ## SIP sobre TCP e TLS
 
-Se a sinalização usa TCP, uso **Follow TCP Stream** para ler os bytes da conexão.
+Para SIP aberto sobre TCP, uso **Follow TCP Stream**. Com TLS, comparo o horário e a conexão na captura com o [log SIP do servidor](./pbx-sip-logs) e sigo o [guia de TLS e SRTP](./sip-tls-srtp) para conferir o handshake e o SDP.
 
-Com TLS a captura só mostra `Application Data`. Para ler o SIP, o Wireshark precisa das chaves da sessão: o cliente grava num arquivo (a variável `SSLKEYLOGFILE`, quando ele suporta) e eu aponto esse arquivo em **Preferences → Protocols → TLS → (Pre)-Master-Secret log filename**. A chave privada do servidor só serve em suites sem troca Diffie-Hellman, que quase ninguém usa mais. Quando não tenho as chaves, leio a sinalização no log do PABX ou do softphone.
-
-Com a sinalização aberta, o SDP mostra como a mídia foi protegida. Em SDES a chave está na linha `a=crypto`. Em DTLS-SRTP ela não aparece na captura.
-
-No [guia de DTMF](./dtmf-analysis), acompanho uma tecla dessa captura. No [guia de redes](./network-diagnostics), mostro como confiro DNS e rota antes de capturar.
+A [análise de DTMF](./dtmf-analysis) usa a mesma captura para seguir uma tecla.
 
 ## Referências
 

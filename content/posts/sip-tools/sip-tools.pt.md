@@ -19,7 +19,7 @@ Começo pela rede, faço uma chamada de teste e leio a captura antes de estimar 
 - Chamada recusada: [códigos de resposta](./sip-response-codes), [negociação de codec](./codec-negotiation), [caller ID](./caller-id-headers).
 - Sem áudio, áudio num sentido ou chamada que cai: [NAT e áudio unilateral](./nat-one-way-audio), [timers](./sip-timers).
 - Áudio ruim: [RTCP](./rtcp-reports), [MOS](./voip-quality), [codecs](./codec-calculator).
-- URA não ouve tecla: [DTMF na captura](./dtmf-analysis), [tabela de DTMF](./dtmf-events).
+- URA não ouve tecla: [DTMF na captura e tabela de eventos](./dtmf-analysis).
 - Espera, transferência ou toque: [hold, transferência e early media](./hold-transfer-early-media).
 
 ## Ferramentas

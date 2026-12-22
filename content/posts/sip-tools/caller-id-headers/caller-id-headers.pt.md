@@ -1,6 +1,7 @@
 ---
 title: De onde vem o número de quem liga
 summary: From, P-Asserted-Identity, Remote-Party-ID, Privacy e Diversion, e o que confiro quando o número chega errado.
+cover_alt: "Exemplo dos cabeçalhos From, identidade declarada e privacidade."
 ---
 
 O número que aparece no destino pode vir de mais de um header, e cada operadora lê um. Quando o caller ID chega errado, vazio ou trocado pelo número principal do tronco, comparo estes headers no INVITE que saiu.
@@ -24,7 +25,7 @@ Privacy: none
 Diversion: <sip:+551140005678@operadora.example>;reason=unconditional;counter=1
 ```
 
-Com `Privacy: id`, o From sai como `"Anonymous" <sip:anonymous@anonymous.invalid>` e o destino vê número privado.
+`Privacy: id` pede privacidade para a identidade declarada pela rede. Confiro se o proxy retirou o P-Asserted-Identity antes de enviar a mensagem a uma ponta fora do domínio de confiança. Se o From também foi anonimizado, confiro esse cabeçalho à parte.
 
 ## O que confiro
 

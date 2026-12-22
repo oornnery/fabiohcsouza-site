@@ -1,6 +1,7 @@
 ---
 title: Calculadora Erlang B
 summary: Carga oferecida, probabilidade de bloqueio e troncos para um bloqueio alvo.
+cover_alt: "Dez Erlangs oferecidos a 18 canais, com cerca de 0,71 por cento de bloqueio."
 ---
 
 ## O que calcula

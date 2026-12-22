@@ -1,15 +1,17 @@
 ---
 title: Debugging a SIP registration
 summary: What I read in the REGISTER, the 401 and the 200 OK when an extension or a trunk does not register.
+cover: assets/cover.png
+cover_alt: "A REGISTER challenge, success response and a 300-second contact lifetime."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, REGISTER, NAT]
-part: 22
+part: 12
 labs: [digest-calculator, sip-timers, sip-message-parser]
 ---
 
-When an extension or a trunk does not register, I read the REGISTER exchange in the capture. When it works, it is four messages.
+When an extension or a trunk does not register, I read the REGISTER exchange in the capture. This example shows a successful registration with a 401 challenge.
 
 ## The normal exchange
 
@@ -27,10 +29,10 @@ In Wireshark I filter with `sip.CSeq.method == "REGISTER"`.
 ## What each response means
 
 - A second 401: wrong password, username or realm. I check the response in the [digest calculator](./digest-calculator). With `stale=true` the nonce expired and the client only has to retry.
-- 403: the account exists but may not register. Usually an IP ACL, or a block after several wrong passwords.
+- 403: the server refused the registration. Usually an IP ACL, or a block after several wrong passwords.
 - 404: the user or the domain in To does not exist on the server.
 - 423 Interval Too Brief: the requested `Expires` is below the minimum. The server sends the accepted value in `Min-Expires`.
-- No response: it is the network. The client retransmits at 0.5, 1, 2 and 4 s, as the [timer calculator](./sip-timers) shows, and I go to the [network guide](./network-diagnostics).
+- No response: I check whether REGISTER reached the server and whether a response appears at the other capture point. The client retransmits at 0.5, 1, 2 and 4 s, as the [timer calculator](./sip-timers) shows, and I go to the [network guide](./network-diagnostics).
 
 ## Expires and Contact
 

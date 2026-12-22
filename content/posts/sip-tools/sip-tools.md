@@ -23,7 +23,7 @@ I start with the network, make a test call and work through the capture before e
 - The call is refused: [response codes](./sip-response-codes), [codec negotiation](./codec-negotiation), [caller ID](./caller-id-headers).
 - No audio, one-way audio or a call that drops: [NAT and one-way audio](./nat-one-way-audio), [timers](./sip-timers).
 - Bad audio: [RTCP](./rtcp-reports), [MOS](./voip-quality), [codecs](./codec-calculator).
-- The IVR misses a key: [DTMF in the capture](./dtmf-analysis), [DTMF table](./dtmf-events).
+- The IVR misses a key: [DTMF capture and event table](./dtmf-analysis).
 - Hold, transfer or ringback: [hold, transfer and early media](./hold-transfer-early-media).
 
 ## Tools

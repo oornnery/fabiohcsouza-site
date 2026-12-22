@@ -1,6 +1,7 @@
 ---
 title: Calculadora de timers SIP
 summary: Tempos de retransmissão e timers da RFC 3261 a partir de T1, T2, T4 e do transporte.
+cover_alt: "Tempos acumulados das primeiras retransmissões UDP do REGISTER com T1 de 500 ms."
 ---
 
 ## O que calcula

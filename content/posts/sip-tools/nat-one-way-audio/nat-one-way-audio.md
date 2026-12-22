@@ -1,15 +1,17 @@
 ---
 title: One-way audio and NAT
 summary: Where I look when the call connects and audio flows in one direction only, or in none.
+cover: assets/cover.png
+cover_alt: "The SDP advertises a private address while the capture sees a translated RTP endpoint."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, RTP, NAT, SDP]
-part: 23
+part: 22
 labs: [sdp-inspector, sip-flow]
 ---
 
-One-way audio is almost always RTP going to the wrong address. Signaling worked, so the problem is in the SDP or on the media path.
+When a call connects but audio is missing in one direction, I first check where RTP was sent. Signaling worked, so the problem is in the SDP or on the media path.
 
 ## Where I look
 
@@ -31,7 +33,7 @@ One-way audio is almost always RTP going to the wrong address. Signaling worked,
 
 ## A call that drops by itself
 
-- At 32 seconds: the ACK did not arrive. The side that answered repeats the 200 OK for 64 × T1 and hangs up. The common cause is a private address in the Contact of the 200 OK, which sends the ACK to the wrong place.
+- At about 32 seconds with the default T1: I look for repeated 200 responses to the INVITE and a missing ACK. The side that answered repeats the 200 OK for 64 × T1 and hangs up. The common cause is a private address in the Contact of the 200 OK, which sends the ACK to the wrong place.
 - At exactly 15 or 30 minutes: the session timer. The refreshing re-INVITE or UPDATE got no answer.
 - After some seconds of silence: the server hangs up for lack of RTP (`rtp_timeout`).
 

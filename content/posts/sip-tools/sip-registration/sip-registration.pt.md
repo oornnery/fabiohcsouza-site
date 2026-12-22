@@ -1,9 +1,10 @@
 ---
 title: Como investigo um registro SIP
 summary: O que leio no REGISTER, no 401 e no 200 OK quando um ramal ou tronco não registra.
+cover_alt: "Desafio do REGISTER, resposta de sucesso e validade de 300 segundos do contato."
 ---
 
-Quando um ramal ou um tronco não registra, leio a troca de REGISTER na captura. Quando dá certo, são quatro mensagens.
+Quando um ramal ou um tronco não registra, leio a troca de REGISTER na captura. Este é um exemplo de registro bem-sucedido com desafio 401.
 
 ## A troca normal
 
@@ -21,10 +22,10 @@ No Wireshark filtro com `sip.CSeq.method == "REGISTER"`.
 ## O que cada resposta quer dizer
 
 - Segundo 401: senha, username ou realm errado. Confiro a resposta na [calculadora de digest](./digest-calculator). Com `stale=true` o nonce venceu e o cliente só precisa repetir.
-- 403: a conta existe, mas não pode registrar. O comum é ACL por IP ou bloqueio depois de várias senhas erradas.
+- 403: o servidor recusou o registro. O comum é ACL por IP ou bloqueio depois de várias senhas erradas.
 - 404: o usuário ou o domínio do To não existe no servidor.
 - 423 Interval Too Brief: o `Expires` pedido é menor que o mínimo. O servidor manda o valor aceito em `Min-Expires`.
-- Sem resposta: é rede. O cliente retransmite em 0,5, 1, 2 e 4 s, como mostra a [calculadora de timers](./sip-timers), e eu vou para o [guia de rede](./network-diagnostics).
+- Sem resposta: confiro se o REGISTER chegou ao servidor e se houve resposta no outro ponto de captura. O cliente retransmite em 0,5, 1, 2 e 4 s, como mostra a [calculadora de timers](./sip-timers), e eu vou para o [guia de rede](./network-diagnostics).
 
 ## Expires e Contact
 

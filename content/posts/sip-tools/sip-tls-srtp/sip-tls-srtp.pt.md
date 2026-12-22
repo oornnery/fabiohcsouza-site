@@ -1,6 +1,7 @@
 ---
 title: SIP sobre TLS e SRTP
 summary: O que confiro no certificado e no SDP quando a chamada cifrada não registra, não completa ou sai com ruído.
+cover_alt: "Sinalização protegida por TLS e mídia protegida separadamente por SRTP."
 ---
 
 TLS cifra a sinalização e SRTP cifra o áudio. São duas configurações separadas, e a chamada falha quando os dois lados discordam em uma delas.
@@ -10,7 +11,8 @@ TLS cifra a sinalização e SRTP cifra o áudio. São duas configurações separ
 A porta padrão é a 5061 e a URI leva `transport=tls`. Uma URI `sips:` exige TLS em todos os hops.
 
 ```bash
-openssl s_client -connect pbx.lab.example:5061 -servername pbx.lab.example -showcerts </dev/null
+openssl s_client -connect pbx.lab.example:5061 -servername pbx.lab.example \
+  -verify_hostname pbx.lab.example -showcerts </dev/null
 ```
 
 Leio a última linha da saída:
@@ -19,11 +21,11 @@ Leio a última linha da saída:
 | --- | --- |
 | `0 (ok)` | Certificado válido para esta máquina |
 | `10 (certificate has expired)` | Venceu |
-| `21 (unable to verify the first certificate)` | O servidor não mandou o certificado intermediário |
+| `21 (unable to verify the first certificate)` | O cliente não conseguiu montar uma cadeia confiável. Confiro os intermediários e as CAs locais |
 | `18` ou `19 (self-signed…)` | Autoassinado, ou a CA não está instalada no cliente |
 | `62 (hostname mismatch)` | O nome do certificado não é o que o cliente usa |
 
-Dois casos que o `openssl` não mostra: aparelho antigo que só fala TLS 1.0 ou 1.1 contra um servidor que já desligou essas versões, e servidor que exige certificado do cliente (mTLS). Nos dois o handshake falha e o telefone só diz que não registrou.
+Dois casos que confiro no handshake e no log do servidor: aparelho antigo que só fala TLS 1.0 ou 1.1 contra um servidor que já desligou essas versões, e servidor que exige certificado do cliente (mTLS). Nos dois o handshake falha e o telefone só diz que não registrou.
 
 ## SRTP
 
@@ -31,7 +33,7 @@ O SDP diz como o áudio é cifrado. Há dois jeitos:
 
 ```text
 m=audio 40000 RTP/SAVP 0 8 101
-a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:WVNfX19zZW1jdGwgKCkgewkyMjA7fQp9CnVubGVz
+a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:<redacted>
 ```
 
 Esse é o SDES. A chave vai no próprio SDP, por isso só faz sentido com TLS na sinalização.

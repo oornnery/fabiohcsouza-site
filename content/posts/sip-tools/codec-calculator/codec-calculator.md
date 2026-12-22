@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [VoIP, RTP, codecs]
-part: 13
+part: 26
 tool: codec-calculator
 ---
 

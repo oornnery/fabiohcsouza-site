@@ -1,19 +1,21 @@
 ---
 title: "RTCP: where jitter, loss and RTT come from"
 summary: The fields of the receiver report and of RTCP-XR that become the quality numbers a softphone shows.
+cover: assets/cover.png
+cover_alt: "An RTCP receiver report interpreted as loss and jitter for one direction."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [RTP, RTCP, MOS]
-part: 27
+part: 24
 labs: [voip-quality]
 ---
 
-The jitter, loss and RTT a softphone shows come from RTCP. Each side counts what it received and sends a report to the other, every few seconds. When a number looks wrong, I read the report in the capture.
+A softphone can measure the jitter and loss of the stream it receives locally. RTCP lets peers exchange reception statistics and can also provide RTT. Each side counts what it received and sends a report to the other, every few seconds. When a number looks wrong, I read the report in the capture.
 
 ## Where it travels
 
-On the port after the RTP one, or on the same port when the SDP has `a=rtcp-mux`. In Wireshark the filter is `rtcp`.
+By default, RTCP uses the next port after RTP. SDP can name another port with `a=rtcp` or negotiate the same port with `a=rtcp-mux`. In Wireshark the filter is `rtcp`.
 
 | Packet | Type | What it carries |
 | --- | --- | --- |
@@ -53,11 +55,12 @@ RTT only exists when both sides send RTCP. LSR and DLSR come in units of 1/65536
 
 With `a=rtcp-xr:voip-metrics` in the SDP, XR carries a block with loss, jitter buffer discards, burst density, round-trip delay, R factor and MOS already computed by the device. Some phones send the same summary in a PUBLISH with `application/vq-rtcpxr` at the end of the call.
 
-I take loss, jitter and half the RTT to the [MOS calculator](./voip-quality) and compare with the R the device reported.
+I take loss and jitter for that direction to the [MOS calculator](./voip-quality). For delay I prefer a one-way measurement. I use RTT ÷ 2 only as an approximation when the path appears symmetric.
 
 ## References
 
 - [RFC 3550](https://www.rfc-editor.org/rfc/rfc3550) §6.4 (the reports) and appendix A.8 (jitter)
+- [RFC 3605](https://www.rfc-editor.org/rfc/rfc3605), the SDP RTCP port
 - [RFC 5761](https://www.rfc-editor.org/rfc/rfc5761), `rtcp-mux`
 - [RFC 3611](https://www.rfc-editor.org/rfc/rfc3611), RTCP-XR
 - [RFC 6035](https://www.rfc-editor.org/rfc/rfc6035), the quality report over SIP

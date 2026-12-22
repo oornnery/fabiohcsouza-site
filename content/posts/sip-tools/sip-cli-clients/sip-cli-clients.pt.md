@@ -1,6 +1,7 @@
 ---
 title: Clientes SIP de linha de comando
 summary: sipsak, sipexer, baresip, pjsua, simple-phone e sipx, e para que uso cada um.
+cover_alt: "Exemplos de clientes de linha de comando para conferir SIP e fazer chamadas de teste."
 ---
 
 Quando só tenho um terminal, ou quero testar de dentro do servidor, uso um cliente de linha de comando. Cada um serve para uma coisa.

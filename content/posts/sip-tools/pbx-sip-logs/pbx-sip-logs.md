@@ -1,11 +1,13 @@
 ---
 title: Reading SIP in Asterisk, FreeSWITCH and Kamailio
 summary: The commands that turn on the SIP trace in each server, and Homer for when there are several.
+cover: assets/cover.png
+cover_alt: "A short Asterisk trace session correlated by Call-ID."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, Asterisk, FreeSWITCH, Kamailio]
-part: 29
+part: 10
 labs: [sip-flow, sip-message-parser]
 ---
 

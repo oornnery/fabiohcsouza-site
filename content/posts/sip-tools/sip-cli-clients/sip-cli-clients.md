@@ -1,11 +1,13 @@
 ---
 title: Command-line SIP clients
 summary: sipsak, sipexer, baresip, pjsua, simple-phone and sipx, and what I use each one for.
+cover: assets/cover.png
+cover_alt: "Examples of command-line clients for probing SIP and placing test calls."
 created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, CLI, Python]
-part: 30
+part: 6
 labs: [sipp-scenarios, sip-message-parser]
 ---
 

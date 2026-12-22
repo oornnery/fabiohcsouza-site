@@ -1,6 +1,7 @@
 ---
 title: Testador de padrões de dialplan
 summary: Testa um número discado contra padrões do Asterisk e expressões regulares.
+cover_alt: "O ramal 2001 corresponde ao padrão _2XXX do Asterisk."
 ---
 
 ## O que faz

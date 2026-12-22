@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [SIP]
-part: 9
+part: 11
 tool: sip-response-codes
 ---
 

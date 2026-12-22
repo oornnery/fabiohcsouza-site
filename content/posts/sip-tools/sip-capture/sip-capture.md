@@ -7,7 +7,7 @@ created: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, RTP, sngrep, Wireshark]
-part: 6
+part: 7
 labs: [sip-flow, sip-message-parser, sdp-inspector, voip-quality]
 ---
 
@@ -100,13 +100,9 @@ The first command prints one message per line, with time, source, destination, m
 
 ## SIP over TCP and TLS
 
-For TCP signaling I use **Follow TCP Stream** to read the bytes carried by one connection.
+For plaintext SIP over TCP, I use **Follow TCP Stream**. With TLS, I match the connection and time in the capture to the [server SIP log](./pbx-sip-logs), then use the [TLS and SRTP guide](./sip-tls-srtp) to check the handshake and SDP.
 
-With TLS the capture only shows `Application Data`. To read the SIP, Wireshark needs the session keys: the client writes them to a file (the `SSLKEYLOGFILE` variable, when it supports it) and I point to that file in **Preferences → Protocols → TLS → (Pre)-Master-Secret log filename**. The server's private key only works with suites that have no Diffie-Hellman exchange, which almost nobody uses any more. Without the keys, I read the signaling in the PBX or softphone log.
-
-Once the signaling is readable, the SDP shows how the media was protected. With SDES the key is in the `a=crypto` line. With DTLS-SRTP it does not appear in the capture.
-
-The [DTMF guide](./dtmf-analysis) follows a keypress in this capture. The [network guide](./network-diagnostics) shows my DNS and routing checks before capturing.
+The [DTMF guide](./dtmf-analysis) uses the same capture to follow a keypress.
 
 ## References
 

@@ -75,13 +75,7 @@ No TLS olho três coisas: o nome no certificado (`subject` ou SAN) igual ao nome
 
 ## NAT e SIP ALG
 
-```bash
-dig +short myip.opendns.com @resolver1.opendns.com
-```
-
-Comparo o endereço público com o que o cliente pôs no Via, no Contact e no `c=` do SDP. Endereço privado no `c=` é a causa mais comum de áudio num sentido só: o outro lado manda RTP para um endereço que não existe na internet.
-
-Se a mensagem que chega ao servidor está diferente da que saiu do cliente (Contact reescrito, Call-ID trocado, SDP com outra porta), tem um SIP ALG no roteador. Capturo nos dois lados para confirmar e desligo o ALG.
+Comparo a origem e o destino do RTP com o SDP em cada lado do NAT. Se os endereços divergem ou um sentido some, sigo o [guia de áudio unilateral](./nat-one-way-audio).
 
 ## MTU e fragmentação
 

@@ -1,6 +1,7 @@
 ---
 title: Onde leio o SIP no Asterisk, FreeSWITCH e Kamailio
 summary: Os comandos que ligam o trace SIP em cada servidor, e o Homer para quando são vários.
+cover_alt: "Uma captura curta no Asterisk, correlacionada pelo Call-ID."
 ---
 
 Quando não posso capturar pacotes, ou a sinalização está em TLS, leio o SIP no log do próprio servidor. Cada um tem um comando para isso.

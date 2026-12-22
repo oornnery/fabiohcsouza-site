@@ -1,6 +1,7 @@
 ---
 title: Normalizador de números E.164
 summary: Transforma um número discado no Brasil em E.164.
+cover_alt: "Número de celular brasileiro no formato nacional e em E.164."
 ---
 
 ## O que faz
