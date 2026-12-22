@@ -54,11 +54,11 @@ router.add("/projects/{slug}", "portfolio/project.html", endpoint=project_page, 
            lastmod=lambda c, slug: c.project_page(slug).updated)
 router.link(N_("Blog"), "/", site="blog", footer=False)  # shown only with BLOG=true (Page.shows)
 router.add("/about", "portfolio/about.html", menu=N_("About"))
-router.add("/services", "portfolio/services.html", menu=N_("Services"), header=False)
 router.add("/privacy", "portfolio/privacy.html", menu=N_("Privacy"), header=False)
 router.add("/contact", "portfolio/contact.html", endpoint=contact_page, menu=N_("Contact"))
 
-for old, new in {"/projetos": "/projects", "/sobre": "/about", "/servicos": "/services", "/contato": "/contact"}.items():
+for old, new in {"/projetos": "/projects", "/sobre": "/about", "/servicos": "/contact", "/contato": "/contact"}.items():
     router.add_api_route(old, Moved("/pt" + new), methods=["GET"], include_in_schema=False)
+router.add_api_route("/services", Moved("/contact"), methods=["GET"], include_in_schema=False)  # the page is gone
 for old in ("/labs", "/labs/{slug}"):
     router.add_api_route(old, labs_moved, methods=["GET"], include_in_schema=False)

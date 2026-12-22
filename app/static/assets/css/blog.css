@@ -21,12 +21,3 @@
 .prose .related h2 { margin-top: 0; color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 .related + .post-nav { margin-top: var(--space-8); }
 
-/* /series */
-.prose .series-entry { margin-top: var(--space-12); }
-.prose .series-entry h2 { margin: 0; }
-.prose .series-entry .meta, .prose .series-entry .desc { margin: var(--space-1) 0 0; color: var(--faint); font: var(--text-xs) var(--font-mono); }
-.prose .series-entry .desc { max-width: 65ch; color: var(--muted); font: var(--text-sm) / 1.6 var(--font-sans); }
-.prose ol.series-parts { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
-.prose .series-parts li { margin: 0.2em 0; }
-.prose .series-parts a { color: var(--text); font-weight: 400; text-decoration: none; }
-@media (hover: hover) { .prose .series-parts a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent-ui); } }

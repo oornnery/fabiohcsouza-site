@@ -34,7 +34,6 @@
 
 /* ---------- contact ---------- */
 .prose .contact-direct { margin: var(--space-8) 0 0; font-size: var(--text-sm); }
-.prose .contact-services { margin: var(--space-6) 0 0; font-size: var(--text-sm); }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-8); padding-top: 0.6rem; }
 .contact-form .full { grid-column: 1 / -1; }
 

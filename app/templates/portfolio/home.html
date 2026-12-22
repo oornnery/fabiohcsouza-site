@@ -9,6 +9,7 @@
 {% set rows = c.featured | rejectattr("cover") | list %}
 {% block main %}
     <header class="intro prose">
+      <img class="avatar" src="{{ p.asset(me.avatar) }}" alt="{{ me.name }}" width="88" height="88" decoding="async">
       <h1>{{ me.name }}</h1>
       <p class="role">{{ me.role[p.lang] }}</p>
       <p class="lead">{{ me.intro[p.lang] }}</p>
@@ -19,7 +20,7 @@
         <a href="{{ me.socials.whatsapp }}">{{ ui.icon(p, "whatsapp") }}WhatsApp</a>
         <a href="{{ p.url('/contact') }}">{{ ui.icon(p, "send") }}{{ _("Contact") }}</a>
       </p>
-      <p class="open-to"><span class="dot" aria-hidden="true"></span><span>{{ _("Need help with something? See") }} <a href="{{ p.url('/services') }}">{{ _("what I can do for you") }}</a>.</span></p>
+      <p class="open-to"><span class="dot" aria-hidden="true"></span><span>{{ _("Need help with something?") }} <a href="{{ p.url('/contact') }}">{{ _("Talk to me") }}</a>.</span></p>
     </header>
 
     <section class="work prose{{ ' solo' if not posts }}" aria-labelledby="projects">

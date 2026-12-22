@@ -79,7 +79,6 @@ router.add("/", "blog/home.html", menu=N_("Home"))
 router.add("/posts", "blog/posts.html", menu=N_("Posts"))
 router.add("/category/{category}", "blog/category.html", nav="/posts", context=_category,
            each=lambda c: [{"category": k} for k, _ in c.blog.categories()])
-router.add("/series", "blog/series.html", menu=N_("Series"))
 router.add("/tags", "blog/tags.html", menu=N_("Tags"))
 router.add("/tags/{tag}", "blog/tags.html", nav="/tags", context=_tag, each=lambda c: [{"tag": t} for t, _ in c.blog.tags])
 router.add("/timeline", "blog/timeline.html", menu=N_("Archive"))

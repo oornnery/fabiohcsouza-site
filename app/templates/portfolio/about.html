@@ -10,8 +10,9 @@
     <header class="doc-head">
       <img class="avatar" src="{{ p.asset(me.avatar) }}" alt="{{ me.name }}" width="88" height="88" decoding="async">
       <h1>{{ fields.title | striptags }}</h1>
+      <p class="role">{{ me.role[p.lang] }}</p>
       <p class="lead">{{ fields.lead | safe }}</p>
-      <p class="where">{{ ui.icon(p, "mappin") }}{{ me.location[p.lang] }}</p>
+      <p class="where">{{ ui.icon(p, "mappin") }}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ me.location[p.lang] | urlencode }}" target="_blank" rel="noopener noreferrer">{{ me.location[p.lang] }}</a></p>
     </header>
     <div class="doc-body">
 {{ html | safe }}

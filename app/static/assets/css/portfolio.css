@@ -6,7 +6,7 @@
 .front > * { min-width: 0; }
 .intro { grid-column: 1 / -1; }
 .prose.intro h1 { margin: 0; font-size: var(--text-3xl); line-height: 1.1; letter-spacing: -0.025em; }
-.prose.intro .role { margin: var(--space-2) 0 0; color: var(--faint); font: 500 var(--text-xs) / 1.6 var(--font-mono); }
+.prose .role { margin: var(--space-2) 0 0; color: var(--faint); font: 500 var(--text-xs) / 1.6 var(--font-mono); }
 .prose.intro .lead { max-width: 38rem; margin: var(--space-4) 0 0; line-height: var(--leading-snug); }
 .prose .contacts { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: var(--space-4) 0 0; font-size: var(--text-sm); }
 .prose .contacts a { display: inline-flex; align-items: center; gap: 0.4em; padding: var(--space-1) 0; color: var(--muted); font-weight: 400; text-decoration-color: var(--line-strong); }
@@ -93,14 +93,18 @@
 .gallery img { width: auto; height: 12rem; }
 @media (max-width: 560px) { .gallery img { height: 9rem; } }
 
-/* ---------- editorial pages (.doc: about, services, privacy) ----------
+/* ---------- editorial pages (.doc: about, privacy) ----------
    Flat Markdown: on wide screens each h2 sits in a left column and what follows it in the right one (subgrid). */
-.doc-head:has(.avatar) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }   /* the photo beside the name, lead and place */
-.prose .doc-head img.avatar { grid-row: 1 / span 3; float: none; width: 5.5rem; height: 5.5rem; margin: var(--space-1) 0 0; }
-.doc-head > :not(.avatar) { grid-column: -2; }
+.doc-head:has(.avatar), .intro:has(.avatar) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }   /* the photo beside the name, lead and place */
+.prose .doc-head img.avatar, .prose.intro img.avatar { grid-row: 1 / span 3; float: none; width: 5.5rem; height: 5.5rem; margin: var(--space-1) 0 0; }
+.doc-head > :not(.avatar), .intro > :not(.avatar) { grid-column: -2; }
+.intro > .contacts, .intro > .open-to { grid-column: 1 / -1; }   /* the home: only name, role and lead sit beside the photo */
 .prose .doc-head h1 { margin: 0 0 var(--space-3); }
+.prose .doc-head h1:has(+ .role) { margin-bottom: 0; }
+.prose .doc-head .role { margin-bottom: var(--space-3); }
+.prose .doc-head img.avatar { grid-row: 1 / span 4; }   /* name, role, lead and place */
 .prose .doc-head .where { display: flex; align-items: center; gap: 0.4em; margin: var(--space-2) 0 0; color: var(--faint); font: var(--text-xs) var(--font-mono); }
-@media (max-width: 559px) { .prose .doc-head img.avatar { width: 3.5rem; height: 3.5rem; } .doc-head:has(.avatar) { column-gap: var(--space-4); } }
-.prose .doc-head .lead { margin-bottom: 0; }
+.prose .doc-head .where a { color: inherit; font-weight: inherit; }
+@media (max-width: 559px) { .prose .doc-head img.avatar, .prose.intro img.avatar { width: 3.5rem; height: 3.5rem; } .doc-head:has(.avatar), .intro:has(.avatar) { column-gap: var(--space-4); } }
+.prose .doc-head .lead { margin: 0; }   /* a grid does not collapse margins: the h1 alone sets the gap */
 .prose .doc-body h2 a { color: inherit; font-weight: inherit; }
-.doc-form .contact-form { margin-top: var(--space-6); }

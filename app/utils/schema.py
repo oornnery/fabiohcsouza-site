@@ -143,11 +143,6 @@ def project(p: Page, c: Content, w: Project) -> dict:
     return _graph(data, trail)
 
 
-def services(p: Page, c: Content, title: str) -> dict:
-    return _graph(_page(p, "WebPage", title, about={"@id": _me(p)}, author=author(p, c)),
-                  crumbs(_home(p), (title, p.canonical())))
-
-
 # ---- the blog
 
 def blog_home(p: Page, c: Content) -> dict:

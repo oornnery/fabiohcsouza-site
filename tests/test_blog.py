@@ -333,12 +333,6 @@ def test_category_pages(blog):
     assert 'href="/category/web"' in blog.get("/posts").text  # the filter works without JavaScript
 
 
-def test_series_page(blog):
-    html = blog.get("/series").text
-    assert "Python meets the web" in html and "3 parts" in html and "/posts/jinja-list-and-partial" in html
-    assert "Séries" in blog.get("/pt/series").text or "/pt/posts/python-meets-the-web" in blog.get("/pt/series").text
-
-
 def _post(slug, created, tags=(), category=None, series=None):
     import datetime as dt
 

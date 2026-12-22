@@ -63,7 +63,7 @@ def test_draft_tool_posts_stay_out_of_sight_in_production(settings):
     blog, portfolio = (TestClient(app, base_url=o.replace("http", "https")) for o in (B_ORIGIN, P_ORIGIN))
     slug = POSTS["sip-flow"].slug
     assert blog.get(f"/posts/{slug}").status_code == 404 and blog.get("/posts/labs").status_code == 404
-    for path in ("/posts", "/series", "/category/voice", "/rss.xml", "/atom.xml", "/sitemap.xml"):
+    for path in ("/posts", "/category/voice", "/rss.xml", "/atom.xml", "/sitemap.xml"):
         assert f"/posts/{slug}" not in blog.get(path).text, path
     assert portfolio.get("/labs", follow_redirects=False).status_code == 404
     assert portfolio.get("/labs/sip-flow", follow_redirects=False).status_code == 404

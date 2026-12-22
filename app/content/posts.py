@@ -144,10 +144,6 @@ class Posts:
         """(category, count) of the categories that have posts, in the order of CATEGORIES."""
         return [(k, n) for k in CATEGORIES if (n := len(self.in_category(k)))]
 
-    def series(self) -> list[Post]:
-        """The posts that have parts (a series is the post the others name in `series:`), newest first."""
-        return sorted((p for p in [*self.posts, *self.project_posts] if p.parts), key=lambda p: (p.created, p.slug), reverse=True)
-
     def related(self, post: Post, limit: int = 3) -> list[Post]:
         """Up to `limit` posts to read next: the most tags in common first, then the same category, then the newest.
         A post needs a tag or the category in common; the post itself and its series (the series navigation

@@ -5,37 +5,32 @@ msgstr "Início"
 
 #: app/api/routes/blog.py:79 app/templates/blog/post.html:21
 #: app/templates/blog/posts.html:2 app/templates/blog/posts.html:6
-#: app/templates/portfolio/home.html:43 app/templates/portfolio/home.html:44
-#: app/templates/portfolio/project.html:59 app/utils/schema.py:193
+#: app/templates/portfolio/home.html:44 app/templates/portfolio/home.html:45
+#: app/templates/portfolio/project.html:59 app/utils/schema.py:188
 msgid "Posts"
 msgstr "Posts"
 
-#: app/api/routes/blog.py:82 app/templates/blog/series.html:3
-#: app/templates/blog/series.html:6
-msgid "Series"
-msgstr "Séries"
-
-#: app/api/routes/blog.py:83 app/templates/blog/home.html:36
+#: app/api/routes/blog.py:82 app/templates/blog/home.html:37
 #: app/templates/blog/tags.html:5 app/templates/portfolio/project.html:48
-#: app/utils/schema.py:170 app/utils/schema.py:171
+#: app/utils/schema.py:165 app/utils/schema.py:166
 msgid "Tags"
 msgstr "Tags"
 
-#: app/api/routes/blog.py:85 app/templates/blog/home.html:41
+#: app/api/routes/blog.py:84 app/templates/blog/home.html:42
 #: app/templates/blog/timeline.html:2 app/templates/blog/timeline.html:6
 msgid "Archive"
 msgstr "Arquivo"
 
-#: app/api/routes/blog.py:86 app/templates/layout/footer.html:8
+#: app/api/routes/blog.py:85 app/templates/layout/footer.html:8
 msgid "Portfolio"
 msgstr "Portfólio"
 
-#: app/api/routes/blog.py:91 app/templates/blog/home.html:23
+#: app/api/routes/blog.py:90 app/templates/blog/home.html:24
 #: app/templates/blog/newsletter.html:5 app/templates/blog/newsletter.html:9
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: app/api/routes/portfolio.py:51 app/templates/portfolio/home.html:26
+#: app/api/routes/portfolio.py:51 app/templates/portfolio/home.html:27
 #: app/templates/portfolio/project.html:13
 #: app/templates/portfolio/projects.html:5
 #: app/templates/portfolio/projects.html:15 app/utils/schema.py:142
@@ -53,16 +48,12 @@ msgid "About"
 msgstr "Sobre"
 
 #: app/api/routes/portfolio.py:57
-msgid "Services"
-msgstr "Serviços"
-
-#: app/api/routes/portfolio.py:58
 msgid "Privacy"
 msgstr "Privacidade"
 
-#: app/api/routes/portfolio.py:59 app/static/assets/js/labs/sip-flow.js:528
+#: app/api/routes/portfolio.py:58 app/static/assets/js/labs/sip-flow.js:528
 #: app/templates/portfolio/contact.html:2
-#: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:20
+#: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:21
 #: app/utils/schema.py:93 app/utils/schema.py:94
 msgid "Contact"
 msgstr "Contato"
@@ -2087,16 +2078,16 @@ msgstr "Sobre mim"
 msgid "More about me"
 msgstr "Mais sobre mim"
 
-#: app/templates/blog/home.html:17 app/templates/blog/home.html:23
+#: app/templates/blog/home.html:17 app/templates/blog/home.html:24
 msgid "More →"
 msgstr "Mais →"
 
-#: app/templates/blog/home.html:24 app/templates/blog/newsletter.html:6
+#: app/templates/blog/home.html:25 app/templates/blog/newsletter.html:6
 #: app/templates/blog/newsletter.html:11 app/templates/blog/post.html:91
 msgid "Get new posts by e-mail."
 msgstr "Receba novos posts por e-mail."
 
-#: app/templates/blog/home.html:30 app/templates/portfolio/projects.html:18
+#: app/templates/blog/home.html:31 app/templates/portfolio/projects.html:18
 msgid "Categories"
 msgstr "Categorias"
 
@@ -2146,8 +2137,7 @@ msgstr "Inscrever-se de novo"
 msgid "part %(n)s of %(total)s"
 msgstr "parte %(n)s de %(total)s"
 
-#: app/templates/blog/post.html:26 app/templates/blog/series.html:13
-#: app/templates/portfolio/project.html:20
+#: app/templates/blog/post.html:26 app/templates/portfolio/project.html:20
 msgid "Updated"
 msgstr "Atualizado em"
 
@@ -2219,23 +2209,6 @@ msgstr "Mostrando"
 #: app/templates/blog/posts.html:9
 msgid "show all"
 msgstr "mostrar tudo"
-
-#: app/templates/blog/series.html:4
-msgid "Posts that build on each other, in reading order."
-msgstr "Posts que se completam, na ordem de leitura."
-
-#: app/templates/blog/series.html:13
-msgid "1 part"
-msgstr "1 parte"
-
-#: app/templates/blog/series.html:13
-#, python-format
-msgid "%(n)s parts"
-msgstr "%(n)s partes"
-
-#: app/templates/blog/series.html:22
-msgid "No series yet."
-msgstr "Ainda não há séries."
 
 #: app/templates/blog/tags.html:7
 #, python-format
@@ -2386,19 +2359,19 @@ msgstr "ADPCM com 4 bits por amostra. O payload type 2 é reservado na RFC 3551,
 
 #: app/templates/labs/tools/codec-calculator.html:21
 msgid "10 ms frames, 10 bytes each. The Ie shown is for G.729A with VAD. The patents expired in 2017."
-msgstr "Quadros de 10 ms, 10 bytes cada. O Ie mostrado é o do G.729A com VAD. As patentes expiraram em 2017."
+msgstr "Frames de 10 ms, 10 bytes cada. O Ie mostrado é o do G.729A com VAD. As patentes expiraram em 2017."
 
 #: app/templates/labs/tools/codec-calculator.html:22
 msgid "33 bytes per 20 ms frame, so 13.2 kbit/s (RFC 3551, section 4.5.8). Whole frames only."
-msgstr "33 bytes por quadro de 20 ms, ou seja, 13,2 kbit/s (RFC 3551, seção 4.5.8). Só quadros inteiros."
+msgstr "33 bytes por frame de 20 ms, ou seja, 13,2 kbit/s (RFC 3551, seção 4.5.8). Só frames inteiros."
 
 #: app/templates/labs/tools/codec-calculator.html:23
 msgid "Mode of 20 ms, 38 bytes per frame (RFC 3952)."
-msgstr "Modo de 20 ms, 38 bytes por quadro (RFC 3952)."
+msgstr "Modo de 20 ms, 38 bytes por frame (RFC 3952)."
 
 #: app/templates/labs/tools/codec-calculator.html:24
 msgid "Mode of 30 ms, 50 bytes per frame (RFC 3952). Packet times of 30 and 60 ms only."
-msgstr "Modo de 30 ms, 50 bytes por quadro (RFC 3952). Só tempos de pacote de 30 e 60 ms."
+msgstr "Modo de 30 ms, 50 bytes por frame (RFC 3952). Só tempos de pacote de 30 e 60 ms."
 
 #: app/templates/labs/tools/codec-calculator.html:25
 msgid "RFC 6716, RTP payload in RFC 7587. The clock is always 48000 Hz. The payload here is bitrate × packet time ÷ 8, an estimate: real packets vary in size."
@@ -2454,7 +2427,7 @@ msgstr "Payload type"
 
 #: app/templates/labs/tools/codec-calculator.html:56
 msgid "Sampling (Hz)"
-msgstr "Amostragem (Hz)"
+msgstr "Sample rate (Hz)"
 
 #: app/templates/labs/tools/codec-calculator.html:56
 msgid "RTP clock (Hz)"
@@ -2466,7 +2439,7 @@ msgstr "Taxa (kbit/s)"
 
 #: app/templates/labs/tools/codec-calculator.html:57
 msgid "Frame (ms)"
-msgstr "Quadro (ms)"
+msgstr "Frame (ms)"
 
 #: app/templates/labs/tools/codec-calculator.html:57
 msgid "Payload (bytes)"
@@ -2651,7 +2624,7 @@ msgstr "Diálogo (Call-ID)"
 
 #: app/templates/labs/tools/sip-flow.html:30
 msgid "Ladder"
-msgstr "Escada"
+msgstr "Ladder"
 
 #: app/templates/labs/tools/sip-flow.html:31
 msgid "Call flow diagram, scrolls sideways"
@@ -2798,7 +2771,7 @@ msgstr "Na prática"
 
 #: app/templates/labs/tools/sip-response-codes.html:28
 msgid "Hop-by-hop: the next hop has the INVITE and stops retransmitting it. It is not an answer from the callee and a proxy does not forward it."
-msgstr "Salto a salto: o próximo elemento recebeu o INVITE e para as retransmissões. Não é resposta do destinatário e o proxy não a repassa."
+msgstr "Hop a hop: o próximo elemento recebeu o INVITE e para as retransmissões. Não é resposta do destinatário e o proxy não a repassa."
 
 #: app/templates/labs/tools/sip-response-codes.html:29
 msgid "The callee's device is alerting. Without early media I play local ringback; with SDP in the same response the far end is sending the ringback itself."
@@ -3046,7 +3019,7 @@ msgstr "O servidor não conhece o método ou o recurso. Diferente do 405, em que
 
 #: app/templates/labs/tools/sip-response-codes.html:130
 msgid "The gateway or proxy got an invalid answer from the next hop or could not reach it (DNS, a PSTN side failure). Look at the next hop, not at the sender."
-msgstr "O gateway ou proxy recebeu uma resposta inválida do próximo salto ou não conseguiu alcançá-lo (DNS, falha do lado PSTN). Olhe o próximo salto, não quem enviou."
+msgstr "O gateway ou proxy recebeu uma resposta inválida do próximo hop ou não conseguiu alcançá-lo (DNS, falha do lado PSTN). Olhe o próximo hop, não quem enviou."
 
 #: app/templates/labs/tools/sip-response-codes.html:131
 msgid "Overloaded or in maintenance; Retry-After says for how long. The client should try an alternate server (another SRV or DNS target, the next route). On trunks it commonly means a channel or calls-per-second limit, or a route that is down."
@@ -3357,7 +3330,7 @@ msgstr "Atividade de voz (porcentagem do tempo)"
 
 #: app/templates/labs/tools/voip-bandwidth.html:55
 msgid "Count preamble and inter-frame gap (20 bytes), for wire rate"
-msgstr "Contar preâmbulo e intervalo entre quadros (20 bytes), para a taxa no fio"
+msgstr "Contar preâmbulo e intervalo entre frames (20 bytes), para a taxa no fio"
 
 #: app/templates/labs/tools/voip-bandwidth.html:56
 msgid "PPPoE (+8 bytes)"
@@ -3422,7 +3395,7 @@ msgstr "Depois do túnel (nível IP)"
 
 #: app/templates/labs/tools/voip-bandwidth.html:82
 msgid "Layer 2 frame"
-msgstr "Quadro da camada 2"
+msgstr "Frame da camada 2"
 
 #: app/templates/labs/tools/voip-bandwidth.html:83
 msgid "Packets per second"
@@ -3620,23 +3593,18 @@ msgid "Message received. I'll reply to the e-mail you gave."
 msgstr "Mensagem recebida. Respondo no e-mail que você informou."
 
 #: app/templates/portfolio/contact.html:13
-#: app/templates/portfolio/services.html:22
 msgid "Or reach me directly:"
 msgstr "Ou fale comigo direto:"
 
-#: app/templates/portfolio/contact.html:15
-msgid "Freelance work:"
-msgstr "Trabalho como freelancer:"
+#: app/templates/portfolio/home.html:23
+msgid "Need help with something?"
+msgstr "Precisando de ajuda com algo?"
 
-#: app/templates/portfolio/contact.html:15 app/templates/portfolio/home.html:22
-msgid "what I can do for you"
-msgstr "o que posso fazer por você"
+#: app/templates/portfolio/home.html:23
+msgid "Talk to me"
+msgstr "Fale comigo"
 
-#: app/templates/portfolio/home.html:22
-msgid "Need help with something? See"
-msgstr "Precisando de ajuda com algo? Veja"
-
-#: app/templates/portfolio/home.html:39
+#: app/templates/portfolio/home.html:40
 #, python-format
 msgid "All %(n)s projects"
 msgstr "Todos os %(n)s projetos"
@@ -3665,14 +3633,6 @@ msgstr "Projetos de Fabio Souza: código aberto e trabalhos internos com SIP, re
 #: app/templates/ui/section_head.html:5
 msgid "All"
 msgstr "Todos"
-
-#: app/templates/portfolio/services.html:18
-msgid "Write to me"
-msgstr "Escreva para mim"
-
-#: app/templates/portfolio/services.html:20
-msgid "Tell me what you need. I reply by e-mail."
-msgstr "Conte o que você precisa. Respondo por e-mail."
 
 #: app/templates/ui/category_nav.html:4
 msgid "Filter by category"

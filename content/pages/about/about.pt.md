@@ -1,42 +1,34 @@
 ---
-title: Oi, eu sou o Fabio
-lead: "Sou engenheiro de voz e desenvolvedor de software, e trabalho com telecom desde 2018."
-short: "Sou o Fabio, engenheiro de voz em São Paulo. Trabalho com SIP entre operadoras e escrevo bibliotecas e ferramentas em Python para isso."
-open_to: "Precisando de ajuda com algo? Veja [o que posso fazer por você](/services)."
+title: Oi, eu sou o Fabio Souza
+lead: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+short: "Sou engenheiro de voz e desenvolvedor de software. Atuo em telecom desde 2018 e atualmente trabalho na net2phone Brazil, do grupo IDT Corporation."
+open_to: "Precisando de ajuda com algo? [Fale comigo](/contact)."
 ---
-
-## Onde eu trabalho
-
-Comecei em telecom em 2018. Desde 2020 sou engenheiro de voz na net2phone Brazil, do grupo IDT Corporation, no lado
-de operadora: os troncos, as rotas e as interconexões por onde as chamadas passam de uma operadora para outra.
-
-Escrevo código para esse mesmo trabalho, em Python e FastAPI: scripts que automatizam a operação, APIs e ferramentas
-web, e eu mesmo faço o deploy. Fora do emprego, escrevo bibliotecas open source e pego trabalhos como freelancer.
 
 ## O que eu faço
 
-Configuro e mantenho SBCs, troncos SIP, sinalização SS7, rotas wholesale e interconexões com operadoras. Quando uma
-chamada falha ou o áudio cai, leio a troca SIP e SDP e o fluxo RTP nos traces e nas capturas de pacotes até achar de
-que lado está o erro. Monto PABX IP com Asterisk e Issabel.
+Gerencio a sinalização de troncos SIP, rotas e interconexões e respondo a incidentes críticos. Também sou responsável
+por ativar novas interconexões P2P, da cotação à ativação física em datacenter.
 
-Na parte de rede, trabalho com links P2P, conexões com ISPs, BGP, VLANs e roteamento.
+Em voz, configuro SBCs, troncos SIP, sinalização SS7 e rotas wholesale, e monto PABX IP com Asterisk e Issabel. Faço
+análise e troubleshooting de SIP, SDP e RTP em traces e capturas de pacotes.
 
-Cuido de servidores Linux: deploys com Docker por CI/CD, firewalls e WAF, túneis e VPNs entre os ambientes, e o
-monitoramento, os alertas e os logs que mostram quando algo quebra. Quando quebra, eu entro na resposta ao incidente.
-Em casa mantenho os mesmos hábitos num servidor pequeno, com stacks de Docker Compose documentadas no
-[self-hosted](/projects/self-hosted).
+Em redes e infraestrutura, trabalho com links P2P, conexões com ISPs, BGP, VLANs e roteamento, e administro
+servidores Linux: deploys com Docker por CI/CD, firewalls e WAF, túneis e VPNs, monitoramento, alertas e logs.
+
+Como desenvolvedor, implemento desde automações do dia a dia até sistemas full stack, desktop e web, da arquitetura
+ao deploy e ao monitoramento.
 
 ## O que eu construo
 
-A maior parte do meu código gira em torno de SIP: bibliotecas em Python, um softphone e ferramentas de linha de
-comando. Faço também aplicações web e desktop e, mais recentemente, ligo agentes de LLM a esses sistemas, com
-pipelines de RAG e servidores MCP. Está tudo em [Projetos](/projects).
+Construo bibliotecas em Python para SIP, um softphone e ferramentas de linha de comando. Também faço aplicações web
+e desktop e, mais recentemente, agentes de LLM com RAG e servidores MCP ligados a esses sistemas. Veja mais em [Projetos](/projects).
 
 ## Ferramentas que eu uso
 
-- Voz: SIP, SDP, RTP, DTMF, SS7, SBCs, Asterisk, Issabel, PJSIP
+- Voz: SIP, SDP, RTP, DTMF, SS7, SBCs, Aligera, Asterisk, Issabel, PJSIP
 - Capturas e traces: Wireshark, sngrep, HOMER
-- Redes: BGP, VLANs, roteamento, firewalls, WAF, VPNs
+- Redes: BGP, VLANs, roteamento, firewalls, WAF, VPNs, Juniper
 - Infraestrutura: Linux, Docker, CI/CD com GitHub Actions, AWS, Cloudflare
 - Monitoramento: Grafana, Zabbix, Splunk
 - Código: Python, FastAPI, TypeScript, JavaScript, React, Astro, Lua

@@ -137,7 +137,7 @@ def test_project_page_shows_cover_and_zoomable_gallery(portfolio):
 def test_old_addresses_redirect(portfolio):
     r = portfolio.get("/pt/projects/ba-manager", follow_redirects=False)
     assert r.status_code == 301 and r.headers["location"] == "/pt/projects/abr-system"
-    for old, new in {"/sobre": "/about", "/projetos": "/projects", "/servicos": "/services", "/contato": "/contact"}.items():
+    for old, new in {"/sobre": "/about", "/projetos": "/projects", "/servicos": "/contact", "/contato": "/contact"}.items():
         r = portfolio.get(old, follow_redirects=False)
         assert r.status_code == 301 and r.headers["location"] == "/pt" + new
 
