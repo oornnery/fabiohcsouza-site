@@ -7,7 +7,6 @@ created: 2026-12-21
 status: draft
 category: voice
 tags: [SIP, sngrep]
-series: labs
 part: 8
 tool: sip-flow
 ---

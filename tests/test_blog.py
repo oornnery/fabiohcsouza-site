@@ -1,6 +1,7 @@
 """The blog: every page in both languages, posts, series, tags, feed, and the newsletter."""
 
 import re
+from pathlib import Path
 
 import pytest
 from sqlmodel import Session, select
@@ -269,12 +270,18 @@ def test_draft_post_images_stay_private_in_production(settings, tmp_path):
 
     root = tmp_path / "content"
     shutil.copytree(settings.content_dir, root)
-    folder = root / "posts" / "secret"
+    series = root / "posts" / "parent-series"
+    series.mkdir()
+    (series / "parent-series.md").write_text(
+        "---\ntitle: Parent series\ncreated: 2026-01-01\nstatus: published\n---\n\nText.\n", encoding="utf-8"
+    )
+    folder = series / "secret"
     (folder / "assets").mkdir(parents=True)
     (folder / "secret.md").write_text("---\ntitle: Secret\ncreated: 2026-01-01\n---\n\nText.\n", encoding="utf-8")
     Image.new("RGB", (4, 4)).save(folder / "assets" / "x.png")
     dev = TestClient(create_app(settings.model_copy(update={"content_dir": root})), base_url=B_ORIGIN)
-    assert dev.get("/media/posts/secret/x.png").status_code == 200  # development shows drafts
+    assert dev.get("/media/posts/secret/x.png").status_code == 200
+    assert 'href="/posts/secret"' in dev.get("/posts/parent-series").text
     prod = settings.model_copy(update={"content_dir": root, "environment": "production"})
     client = TestClient(create_app(prod), base_url=B_ORIGIN.replace("http", "https"))
     assert client.get("/media/posts/secret/x.png").status_code == 404
@@ -340,7 +347,7 @@ def _post(slug, created, tags=(), category=None, series=None):
 
     return Post(slug=slug, created=dt.date.fromisoformat(created), updated=dt.date.fromisoformat(created), status="published",
                 type="post", tags=list(tags), read=1, repo=None, versions={"en": Version(slug, "", "", "", [], 1)},
-                category=category, series=series)
+                category=category, series=series, folder=Path(slug))
 
 
 def test_related_posts_rule():

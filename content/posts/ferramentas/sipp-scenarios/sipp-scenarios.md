@@ -7,7 +7,6 @@ created: 2026-12-21
 status: draft
 category: voice
 tags: [SIP, SIPp]
-series: labs
 part: 9
 tool: sipp-scenarios
 ---

@@ -7,7 +7,6 @@ created: 2026-12-21
 status: draft
 category: voice
 tags: [VoIP, MOS]
-series: labs
 part: 6
 tool: voip-quality
 ---

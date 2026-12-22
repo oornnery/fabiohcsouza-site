@@ -1,5 +1,5 @@
 ---
-title: "Labs: ferramentas no navegador para SIP, VoIP e redes"
+title: Ferramentas no navegador para SIP, VoIP e redes
 summary: Ferramentas de SIP, VoIP e redes que rodam no navegador.
 ---
 

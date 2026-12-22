@@ -7,7 +7,6 @@ created: 2026-12-21
 status: draft
 category: voice
 tags: [SIP]
-series: labs
 part: 1
 tool: sip-uri-parser
 ---

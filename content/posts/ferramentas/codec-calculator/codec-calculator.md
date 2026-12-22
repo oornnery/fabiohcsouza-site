@@ -7,7 +7,6 @@ created: 2026-12-21
 status: draft
 category: voice
 tags: [VoIP, RTP, codecs]
-series: labs
 part: 5
 tool: codec-calculator
 ---

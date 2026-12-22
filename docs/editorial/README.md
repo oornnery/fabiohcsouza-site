@@ -3,7 +3,7 @@
 Outlines for blog posts I have not written yet, one file per article, grouped by folder (`telecom/`, `networks/`,
 `development/`). An outline is not a draft: it holds the reader and the outcome, questions only I can answer, an
 outline of the sections, the material to collect in a lab and the references to check. Nothing in it is an answer
-or a result. Each outline starts as `outline`; its post goes into `content/posts/<slug>/` when the material exists.
+or a result. Each outline starts as `outline`; its post goes into `content/posts/<slug>/` or `content/posts/<series>/<slug>/` for a series part when the material exists.
 
 Ladder diagrams are written in a fenced block with the language `ladder`: the first line lists 2 to 8 participants
 separated by `|` (`UA Alice | Proxy | UA Bob`), then one line per message: `Alice -> Proxy: INVITE`,

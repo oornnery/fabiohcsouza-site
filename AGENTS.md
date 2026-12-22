@@ -35,7 +35,7 @@ Run `uv run task check` before saying a change is done (the Labs logic tests nee
 | `app/content/` | reads `content/`: pages, `projects.py`, `posts.py` (a post with `tool:` shows a browser tool) |
 | `app/utils/` | `markdown` (and the `ladder` diagrams), `mail` (SMTP), `web` (Page, render), `schema` (JSON-LD), `og` (share images) |
 | `app/templates/` | `layout/`, `ui/` (one macro per file, called as `ui.<name>(…)`), `portfolio/`, `blog/`, `labs/tools/<slug>.html` (a tool's form, shown by the post that names it in `tool:`), `email/` |
-| `content/` | `pages/`, `projects/`, `posts/` (the tools are posts of the series `labs`): one folder per item, `<slug>.md` (English) + `<slug>.pt.md`, images in `assets/` |
+| `content/` | `pages/`, `projects/`, `posts/` (series parts live inside the series folder): one folder per item, `<slug>.md` (English) + `<slug>.pt.md`, images in `assets/` |
 | `tests/` | pytest; `tests/sample/posts/` are the sample posts (production ships no fake posts); `tests/js/` are the tools' logic tests (`node --test`, run by `tests/test_labs.py`) |
 | `app/static/` | CSS, JavaScript, fonts and icons, served at `/assets`; `js/labs/` and `css/labs/` are the browser tools |
 | `docker/`, `.github/` | Dockerfile (dev/prod targets), compose files; CI that publishes the image to GHCR |
