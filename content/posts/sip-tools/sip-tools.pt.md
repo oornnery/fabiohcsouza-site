@@ -1,5 +1,5 @@
 ---
-title: Ferramentas de SIP, VoIP e redes
+title: Ferramentas SIP
 summary: Ferramentas de SIP, VoIP e redes que rodam no navegador.
 ---
 

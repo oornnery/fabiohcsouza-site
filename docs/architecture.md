@@ -65,12 +65,12 @@ image, valid JSON-LD and internal links that resolve.
 
 ## Browser tools
 
-A tool (the series `sip-voip-network-tools` on the blog) is a post that names it with `tool: <slug>`; the post shows the tool under its
+A tool (the series `sip-tools` on the blog) is a post that names it with `tool: <slug>`; the post shows the tool under its
 header and its documentation as the body. Four files carry the slug:
 
 | File | What |
 | --- | --- |
-| `content/posts/sip-voip-network-tools/<slug>/<slug>.md`, `.pt.md` | the post: `tool: <slug>`, `part:`, and the documentation |
+| `content/posts/sip-tools/<slug>/<slug>.md`, `.pt.md` | the post: `tool: <slug>`, `part:`, and the documentation |
 | `app/templates/labs/tools/<slug>.html` | its form and result markup, included by `blog/post.html` |
 | `app/static/assets/js/labs/<slug>.js` | its logic and its binding to the form; loaded on that post only (`page_js`) |
 | `tests/js/<slug>.test.js` | its logic tests (the script exports its pure functions for them) |
