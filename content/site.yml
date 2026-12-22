@@ -4,8 +4,8 @@ role:                   # the home, footer, page descriptions and structured dat
   en: Network & VoIP Engineer, Software Developer
   pt: Network & VoIP Engineer, Software Developer
 intro:                  # the home, under the name: one or two lines
-  en: "I've worked in telecom since 2018, on SIP trunks, SBCs and carrier interconnects. I build libraries, command-line tools, and web and desktop applications in Python and TypeScript."
-  pt: "Trabalho com telecom desde 2018, em troncos SIP, SBCs e interconexões entre operadoras. Desenvolvo bibliotecas, ferramentas de linha de comando e aplicações web e desktop em Python e TypeScript."
+  en: "I've worked in telecom since 2018. I look after SIP trunks, SBCs and carrier interconnects, and I write libraries, command-line tools, and web and desktop applications in Python and TypeScript."
+  pt: "Trabalho com telecom desde 2018. Cuido de troncos SIP, SBCs e interconexões entre operadoras, e escrevo bibliotecas, ferramentas de linha de comando e aplicações web e desktop em Python e TypeScript."
 company: net2phone Brazil (IDT Corporation)
 location:
   en: São Paulo, Brazil
