@@ -66,6 +66,24 @@ def test_post_images_get_size_and_webp(tmp_path, monkeypatch):
     assert "width" not in markdown.render("![x](/assets/../../etc/passwd)").html  # nothing outside static/ is opened
 
 
+def test_post_cover_webp_preserves_the_original_pixels(settings, tmp_path):
+    import argparse
+
+    from PIL import Image, ImageDraw
+
+    from app.__main__ import images
+
+    cover = tmp_path / "posts" / "series" / "example" / "assets" / "cover.png"
+    cover.parent.mkdir(parents=True)
+    original = Image.new("RGB", (40, 20), "#18181b")
+    ImageDraw.Draw(original).line((1, 1, 38, 18), fill="#38bdf8")
+    original.save(cover)
+    images(settings.model_copy(update={"content_dir": tmp_path}), argparse.Namespace())
+
+    with Image.open(cover.with_suffix(".webp")) as copy:
+        assert copy.convert("RGB").tobytes() == original.tobytes()
+
+
 def test_analytics_only_with_a_token(settings):
     from fastapi.testclient import TestClient
 

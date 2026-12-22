@@ -16,6 +16,22 @@ inteiro, hexadecimal, octal, binário, nome DNS reverso ou IPv6. Roda no navegad
 - O IPv4 embutido num endereço IPv4-mapped, NAT64 ou 6to4
 - O MAC a partir de um EUI-64
 
+## Exemplo
+
+Para `192.0.2.130`:
+
+| Notação | Valor |
+| --- | --- |
+| Inteiro | `3221226114` |
+| Hexadecimal | `0xC0000282` |
+| Octal | `030000001202` |
+| Binário | `11000000.00000000.00000010.10000010` |
+| IPv4-mapped | `::ffff:192.0.2.130` |
+| NAT64 | `64:ff9b::c000:282` |
+| DNS reverso | `130.2.0.192.in-addr.arpa` |
+
+Uso quando um log ou um CDR traz o endereço como inteiro ou em hexadecimal, e para montar o nome do PTR.
+
 ## Referências
 
 - [RFC 4291, arquitetura de endereçamento IPv6](https://www.rfc-editor.org/rfc/rfc4291) (endereços mapped, EUI-64 no apêndice A)

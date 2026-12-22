@@ -8,15 +8,34 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, SIPp]
-part: 9
+part: 15
 tool: sipp-scenarios
 ---
 
 SIPp plays a SIP call from an XML file. These are the scenarios I start from when I test a PBX, an SBC or a trunk: a call, an answering side, a keepalive, authentication, DTMF and a load run. The generator above rewrites the command line and the XML of the scenario you pick. It runs in your browser, and the XML is only downloaded if you press the button.
 
+## Installation
+
+### Debian
+
+```bash
+sudo apt update
+sudo apt install sip-tester
+sipp -v
+```
+
+### Arch Linux
+
+On Arch, I install [`sipp` from the AUR](https://aur.archlinux.org/packages/sipp) with `paru`.
+
+```bash
+paru -S sipp
+sipp -v
+```
+
 ## Before you run
 
-SIPp is in the Debian and Ubuntu archives as `sip-tester`, and the source is at github.com/SIPp/sipp. To try a scenario on one machine, I start the answering side in one terminal and the caller in another. Both default to port 5060, so I give them different ports:
+To try a scenario on one machine, I start the answering side in one terminal and the caller in another. Both default to port 5060, so I give them different ports:
 
 ```bash
 sipp -sf uas.xml -i 127.0.0.1 -p 5070

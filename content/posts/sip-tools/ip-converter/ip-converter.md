@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: networks
 tags: [IPv4, IPv6]
-part: 11
+part: 3
 tool: ip-converter
 ---
 
@@ -23,6 +23,22 @@ hexadecimal, octal, binary, reverse DNS name or IPv6. It runs in the browser.
 - IPv6: compressed (RFC 5952), expanded, decimal, hexadecimal, binary and reverse name
 - The IPv4 embedded in an IPv4-mapped, NAT64 or 6to4 address
 - The MAC from an EUI-64
+
+## Example
+
+For `192.0.2.130`:
+
+| Notation | Value |
+| --- | --- |
+| Integer | `3221226114` |
+| Hexadecimal | `0xC0000282` |
+| Octal | `030000001202` |
+| Binary | `11000000.00000000.00000010.10000010` |
+| IPv4-mapped | `::ffff:192.0.2.130` |
+| NAT64 | `64:ff9b::c000:282` |
+| Reverse DNS | `130.2.0.192.in-addr.arpa` |
+
+I use it when a log or a CDR has the address as an integer or in hexadecimal, and to build the PTR name.
 
 ## References
 

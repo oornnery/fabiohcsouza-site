@@ -28,6 +28,7 @@
 .lab-arrow:focus-visible .lab-arrow-hit { stroke: var(--accent); stroke-width: 2px; }
 @media (hover: hover) { .lab-arrow:hover .lab-arrow-hit { fill: var(--line); } }
 
+.lab-field input[type="file"] { height: auto; padding-block: var(--space-2); }
 .lab-aliases { margin-top: var(--space-2); }
 .lab .lab-findings { margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .lab .lab-findings li { margin: 0 0 var(--space-3); max-width: 46rem; }

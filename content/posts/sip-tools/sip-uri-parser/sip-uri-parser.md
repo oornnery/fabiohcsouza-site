@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [SIP]
-part: 1
+part: 4
 tool: sip-uri-parser
 ---
 
@@ -29,6 +29,24 @@ browser.
 - `maddr`, `ttl` and `lr`
 - `user=phone` and `phone-context` (RFC 3966)
 - A duplicated parameter
+
+## Example
+
+```text
+"Alice" <sip:+5511912345678@example.com;transport=tls;user=phone>;tag=1928
+```
+
+| Part | Value |
+| --- | --- |
+| Display name | Alice |
+| Scheme | sip |
+| User | +5511912345678, read as a number because of `user=phone` |
+| Host | example.com |
+| Port | none; the default for `transport=tls` is 5061 |
+| URI parameters | `transport=tls`, `user=phone` |
+| Header parameter | `tag=1928`, because it comes after the `>` |
+
+The tool notes that, with no port and a hostname, the client looks up NAPTR and SRV before using 5061.
 
 ## References
 

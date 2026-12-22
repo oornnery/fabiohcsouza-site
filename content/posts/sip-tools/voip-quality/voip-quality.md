@@ -8,13 +8,19 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [VoIP, MOS]
-part: 6
+part: 12
 tool: voip-quality
 ---
 
 ## What it computes
 
 You enter the network statistics of a call and get an estimate of its conversational quality: R factor, MOS and the G.109 satisfaction category. The tool also says which impairment costs the most points, and converts a MOS to R and back.
+
+## From a capture to MOS
+
+In the [Wireshark guide](./sip-capture), I select one RTP direction and use its codec, loss percentage and jitter. I enter the packetization interval from the negotiated `ptime` or an unbroken stretch of audio RTP timestamps. I get one-way network delay from a separate measurement. The delta between arrivals and a ping RTT measure different things.
+
+I compare estimates from the two directions and listen to the same segments in RTP Player. A short burst of loss or one-way audio can explain an audible problem even when a call-wide score looks good. The E-model estimates conversational quality from the inputs. The waveform and playback help me locate when and where the problem occurred.
 
 ## Formulas
 
@@ -34,6 +40,14 @@ In the formulas:
 - BurstR: the burst ratio (1 for random loss)
 - Ie: the codec's equipment impairment factor
 - Bpl: the codec's packet-loss robustness factor
+
+An example with G.711 with PLC (Ie 0, Bpl 25.1), 80 ms of network delay, 20 ms of jitter with a 2× buffer, 20 ms of packetization and 1 % loss:
+
+- Ta: 80 + 20 × 2 + 20 = 140 ms
+- Id: 0.024 × 140 = 3.36
+- Ie-eff: 0 + 95 × 1 ÷ (1 + 25.1) = 3.64
+- R: 93.2 − 3.36 − 3.64 = 86.2
+- MOS: 4.24, in the "satisfied" range
 
 ## G.109 categories
 

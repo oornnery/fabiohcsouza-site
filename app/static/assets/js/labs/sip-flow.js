@@ -1,5 +1,6 @@
 /* SIP call flow: reads a pasted trace (sngrep, ngrep, Asterisk "sip set debug", plain messages), draws the ladder diagram
-   as SVG and lists what it finds (final response, post-dial delay, missing ACK, retransmissions). Runs in the browser only. */
+   as SVG and lists what it finds (final response, post-dial delay, missing ACK, retransmissions). Also reads pcap and pcapng
+   capture files. Runs in the browser only. */
 (function (root) {
   "use strict";
   var FS = root.FS || { t: function (s) { return s; }, on: function () {} };
@@ -219,6 +220,148 @@
     return call;
   }
 
+  /* ---------- capture files (pcap, pcapng) ---------- */
+
+  var MAX_FILE = 50 * 1024 * 1024;
+  var SIP_START = /^(?:SIP\/2\.0 \d{3}|[A-Z][A-Z0-9_-]* \S+ SIP\/2\.0\r?\n)/;
+
+  function ip6(b, off) {
+    var g = [], i, best = -1, len = 1, j;
+    for (i = 0; i < 8; i++) g.push((b[off + 2 * i] << 8 | b[off + 2 * i + 1]).toString(16));
+    for (i = 0; i < 8; i = j + 1) { /* longest run of zero groups becomes "::" (RFC 5952) */
+      for (j = i; j < 8 && g[j] === "0"; j++);
+      if (j - i > len) { best = i; len = j - i; }
+    }
+    return best < 0 ? g.join(":") : g.slice(0, best).join(":") + "::" + g.slice(best + len).join(":");
+  }
+
+  /* one captured frame -> {src, dst, payload} when it carries the start of a SIP message, else null */
+  function sipPacket(b, link) {
+    var off, type = 0, proto, end = b.length, v, src, dst, total, data, sport, dport;
+    function u16(o) { return b[o] << 8 | b[o + 1]; }
+    if (link === 1) { off = 14; type = u16(12); }
+    else if (link === 113) { off = 16; type = u16(14); }
+    else if (link === 276) { off = 20; type = u16(0); }
+    else if (link === 101 || link === 12 || link === 228 || link === 229) off = 0;
+    else return null;
+    while (type === 0x8100 || type === 0x88a8) { type = u16(off + 2); off += 4; }
+    if (type && type !== 0x0800 && type !== 0x86dd) return null;
+    v = b[off] >> 4;
+    if (v === 4 && off + 20 <= end) {
+      if (u16(off + 6) & 0x3fff) return null; /* IP fragment */
+      proto = b[off + 9];
+      src = [b[off + 12], b[off + 13], b[off + 14], b[off + 15]].join(".");
+      dst = [b[off + 16], b[off + 17], b[off + 18], b[off + 19]].join(".");
+      total = u16(off + 2); /* 0 with segmentation offload: keep what was captured */
+      if (total) end = Math.min(end, off + total);
+      off += (b[off] & 15) * 4;
+    } else if (v === 6 && off + 40 <= end) {
+      proto = b[off + 6];
+      src = "[" + ip6(b, off + 8) + "]";
+      dst = "[" + ip6(b, off + 24) + "]";
+      total = u16(off + 4);
+      off += 40;
+      if (total) end = Math.min(end, off + total);
+      while ((proto === 0 || proto === 43 || proto === 60) && off + 8 <= end) { proto = b[off]; off += (b[off + 1] + 1) * 8; }
+    } else return null;
+    if (proto === 17 && off + 8 <= end) {
+      if (u16(off + 4) >= 8) end = Math.min(end, off + u16(off + 4));
+      data = off + 8;
+    } else if (proto === 6 && off + 20 <= end) {
+      /* shortcut: no TCP reassembly, a SIP message split across segments is skipped; upgrade if captures over TCP/TLS matter */
+      data = off + (b[off + 12] >> 4) * 4;
+    } else return null;
+    if (data >= end) return null;
+    sport = u16(off); dport = u16(off + 2);
+    if (!SIP_START.test(String.fromCharCode.apply(null, b.subarray(data, Math.min(end, data + 2048))))) return null;
+    return { src: src + ":" + sport, dst: dst + ":" + dport, payload: b.subarray(data, end) };
+  }
+
+  /* "2026/12/21 10:00:01.123456" in UTC; "" when the number is not a date */
+  function stamp(secs, micro) {
+    if (!(secs >= 0 && secs < 253402300800)) return "";
+    return new Date(secs * 1000).toISOString().slice(0, 19).replace(/-/g, "/").replace("T", " ") + "." + ("00000" + Math.min(999999, Math.round(micro))).slice(-6);
+  }
+
+  /* calls add(frame, linktype, time) for each packet; returns false when the file is cut off or damaged */
+  function eachPcap(b, view, le, nano, add) {
+    var off = 24, len, link;
+    if (b.length < 24) return false;
+    link = view.getUint32(20, le) & 0xffff;
+    while (off < b.length) {
+      if (off + 16 > b.length) return false;
+      len = view.getUint32(off + 8, le);
+      if (off + 16 + len > b.length) return false;
+      if (!add(b.subarray(off + 16, off + 16 + len), link, stamp(view.getUint32(off, le), view.getUint32(off + 4, le) / (nano ? 1000 : 1)))) return true;
+      off += 16 + len;
+    }
+    return true;
+  }
+
+  function eachPcapng(b, view, add) {
+    var off = 0, le = true, ifaces = [], type, len, o, code, size, iface, cap, units, secs, res;
+    while (off < b.length) {
+      if (off + 12 > b.length) return false;
+      type = view.getUint32(off, le);
+      if (type === 0x0a0d0d0a) { /* section header: sets the byte order, interfaces start again */
+        le = view.getUint32(off + 8, true) === 0x1a2b3c4d;
+        if (!le && view.getUint32(off + 8, false) !== 0x1a2b3c4d) return false;
+        ifaces = [];
+      }
+      len = view.getUint32(off + 4, le);
+      if (len < 12 || len % 4 || off + len > b.length) return false;
+      if (type === 1 && len >= 20) {
+        iface = { link: view.getUint16(off + 8, le), snap: view.getUint32(off + 12, le), perSec: 1e6 };
+        for (o = off + 16; o + 4 <= off + len - 4; o += 4 + size + (4 - size % 4) % 4) {
+          code = view.getUint16(o, le); size = view.getUint16(o + 2, le);
+          if (!code) break;
+          if (code === 9 && size === 1) { res = b[o + 4]; iface.perSec = Math.pow(res & 128 ? 2 : 10, res & 127); }
+        }
+        ifaces.push(iface);
+      } else if (type === 6 && len >= 32) {
+        iface = ifaces[view.getUint32(off + 8, le)];
+        cap = view.getUint32(off + 20, le);
+        if (!iface || cap > len - 32) return false;
+        units = view.getUint32(off + 12, le) * 4294967296 + view.getUint32(off + 16, le);
+        secs = Math.floor(units / iface.perSec);
+        if (!add(b.subarray(off + 28, off + 28 + cap), iface.link, stamp(secs, (units - secs * iface.perSec) * 1e6 / iface.perSec))) return true;
+      } else if (type === 3 && len >= 16) { /* simple packet: first interface, no time */
+        iface = ifaces[0];
+        if (!iface) return false;
+        cap = Math.min(view.getUint32(off + 8, le), iface.snap || Infinity, len - 16);
+        if (!add(b.subarray(off + 12, off + 12 + cap), iface.link, "")) return true;
+      }
+      off += len;
+    }
+    return true;
+  }
+
+  /* ArrayBuffer or Uint8Array -> {text: sngrep-style trace for parseTrace, error: "" or why it is missing or partial} */
+  function readCapture(data) {
+    var out = { text: "", error: "" }, found = [], whole;
+    try {
+      var b = data instanceof Uint8Array ? data : new Uint8Array(data);
+      if (b.length > MAX_FILE) { out.error = FS.t("The capture file is larger than 50 MB. Filter it first, for example with tcpdump or Wireshark."); return out; }
+      var view = new DataView(b.buffer, b.byteOffset, b.byteLength), utf8 = new TextDecoder();
+      var magic = b.length >= 4 ? view.getUint32(0, false) : 0;
+      var add = function (frame, link, time) {
+        var p = sipPacket(frame, link);
+        if (p) found.push((time ? time + " " : "") + p.src + " -> " + p.dst + "\n" + utf8.decode(p.payload).replace(/\r\n/g, "\n").replace(/\s+$/, "") + "\n");
+        return found.length <= MAX_MESSAGES; /* one over, so that parseTrace says it was cut */
+      };
+      if (magic === 0x0a0d0d0a) whole = eachPcapng(b, view, add);
+      else if (magic === 0xa1b2c3d4 || magic === 0xa1b23c4d) whole = eachPcap(b, view, false, magic === 0xa1b23c4d, add);
+      else if (magic === 0xd4c3b2a1 || magic === 0x4d3cb2a1) whole = eachPcap(b, view, true, magic === 0x4d3cb2a1, add);
+      else { out.error = FS.t("This is not a pcap or pcapng capture file."); return out; }
+      out.text = found.join("\n");
+      if (!whole) out.error = FS.t("The capture file is cut off or damaged: only what could be read is shown.");
+      else if (!found.length) out.error = FS.t("No SIP messages found in the capture. SIP over TLS is encrypted and cannot be read.");
+    } catch (e) {
+      out.error = FS.t("Could not read the capture file.");
+    }
+    return out;
+  }
+
   /* ---------- analysis ---------- */
 
   function analyze(call) {
@@ -427,7 +570,7 @@
     return out;
   }
 
-  var api = { parseTrace: parseTrace, findings: findings, summaryText: summaryText, rows: rows, buildExamples: buildExamples, analyze: analyze, dur: dur };
+  var api = { parseTrace: parseTrace, findings: findings, summaryText: summaryText, rows: rows, buildExamples: buildExamples, analyze: analyze, dur: dur, readCapture: readCapture };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   /* ---------- the page ---------- */
@@ -439,7 +582,7 @@
     var q = function (sel) { return lab.querySelector(sel); };
     var input = q("[data-input]"), pick = q("[data-example]"), out = q("[data-out]"), error = q("[data-error]"), callPick = q("[data-call]"), callRow = q("[data-call-row]");
     var aliasBox = q("[data-aliases]"), wrap = q("[data-ladder]"), detail = q("[data-detail]"), raw = q("[data-raw]"), list = q("[data-findings]");
-    var tbl = q("[data-table]"), copy = q("[data-copy]"), parsed = null, call = null, aliases = {}, selected = 0;
+    var picker = q("[data-file]"), tbl = q("[data-table]"), copy = q("[data-copy]"), parsed = null, call = null, aliases = {}, selected = 0;
 
     function node(ns, tag, attrs, text) {
       var e = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
@@ -592,8 +735,22 @@
       drawCall();
     }
 
+    function show(r) {
+      pick.value = "";
+      input.value = r.text;
+      run();
+      if (r.error) error.textContent = r.error;
+    }
+    picker.addEventListener("change", function () {
+      var file = picker.files[0];
+      if (!file) return;
+      if (file.size > MAX_FILE) return show({ text: "", error: FS.t("The capture file is larger than 50 MB. Filter it first, for example with tcpdump or Wireshark.") });
+      file.arrayBuffer().then(function (buf) {
+        if (picker.files[0] === file) show(readCapture(buf));
+      }, function () { show({ text: "", error: FS.t("Could not read the capture file.") }); });
+    });
     q("[data-run]").addEventListener("click", run);
-    q("[data-clear]").addEventListener("click", function () { input.value = ""; pick.value = ""; out.hidden = true; error.textContent = ""; input.focus(); });
+    q("[data-clear]").addEventListener("click", function () { input.value = ""; pick.value = ""; picker.value = ""; out.hidden = true; error.textContent = ""; input.focus(); });
     pick.addEventListener("change", function () { if (examples[pick.value]) { input.value = examples[pick.value]; run(); } });
     callPick.addEventListener("change", function () { call = parsed.calls[+callPick.value]; aliases = {}; selected = 0; drawCall(); });
     aliasBox.addEventListener("input", function (ev) { aliases[ev.target.getAttribute("data-ep")] = ev.target.value.trim(); redraw(); });

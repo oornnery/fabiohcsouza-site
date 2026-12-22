@@ -205,7 +205,8 @@ def sources(file: Path, url: str) -> tuple[str, int, int, str]:
     best = webp if (webp := file.with_suffix(".webp")).is_file() else file
     with Image.open(best) as im:
         width, height = im.size
-    small = [(n, f) for n in WIDTHS if n < width and (f := file.with_suffix(f".{n}.webp")).is_file()]
+    size = best.stat().st_size
+    small = [(n, f) for n in WIDTHS if n < width and (f := file.with_suffix(f".{n}.webp")).is_file() and f.stat().st_size < size]
     srcset = ", ".join(f"{url}/{f.name} {n}w" for n, f in [*small, (width, best)]) if small else ""
     return f"{url}/{best.name}", width, height, srcset
 

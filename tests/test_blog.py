@@ -80,7 +80,7 @@ def test_post_in_one_language_has_one_canonical_url_and_its_share_image(settings
 
     root = tmp_path / "content"
     shutil.copytree(settings.content_dir, root)
-    front = "---\ntitle: Só em português\ncreated: 2026-01-01\nstatus: published\nimage: assets/cover.png\n---\n"
+    front = "---\ntitle: Só em português\ncreated: 2026-12-31\nstatus: published\nimage: assets/cover.png\n---\n"
     (root / "posts" / "so-pt").mkdir()
     (root / "posts" / "so-pt" / "so-pt.pt.md").write_text(front + "Texto.\n\n![Uma imagem](assets/shot.png)\n", encoding="utf-8")
     from PIL import Image
@@ -307,10 +307,13 @@ def test_post_cover_shows_under_the_title_with_its_alt_per_language(settings, tm
     with pytest.raises(ValueError, match="cover"):  # the file must exist in assets/
         posts.load(root, include_drafts=True)
     Image.new("RGB", (40, 25)).save(folder / "assets" / "cover.png")
+    Image.new("RGB", (32, 20)).save(folder / "assets" / "thumbnail.png")
     client = TestClient(create_app(settings.model_copy(update={"content_dir": root})), base_url=B_ORIGIN)
     en, pt = client.get("/posts/covered").text, client.get("/pt/posts/covered").text
     assert '<figure class="post-cover"><img src="/media/posts/covered/cover.png"' in en and 'alt="A code block"' in en
     assert 'alt="Um bloco de código"' in pt
+    listing = client.get("/posts").text
+    assert '<span class="item-thumb item-thumb-preview"><img src="/media/posts/covered/thumbnail.png"' in listing
 
 
 def test_newsletter_can_be_turned_off(settings, engine):

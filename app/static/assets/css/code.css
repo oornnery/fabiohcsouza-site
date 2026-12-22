@@ -13,7 +13,7 @@
 .code-name { display: flex; align-items: center; gap: var(--space-4); min-height: 2rem; padding: 0 var(--space-3) 0 var(--space-6); border-bottom: 1px solid var(--line); color: var(--muted); font: var(--text-2xs) / 1.6 var(--font-mono); }
 .code-file { min-width: 0; overflow: hidden; color: var(--fg); text-overflow: ellipsis; white-space: nowrap; }
 .code-lang { margin-left: auto; color: var(--faint); }
-.code-copy { flex: none; min-height: 1.5rem; padding: 0 var(--space-2); border-radius: var(--radius); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color var(--dur), background var(--dur); }
+.code-copy { flex: none; appearance: none; border: 0; min-height: 1.5rem; padding: 0 var(--space-2); border-radius: var(--radius); background: none; color: var(--muted); font: inherit; cursor: pointer; transition: color var(--dur), background var(--dur); }
 .code-copy.done { color: var(--green); }
 @media (hover: hover) { .code-copy:hover { background: var(--bg); color: var(--fg); } }
 @media (pointer: coarse) { .code-copy { min-height: var(--tap); } }

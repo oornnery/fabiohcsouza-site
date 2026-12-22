@@ -1,0 +1,20 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field full"><span>{{ _("Number as dialed") }}</span>
+          <input type="text" name="number" value="0 15 11 91234-5678" maxlength="40" inputmode="tel" autocomplete="off" spellcheck="false"></label>
+        <label class="lab-field"><span>{{ _("Default country code") }}</span>
+          <input type="text" name="cc" value="55" maxlength="3" inputmode="numeric" autocomplete="off"></label>
+        <label class="lab-field"><span>{{ _("Default area code") }}</span>
+          <input type="text" name="area" value="11" maxlength="2" inputmode="numeric" autocomplete="off"></label>
+        <label class="lab-check full"><input type="checkbox" name="stripCarrier" checked> {{ _("Remove 0 and the two-digit carrier code") }}</label>
+        <label class="lab-check full"><input type="checkbox" name="stripZero" checked> {{ _("Remove the leading 0") }}</label>
+        <label class="lab-check full"><input type="checkbox" name="stripIntl" checked> {{ _("Read a leading 00 as the international prefix") }}</label>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <dl class="lab-kv">
+          <dt>E.164</dt><dd data-out="e164"></dd>
+          <dt>{{ _("National form") }}</dt><dd data-out="national"></dd>
+          <dt>{{ _("Type") }}</dt><dd data-out="type"></dd>
+        </dl>
+        <div data-warnings></div>
+      </div>

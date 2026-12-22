@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: networks
 tags: [IPv4, IPv6]
-part: 10
+part: 2
 tool: subnet-calculator
 ---
 

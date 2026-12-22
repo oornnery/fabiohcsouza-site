@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, sngrep]
-part: 8
+part: 7
 tool: sip-flow
 ---
 
@@ -22,6 +22,38 @@ Several messages one after another, in any of these shapes:
 - ngrep: `U 192.0.2.10:5060 -> 198.51.100.7:5060 #1`, with or without a timestamp.
 - Asterisk `sip set debug on` (chan_sip) and `pjsip set logger on`: the `<--- SIP read from UDP:... --->` and `<--- Transmitting (NAT) to ... --->` lines, and the `<--- Received SIP request ... --->` form of PJSIP. Those lines name only one side, so the other one is shown as this host.
 - Plain messages, with or without a time in front of the first line. Without addresses, the direction is inferred.
+
+It also opens a `.pcap` or `.pcapng` file directly, without going through sngrep. The file is read in the browser and becomes the same text, which stays in the box for you to edit. SIP over TLS does not show up, because it is encrypted.
+
+## Example
+
+```text
+2026/12/21 10:00:01.000000 192.0.2.10:5060 -> 198.51.100.20:5060
+INVITE sip:1002@pbx.lab.example SIP/2.0
+Via: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1
+From: <sip:1001@pbx.lab.example>;tag=a1
+To: <sip:1002@pbx.lab.example>
+Call-ID: lab-call-01@lab.example
+CSeq: 1 INVITE
+
+2026/12/21 10:00:01.500000 192.0.2.10:5060 -> 198.51.100.20:5060
+INVITE sip:1002@pbx.lab.example SIP/2.0
+Via: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1
+From: <sip:1001@pbx.lab.example>;tag=a1
+To: <sip:1002@pbx.lab.example>
+Call-ID: lab-call-01@lab.example
+CSeq: 1 INVITE
+
+2026/12/21 10:00:01.620000 198.51.100.20:5060 -> 192.0.2.10:5060
+SIP/2.0 486 Busy Here
+Via: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1
+From: <sip:1001@pbx.lab.example>;tag=a1
+To: <sip:1002@pbx.lab.example>;tag=b2
+Call-ID: lab-call-01@lab.example
+CSeq: 1 INVITE
+```
+
+Three arrows come out: the INVITE, the same INVITE dashed 500 ms later and the 486 in red. The findings say the final response was 486 Busy Here and that the INVITE was retransmitted once, which means the first copy got no answer within T1.
 
 ## How to read the ladder
 

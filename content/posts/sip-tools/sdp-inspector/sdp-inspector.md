@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [SIP, SDP]
-part: 3
+part: 10
 tool: sdp-inspector
 ---
 
@@ -28,6 +28,25 @@ SRTP, `ptime` and RTCP. It runs in the browser.
 - An odd RTP port
 - `ice-ufrag`, `ice-pwd` and the candidate types
 - `fingerprint` with `a=setup` and the key size of each `crypto` suite
+
+## Example
+
+```text
+v=0
+o=- 1 1 IN IP4 192.168.1.20
+s=-
+c=IN IP4 192.168.1.20
+t=0 0
+m=audio 40001 RTP/AVP 0 8 101
+a=rtpmap:101 telephone-event/8000
+a=sendonly
+```
+
+The tool lists PCMU (0), PCMA (8) and `telephone-event` (101) and points out:
+
+- A private address in `c=`: a peer on the internet cannot send RTP to `192.168.1.20`.
+- `a=sendonly`: this side put the call on hold or does not receive audio.
+- An odd RTP port without `rtcp-mux`: RTP normally uses an even port and RTCP the next one.
 
 ## References
 

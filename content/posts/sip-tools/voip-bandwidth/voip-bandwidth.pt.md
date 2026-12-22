@@ -14,8 +14,8 @@ O número é de um sentido só. A volta gasta a mesma coisa.
 
 ```
 payload (bytes)    = taxa do codec (kbit/s) × tempo de pacote (ms) ÷ 8
-pacote (bytes)     = payload + 12 (RTP) + [tag SRTP] + 8 (UDP) + cabeçalho IP (20 ou 40) + [túnel]
-frame (bytes)      = pacote + cabeçalhos da camada 2
+pacote (bytes)     = payload + 12 (RTP) + [tag SRTP] + 8 (UDP) + header IP (20 ou 40) + [túnel]
+frame (bytes)      = pacote + headers da camada 2
 pacotes por segundo = 1000 ÷ tempo de pacote (ms)
 taxa (kbit/s)      = bytes × 8 × pacotes por segundo ÷ 1000 × atividade × fator RTCP
 total              = taxa por chamada × número de chamadas
@@ -31,7 +31,7 @@ Um exemplo com G.711, 20 ms, IPv4 e Ethernet:
 
 Com 100 chamadas são 8,72 Mbit/s por sentido.
 
-## Cabeçalhos
+## Headers
 
 - RTP 12 bytes, UDP 8, IPv4 20, IPv6 40
 - SRTP soma a tag de autenticação: 10 bytes, ou 4 na de 32 bits
@@ -49,7 +49,7 @@ Dá para usar ao contrário também. Com os contadores da interface e o número 
 
 ## Referências
 
-- [RFC 3550, RTP](https://www.rfc-editor.org/rfc/rfc3550), seção 5.1 para o cabeçalho e 6.2 para a banda do RTCP.
+- [RFC 3550, RTP](https://www.rfc-editor.org/rfc/rfc3550), seção 5.1 para o header e 6.2 para a banda do RTCP.
 - [RFC 3551, perfil RTP para áudio e vídeo](https://www.rfc-editor.org/rfc/rfc3551), seção 4.5 para os codecs.
 - [RFC 3711, SRTP](https://www.rfc-editor.org/rfc/rfc3711), a tag de autenticação.
 - [RFC 3952, formato de payload do iLBC](https://www.rfc-editor.org/rfc/rfc3952).

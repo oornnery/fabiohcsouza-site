@@ -25,7 +25,7 @@ teto de MOS         = MOS(93,2 − Ie), pela fórmula da G.107, sem atraso e sem
 
 ## Como eu uso
 
-Quando uma operadora ou um cliente pergunta qual codec cabe num enlace, coloco os candidatos com o mesmo tempo de pacote e a mesma pilha de cabeçalhos. Aí comparo o que importa, que muitas vezes são os pacotes por segundo e a taxa na camada 2, não a taxa do codec.
+Quando uma operadora ou um cliente pergunta qual codec cabe num enlace, coloco os candidatos com o mesmo tempo de pacote e a mesma pilha de headers. Aí comparo o que importa, que muitas vezes são os pacotes por segundo e a taxa na camada 2, não a taxa do codec.
 
 Também deixo aberta para lembrar quais payload types estáticos existem quando leio um SDP.
 

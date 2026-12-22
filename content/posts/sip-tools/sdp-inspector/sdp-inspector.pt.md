@@ -21,6 +21,25 @@ SRTP, `ptime` e RTCP. Roda no navegador.
 - `ice-ufrag`, `ice-pwd` e os tipos de candidato
 - `fingerprint` com `a=setup` e o tamanho da chave de cada suite `crypto`
 
+## Exemplo
+
+```text
+v=0
+o=- 1 1 IN IP4 192.168.1.20
+s=-
+c=IN IP4 192.168.1.20
+t=0 0
+m=audio 40001 RTP/AVP 0 8 101
+a=rtpmap:101 telephone-event/8000
+a=sendonly
+```
+
+A ferramenta lista PCMU (0), PCMA (8) e `telephone-event` (101) e aponta:
+
+- Endereço privado no `c=`: quem está na internet não consegue mandar RTP para `192.168.1.20`.
+- `a=sendonly`: este lado pôs a chamada em espera ou não recebe áudio.
+- Porta RTP ímpar sem `rtcp-mux`: o normal é RTP em porta par e RTCP na seguinte.
+
 ## Referências
 
 - [RFC 8866](https://www.rfc-editor.org/rfc/rfc8866), SDP (substitui a RFC 4566)

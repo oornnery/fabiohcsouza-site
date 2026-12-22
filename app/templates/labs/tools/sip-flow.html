@@ -10,6 +10,11 @@
     </select>
   </label>
   <label class="lab-field full">
+    <span>{{ _("Open a capture file (.pcap or .pcapng)") }}</span>
+    <input type="file" data-file accept=".pcap,.pcapng,.cap">
+    <small>{{ _("The file is read in your browser and not uploaded. Up to 50 MB. Times are shown in UTC.") }}</small>
+  </label>
+  <label class="lab-field full">
     <span>{{ _("SIP trace") }}</span>
     <textarea data-input rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{{ _('Paste the messages here: INVITE sip:... SIP/2.0, SIP/2.0 200 OK, and so on') }}"></textarea>
     <small>{{ _("Accepted: sngrep and ngrep text, Asterisk sip set debug and pjsip logger output, or plain messages one after another.") }}</small>

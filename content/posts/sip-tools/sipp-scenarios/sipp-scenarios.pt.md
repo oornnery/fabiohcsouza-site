@@ -6,9 +6,28 @@ cover_alt: "Dois comandos sipp: um atende na porta 5070, o outro faz uma chamada
 
 O SIPp executa uma chamada SIP a partir de um arquivo XML. Estes são os cenários com que começo quando testo um PBX, um SBC ou um tronco: uma chamada, o lado que atende, um keepalive, autenticação, DTMF e um teste de carga. O gerador acima reescreve a linha de comando e o XML do cenário escolhido. Ele roda no navegador, e o XML só é baixado se você apertar o botão.
 
+## Instalação
+
+### Debian
+
+```bash
+sudo apt update
+sudo apt install sip-tester
+sipp -v
+```
+
+### Arch Linux
+
+No Arch, instalo o [`sipp` do AUR](https://aur.archlinux.org/packages/sipp) com o `paru`.
+
+```bash
+paru -S sipp
+sipp -v
+```
+
 ## Antes de rodar
 
-O SIPp está nos repositórios do Debian e do Ubuntu como `sip-tester`, e o código-fonte fica em github.com/SIPp/sipp. Para testar um cenário numa máquina só, eu subo o lado que atende num terminal e o que liga em outro. Os dois usam a porta 5060 por padrão, então eu dou portas diferentes:
+Para testar um cenário numa máquina só, eu subo o lado que atende num terminal e o que liga em outro. Os dois usam a porta 5060 por padrão, então eu dou portas diferentes:
 
 ```bash
 sipp -sf uas.xml -i 127.0.0.1 -p 5070
@@ -29,8 +48,8 @@ O SIPp troca as palavras entre colchetes quando envia a mensagem. Estas são as 
 | `[media_ip]`, `[media_port]`, `[media_ip_type]`, `[local_ip_type]` | o endereço e a porta escritos no SDP, e `4` ou `6` |
 | `[len]` | o tamanho do corpo, para o Content-Length |
 | `[peer_tag_param]` | `;tag=` com a tag que o outro lado pôs na última resposta |
-| `[last_Via:]`, `[last_From:]`, `[last_To:]`... | o mesmo cabeçalho da última mensagem recebida |
-| `[authentication]` | o cabeçalho de digest, montado a partir do último desafio e de `-au` e `-ap` |
+| `[last_Via:]`, `[last_From:]`, `[last_To:]`... | o mesmo header da última mensagem recebida |
+| `[authentication]` | o header de digest, montado a partir do último desafio e de `-au` e `-ap` |
 | `[field0]`, `[field1]`... | as colunas do arquivo CSV passado com `-inf` |
 
 ## Os cenários

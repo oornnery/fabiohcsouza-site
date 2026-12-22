@@ -1,0 +1,45 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field full"><span>{{ _("Paste a header (optional)") }}</span>
+          <textarea name="header" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+          <small>{{ _("WWW-Authenticate, Proxy-Authenticate or Authorization. It fills the fields below.") }}</small></label>
+        <label class="lab-field"><span>{{ _("Username") }}</span>
+          <input type="text" name="username" value="1001" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="lab-field"><span>Realm</span>
+          <input type="text" name="realm" value="example.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="lab-field"><span>{{ _("Password") }}</span>
+          <input type="password" name="password" autocomplete="off"></label>
+        <label class="lab-field"><span>{{ _("Method") }}</span>
+          <input type="text" name="method" value="REGISTER" autocomplete="off" spellcheck="false"></label>
+        <label class="lab-field"><span>{{ _("Digest URI") }}</span>
+          <input type="text" name="uri" value="sip:example.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="lab-field"><span>Nonce</span>
+          <input type="text" name="nonce" value="84a4cc6f3082121f32b42a2187831a9e" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="lab-field"><span>qop</span>
+          <select name="qop">
+            <option value="none">{{ _("none") }}</option>
+            <option value="auth">auth</option>
+            <option value="auth-int">auth-int</option>
+          </select></label>
+        <label class="lab-field"><span>nc</span>
+          <input type="text" name="nc" value="00000001" autocomplete="off" spellcheck="false"></label>
+        <label class="lab-field"><span>cnonce</span>
+          <input type="text" name="cnonce" value="0a4f113b" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="lab-field"><span>{{ _("Algorithm") }}</span>
+          <select name="algorithm">
+            <option value="MD5">MD5</option>
+            <option value="MD5-sess">MD5-sess</option>
+            <option value="SHA-256">SHA-256</option>
+            <option value="other">{{ _("Other") }}</option>
+          </select></label>
+      </form>
+      <p class="lab-note lab-warn" data-note="noheader" hidden>{{ _("No Digest header found in the pasted text.") }}</p>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <dl class="lab-kv">
+          <dt>HA1</dt><dd data-out="ha1"></dd>
+          <dt>HA2</dt><dd data-out="ha2"></dd>
+          <dt>response</dt><dd data-out="response"></dd>
+        </dl>
+        <p class="lab-note lab-ok" data-note="match" hidden>{{ _("The response in the pasted header matches.") }}</p>
+        <p class="lab-note lab-warn" data-note="differs" hidden>{{ _("The response in the pasted header does not match. Check the password, the method and the realm.") }}</p>
+      </div>

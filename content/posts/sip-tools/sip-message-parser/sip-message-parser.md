@@ -8,7 +8,7 @@ updated: 2026-12-22
 status: draft
 category: voice
 tags: [SIP]
-part: 2
+part: 8
 tool: sip-message-parser
 ---
 
@@ -30,6 +30,25 @@ the route set and the body. It runs in the browser.
 - Content-Type when there is a body
 - Max-Forwards 0
 - WWW-Authenticate in a 401 and Proxy-Authenticate in a 407
+
+## Example
+
+```text
+INVITE sip:1002@pbx.lab.example SIP/2.0
+v: SIP/2.0/UDP 192.0.2.10:5060;branch=abc123
+f: <sip:1001@pbx.lab.example>;tag=a1
+t: <sip:1002@pbx.lab.example>
+i: lab-call-01@lab.example
+CSeq: 1 INVITE
+Max-Forwards: 70
+l: 0
+```
+
+The tool expands `v`, `f`, `t`, `i` and `l` to Via, From, To, Call-ID and Content-Length and points out three things:
+
+- The Via branch does not start with `z9hG4bK`, so it is not an RFC 3261 transaction id.
+- To has no tag: the request is outside a dialog, which is normal for an initial INVITE.
+- Contact is missing, and an INVITE requires it.
 
 ## References
 

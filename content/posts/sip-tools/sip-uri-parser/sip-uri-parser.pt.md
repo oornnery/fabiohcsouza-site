@@ -21,6 +21,24 @@ URI pura, name-addr como `"Alice" <sip:alice@example.com>;tag=1` e URIs `tel:`. 
 - `user=phone` e `phone-context` (RFC 3966)
 - Parâmetro duplicado
 
+## Exemplo
+
+```text
+"Alice" <sip:+5511912345678@example.com;transport=tls;user=phone>;tag=1928
+```
+
+| Parte | Valor |
+| --- | --- |
+| Display name | Alice |
+| Esquema | sip |
+| Usuário | +5511912345678, lido como número por causa do `user=phone` |
+| Host | example.com |
+| Porta | não tem; o padrão de `transport=tls` é 5061 |
+| Parâmetros da URI | `transport=tls`, `user=phone` |
+| Parâmetro do header | `tag=1928`, porque vem depois do `>` |
+
+A ferramenta avisa que, sem porta e com hostname, o cliente consulta NAPTR e SRV antes de usar a 5061.
+
 ## Referências
 
 - [RFC 3261](https://www.rfc-editor.org/rfc/rfc3261) §19.1 (URI SIP e SIPS) e §25 (a gramática)

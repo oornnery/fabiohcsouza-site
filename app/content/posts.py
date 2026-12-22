@@ -93,6 +93,7 @@ class Post:
     order: int = 0
     image: str | None = None
     cover: Picture | None = None
+    thumbnail: Picture | None = None
     parts: list[Post] = field(default_factory=list)
     source: str = "en"  # the language it was written in
     project: str | None = None
@@ -206,7 +207,7 @@ def load(root: Path, include_drafts: bool = False) -> Posts:
             slug=slug, created=front.created, updated=max(front.updated or front.created, front.created),
             status=front.status, type=front.type, tags=sorted({tag(t) for t in front.tags} - {"projects"}),
             read=front.read or max(1, round(versions[source].words / 220)), repo=front.repo, versions=versions, folder=folder,
-            cover=cover if front.cover else None,
+            cover=cover if front.cover else None, thumbnail=markdown.picture(folder, "posts", "assets/thumbnail.png", {}),
             order=front.part, image=front.image and f"{markdown.media(folder, 'posts')[1]}/{front.image.removeprefix('assets/')}",
             source=source, project=front.project, category=front.category, labs=front.labs, tool=tool,
             tool_css=bool(tool) and (ASSETS / "css" / "labs" / f"{tool}.css").is_file(),

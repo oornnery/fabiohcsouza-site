@@ -2,6 +2,84 @@
 .prose figure.image, .prose figure.post-cover { margin: 1.75em 0; }
 .prose figure.image img, .prose figure.post-cover img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
 
+/* Point to fields in lab screenshots without covering the text or changing the source image. */
+.prose figure:is(.image, .post-cover):has(img:is(
+  [src^="/media/posts/sip-capture/cover."],
+  [src^="/media/posts/sip-capture/wireshark-sip."],
+  [src^="/media/posts/sip-capture/wireshark-rtp."],
+  [src^="/media/posts/dtmf-analysis/wireshark-flow-sequence."],
+  [src^="/media/posts/dtmf-analysis/rtp-event-end."],
+  [src^="/media/posts/network-diagnostics/dns-tshark."],
+  [src^="/media/posts/sonare-call-quality/cover."]
+)) { position: relative; container-type: inline-size; }
+.prose figure:is(.image, .post-cover):has(img:is(
+  [src^="/media/posts/sip-capture/cover."],
+  [src^="/media/posts/sip-capture/wireshark-sip."],
+  [src^="/media/posts/sip-capture/wireshark-rtp."],
+  [src^="/media/posts/dtmf-analysis/wireshark-flow-sequence."],
+  [src^="/media/posts/dtmf-analysis/rtp-event-end."],
+  [src^="/media/posts/network-diagnostics/dns-tshark."],
+  [src^="/media/posts/sonare-call-quality/cover."]
+))::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  top: var(--mark-top);
+  left: var(--mark-left);
+  width: var(--mark-width);
+  height: var(--mark-height);
+  border: 2px solid #f0782c;
+  border-radius: var(--mark-radius, 2px);
+}
+.prose figure:has(img[src^="/media/posts/sip-capture/cover."])::after {
+  --mark-top: 11.2cqw;
+  --mark-left: 44.8%;
+  --mark-width: 5.9%;
+  --mark-height: 1.9cqw;
+  border: 0;
+  background: #f0782c;
+  clip-path: polygon(0 40%, 76% 40%, 76% 0, 100% 50%, 76% 100%, 76% 60%, 0 60%);
+}
+.prose figure:has(img[src^="/media/posts/sip-capture/wireshark-sip."])::after {
+  --mark-top: 44cqw;
+  --mark-left: 3.5%;
+  --mark-width: 24%;
+  --mark-height: 3.5cqw;
+}
+.prose figure:has(img[src^="/media/posts/sip-capture/wireshark-rtp."])::after {
+  --mark-top: 13cqw;
+  --mark-left: 70.4%;
+  --mark-width: 4.3%;
+  --mark-height: 3.5cqw;
+}
+.prose figure:has(img[src^="/media/posts/dtmf-analysis/wireshark-flow-sequence."])::after {
+  --mark-top: 16.35cqw;
+  --mark-left: 18.6%;
+  --mark-width: 11.9%;
+  --mark-height: 1.35cqw;
+}
+.prose figure:has(img[src^="/media/posts/dtmf-analysis/rtp-event-end."])::after {
+  --mark-top: 39cqw;
+  --mark-left: 1.4%;
+  --mark-width: 18%;
+  --mark-height: 5.9cqw;
+  --mark-radius: 50%;
+}
+.prose figure:has(img[src^="/media/posts/network-diagnostics/dns-tshark."])::after {
+  --mark-top: 6.4cqw;
+  --mark-left: 52.2%;
+  --mark-width: 31%;
+  --mark-height: 4.4cqw;
+}
+.prose figure:has(img[src^="/media/posts/sonare-call-quality/cover."])::after {
+  --mark-top: 11.2cqw;
+  --mark-left: 48.4%;
+  --mark-width: 4.6%;
+  --mark-height: 3.4cqw;
+  --mark-radius: 50%;
+}
+
 /* the category: a quiet text link, in the meta line of a post, in lists and in the archive */
 .prose a.cat-link { color: var(--muted); font-weight: 400; text-decoration: none; }
 .prose .item-tags a.cat-link { color: var(--muted); }

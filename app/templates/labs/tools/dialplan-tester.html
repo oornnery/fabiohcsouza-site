@@ -1,0 +1,22 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field full"><span>{{ _("Dialed number") }}</span>
+          <input type="text" name="number" value="1001" maxlength="64" autocomplete="off" spellcheck="false"></label>
+        <label class="lab-field full"><span>{{ _("Patterns, one per line") }}</span>
+          <textarea name="patterns" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off">1001
+_1XXX
+_NXXXXXXX
+_0.
+^1\d{3}$</textarea>
+          <small>{{ _("Starting with _ is an Asterisk pattern, digits alone are an extension, anything else is a regular expression.") }}</small></label>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead><tr><th>{{ _("Pattern") }}</th><th>{{ _("Kind") }}</th><th>{{ _("Matches") }}</th><th>{{ _("Priority") }}</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="lab-note lab-warn" data-note="nomatch" hidden>{{ _("No pattern matches this number.") }}</p>
+        <p class="lab-note lab-warn" data-note="truncated" hidden>{{ _("Only the first 200 lines were tested.") }}</p>
+      </div>

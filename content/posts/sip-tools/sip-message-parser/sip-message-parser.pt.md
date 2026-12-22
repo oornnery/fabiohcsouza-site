@@ -23,6 +23,25 @@ route set e o corpo. Roda no navegador.
 - Max-Forwards 0
 - WWW-Authenticate no 401 e Proxy-Authenticate no 407
 
+## Exemplo
+
+```text
+INVITE sip:1002@pbx.lab.example SIP/2.0
+v: SIP/2.0/UDP 192.0.2.10:5060;branch=abc123
+f: <sip:1001@pbx.lab.example>;tag=a1
+t: <sip:1002@pbx.lab.example>
+i: lab-call-01@lab.example
+CSeq: 1 INVITE
+Max-Forwards: 70
+l: 0
+```
+
+A ferramenta expande `v`, `f`, `t`, `i` e `l` para Via, From, To, Call-ID e Content-Length e aponta três coisas:
+
+- O branch do Via não começa com `z9hG4bK`, então não é um id de transação da RFC 3261.
+- O To não tem tag: a requisição está fora de um diálogo, o que é normal num INVITE inicial.
+- Falta o Contact, que é obrigatório no INVITE.
+
 ## Referências
 
 - [RFC 3261](https://www.rfc-editor.org/rfc/rfc3261) §7 (mensagens), §8.1.1 e §8.2.6 (headers obrigatórios), §18.3 (framing), §20 (headers)

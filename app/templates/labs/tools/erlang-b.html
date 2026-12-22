@@ -1,0 +1,26 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field full"><span>{{ _("Traffic input") }}</span>
+          <select name="mode">
+            <option value="calls" selected>{{ _("Calls per hour and duration") }}</option>
+            <option value="erlangs">{{ _("Offered load in erlangs") }}</option>
+          </select></label>
+        <label class="lab-field" data-show="calls"><span>{{ _("Calls per hour") }}</span>
+          <input type="number" name="calls" value="200" min="0" max="10000000" step="any" inputmode="decimal"><small>{{ _("In the busy hour.") }}</small></label>
+        <label class="lab-field" data-show="calls"><span>{{ _("Average call duration (s)") }}</span>
+          <input type="number" name="duration" value="180" min="0" max="86400" step="any" inputmode="decimal"></label>
+        <label class="lab-field" data-show="erlangs" hidden><span>{{ _("Offered load (erlangs)") }}</span>
+          <input type="number" name="load" value="10" min="0" max="100000" step="any" inputmode="decimal"></label>
+        <label class="lab-field"><span>{{ _("Trunks") }}</span>
+          <input type="number" name="trunks" value="15" min="0" max="200000" step="1" inputmode="numeric"></label>
+        <label class="lab-field"><span>{{ _("Target blocking (percent)") }}</span>
+          <input type="number" name="target" value="1" min="0.001" max="99" step="any" inputmode="decimal"></label>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <dl class="lab-stats">
+          <div class="lab-stat"><dt>{{ _("Offered load (erlangs)") }}</dt><dd data-out="load"></dd></div>
+          <div class="lab-stat"><dt>{{ _("Blocking with these trunks") }}</dt><dd data-out="blocking"></dd></div>
+          <div class="lab-stat"><dt>{{ _("Trunks for the target") }}</dt><dd data-out="needed"></dd></div>
+          <div class="lab-stat"><dt>{{ _("Carried load (erlangs)") }}</dt><dd data-out="carried"></dd></div>
+        </dl>
+      </div>

@@ -15,6 +15,38 @@ Várias mensagens em sequência, em qualquer destes formatos:
 - `sip set debug on` (chan_sip) e `pjsip set logger on` do Asterisk: as linhas `<--- SIP read from UDP:... --->` e `<--- Transmitting (NAT) to ... --->`, e a forma `<--- Received SIP request ... --->` do PJSIP. Essas linhas citam só um lado, então o outro aparece como este host.
 - Mensagens soltas, com ou sem horário na frente da primeira linha. Sem endereços, o sentido é inferido.
 
+Também abre um arquivo `.pcap` ou `.pcapng` direto, sem passar pelo sngrep. O arquivo é lido no navegador e vira o mesmo texto, que fica na caixa para você editar. SIP sobre TLS não aparece, porque está cifrado.
+
+## Exemplo
+
+```text
+2026/12/21 10:00:01.000000 192.0.2.10:5060 -> 198.51.100.20:5060
+INVITE sip:1002@pbx.lab.example SIP/2.0
+Via: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1
+From: <sip:1001@pbx.lab.example>;tag=a1
+To: <sip:1002@pbx.lab.example>
+Call-ID: lab-call-01@lab.example
+CSeq: 1 INVITE
+
+2026/12/21 10:00:01.500000 192.0.2.10:5060 -> 198.51.100.20:5060
+INVITE sip:1002@pbx.lab.example SIP/2.0
+Via: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1
+From: <sip:1001@pbx.lab.example>;tag=a1
+To: <sip:1002@pbx.lab.example>
+Call-ID: lab-call-01@lab.example
+CSeq: 1 INVITE
+
+2026/12/21 10:00:01.620000 198.51.100.20:5060 -> 192.0.2.10:5060
+SIP/2.0 486 Busy Here
+Via: SIP/2.0/UDP 192.0.2.10:5060;branch=z9hG4bK1
+From: <sip:1001@pbx.lab.example>;tag=a1
+To: <sip:1002@pbx.lab.example>;tag=b2
+Call-ID: lab-call-01@lab.example
+CSeq: 1 INVITE
+```
+
+Saem três setas: o INVITE, o mesmo INVITE tracejado 500 ms depois e o 486 em vermelho. Os achados dizem que a resposta final foi 486 Busy Here e que o INVITE foi retransmitido uma vez, ou seja, a primeira cópia ficou sem resposta dentro do T1.
+
 ## Como ler o ladder
 
 O tempo corre de cima para baixo. Uma seta para a direita vai da coluna da esquerda para a da direita. A cor segue a classe da mensagem: azul para 1xx, verde para 2xx, âmbar para 3xx, vermelho para 4xx e acima, e texto comum para requisições. Seta tracejada é retransmissão: o mesmo método, branch e CSeq, ou o mesmo código de resposta, CSeq e tag, vistos de novo. Embaixo de cada rótulo ficam a hora e o intervalo desde a mensagem anterior.

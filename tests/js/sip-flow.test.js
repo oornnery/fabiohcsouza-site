@@ -212,3 +212,82 @@ test("garbage input never throws", () => {
   assert.equal(huge.messages.length, 1500);
   assert.ok(huge.warnings.includes("truncated"));
 });
+
+/* ---------- capture files ---------- */
+
+const u16 = (v, le) => { const b = Buffer.alloc(2); b[le ? "writeUInt16LE" : "writeUInt16BE"](v); return b; };
+const u32 = (v, le) => { const b = Buffer.alloc(4); b[le ? "writeUInt32LE" : "writeUInt32BE"](v >>> 0); return b; };
+const crlf = (m) => Buffer.from(m.replace(/\n/g, "\r\n") + (m.includes("v=0") ? "" : "\r\n\r\n"));
+const ipA = [192, 0, 2, 10], ipS = [198, 51, 100, 7];
+function udp(from, to, payload) {
+  const d = Buffer.concat([u16(5060), u16(5060), u16(8 + payload.length), u16(0), payload]);
+  return Buffer.concat([Buffer.from([0x45, 0]), u16(20 + d.length), u32(0), Buffer.from([64, 17, 0, 0, ...from, ...to]), d]);
+}
+const ether = (ip, vlan) => Buffer.concat([Buffer.alloc(12), vlan ? Buffer.concat([u16(0x8100), u16(5)]) : Buffer.alloc(0), u16(0x0800), ip, Buffer.alloc(6)]); /* trailing padding */
+const sll = (ip) => Buffer.concat([Buffer.alloc(14), u16(0x0800), ip]);
+const T = Date.UTC(2026, 11, 21, 10, 0, 1) / 1000;
+function pcap(le, nano, link, frames) {
+  const head = [u32(nano ? 0xa1b23c4d : 0xa1b2c3d4, le), u16(2, le), u16(4, le), u32(0, le), u32(0, le), u32(65535, le), u32(link, le)];
+  return Buffer.concat(head.concat(...frames.map(([s, frac, f]) => [u32(s, le), u32(frac, le), u32(f.length, le), u32(f.length, le), f])));
+}
+const pad = (b) => Buffer.concat([b, Buffer.alloc((4 - (b.length % 4)) % 4)]);
+const block = (type, body, le) => Buffer.concat([u32(type, le), u32(body.length + 12, le), body, u32(body.length + 12, le)]);
+const shb = (le) => block(0x0a0d0d0a, Buffer.concat([u32(0x1a2b3c4d, le), u16(1, le), u16(0, le), u32(0xffffffff, le), u32(0xffffffff, le)]), le);
+const idb = (le, link, tsresol) => block(1, Buffer.concat([u16(link, le), u16(0, le), u32(0, le)].concat(tsresol ? [u16(9, le), u16(1, le), Buffer.from([tsresol, 0, 0, 0]), u32(0, le)] : [])), le);
+const epb = (le, units, f) => block(6, Buffer.concat([u32(0, le), u32(Number(units >> 32n), le), u32(Number(units & 0xffffffffn), le), u32(f.length, le), u32(f.length, le), pad(f)]), le);
+const spb = (le, f) => block(3, Buffer.concat([u32(f.length, le), pad(f)]), le);
+
+const inviteUdp = udp(ipA, ipS, crlf(INV)), okUdp = udp(ipS, ipA, crlf(R200));
+function check(capture, times) {
+  assert.equal(capture.error, "");
+  const r = flow.parseTrace(capture.text);
+  assert.deepEqual(r.messages.map((m) => [m.label.replace(/ \(.*/, ""), m.src, m.dst]), [["INVITE", A, S], ["200 OK", S, A]]);
+  assert.deepEqual(r.messages.map((m) => m.time), times);
+  assert.equal(r.messages[0].sdp.port, 4000);
+  assert.equal(r.calls[0].analysis.invite.final.code, 200);
+}
+
+test("capture: pcap, little-endian, microseconds, Ethernet with 802.1Q; non-SIP packets are skipped", () => {
+  const other = udp(ipA, ipS, Buffer.from("not sip"));
+  const c = flow.readCapture(pcap(true, false, 1, [[T, 123456, ether(inviteUdp, true)], [T, 200000, ether(other)], [T + 2, 0, ether(okUdp)]]));
+  assert.match(c.text, /^2026\/12\/21 10:00:01\.123456 192\.0\.2\.10:5060 -> 198\.51\.100\.7:5060\nINVITE /);
+  check(c, [T * 1000 + 123.456, T * 1000 + 2000]);
+});
+
+test("capture: pcap, big-endian, nanoseconds, Linux cooked; an ArrayBuffer works too", () => {
+  const b = pcap(false, true, 113, [[T, 500000000, sll(inviteUdp)], [T + 1, 0, sll(okUdp)]]);
+  check(flow.readCapture(new Uint8Array(b).buffer), [T * 1000 + 500, T * 1000 + 1000]);
+});
+
+test("capture: pcapng with if_tsresol and simple packets", () => {
+  const ns = BigInt(T) * 1000000000n;
+  for (const le of [true, false]) {
+    check(flow.readCapture(Buffer.concat([shb(le), idb(le, 1, 9), epb(le, ns, ether(inviteUdp)), epb(le, ns + 250000000n, ether(okUdp))])), [T * 1000, T * 1000 + 250]);
+    check(flow.readCapture(Buffer.concat([shb(le), idb(le, 101), spb(le, inviteUdp), spb(le, okUdp)])), [null, null]);
+  }
+});
+
+test("capture: SLL2, raw IPv6 and a whole message in one TCP segment", () => {
+  const sll2 = Buffer.concat([u16(0x0800), Buffer.alloc(18), inviteUdp]);
+  assert.match(flow.readCapture(pcap(true, false, 276, [[T, 0, sll2]])).text, /192\.0\.2\.10:5060 -> 198\.51\.100\.7:5060\nINVITE /);
+  const tcp = Buffer.concat([u16(40000), u16(5060), u32(1), u32(1), Buffer.from([0x50, 0x18]), u16(1000), u32(0), crlf(R180)]);
+  const addr = (last) => Buffer.from([0x20, 1, 0x0d, 0xb8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, last]);
+  const v6 = Buffer.concat([u32(0x60000000), u16(tcp.length), Buffer.from([6, 64]), addr(1), addr(2), tcp]);
+  assert.match(flow.readCapture(pcap(true, false, 101, [[T, 0, v6]])).text, /\[2001:db8::1\]:40000 -> \[2001:db8::2\]:5060\nSIP\/2\.0 180/);
+});
+
+test("capture: truncated, garbage and oversized files give an error, never an exception", () => {
+  const whole = pcap(true, false, 1, [[T, 0, ether(inviteUdp)], [T + 1, 0, ether(okUdp)]]);
+  const cut = flow.readCapture(whole.subarray(0, whole.length - 10));
+  assert.match(cut.error, /cut off/);
+  assert.equal(flow.parseTrace(cut.text).messages.length, 1);
+  assert.match(flow.readCapture(Buffer.from("hello world")).error, /not a pcap/);
+  assert.match(flow.readCapture(new Uint8Array(50 * 1024 * 1024 + 1)).error, /50 MB/);
+  assert.match(flow.readCapture(pcap(true, false, 1, [])).error, /No SIP messages/);
+  const ng = Buffer.concat([shb(true), idb(true, 1, 9), epb(true, 1n, ether(inviteUdp))]);
+  for (const g of [whole, ng]) {
+    for (let n = 0; n < g.length; n++) assert.equal(typeof flow.readCapture(g.subarray(0, n)).error, "string");
+    for (let n = 0; n < g.length; n++) { const bad = Buffer.from(g); bad[n] ^= 0xff; flow.parseTrace(flow.readCapture(bad).text); }
+  }
+  assert.equal(typeof flow.readCapture(null).error, "string");
+});
