@@ -40,6 +40,8 @@
    .front    the portfolio home: projects (about 70%) + latest posts (about 30%), portfolio.css
    .doc      an editorial page: one column at the left edge of the frame (about, services, privacy), portfolio.css */
 .page { max-width: var(--measure); }
+/* with no side column to match, a list fills the frame like the blog's home does */
+@media (max-width: 1099px) { .page:has(.items, .series-entry) { max-width: none; } }
 .home, .contact-layout { display: grid; grid-template-columns: 1fr; gap: var(--space-12); }
 .home > *, .contact-layout > * { min-width: 0; }
 @media (min-width: 1100px) {

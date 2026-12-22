@@ -2,9 +2,12 @@
    <section class="lab"> holds the tool: a .lab-form (the inputs), then .lab-out (the result).
    A tool that needs more than this kit has css/labs/<slug>.css. Loaded only on the posts with a tool (page_css). */
 .lab { margin: var(--space-8) 0 var(--space-4); font-family: var(--font-sans); }
-.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4) var(--space-6); align-items: start; }   /* start: labels line up even when a field has a hint under it */
+.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4) var(--space-6); }
 .lab-form .full { grid-column: 1 / -1; }
 .lab-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+/* label, control and hint sit on the form's own rows, so the controls of one row line up whatever wraps */
+label.lab-field { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-1); align-items: start; }
+label.lab-field > span { align-self: end; }
 .lab-field > span, .lab-label { color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 .lab-field input, .lab-field select, .lab-field textarea {
   width: 100%; height: 2.5rem; padding: var(--space-2) var(--space-3); background: var(--code-bg); border: 1px solid transparent; border-radius: var(--radius);

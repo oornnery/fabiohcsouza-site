@@ -1,9 +1,10 @@
 {#- post_item(p, post, year=True, attrs={}, badge=True): a blog post as an item (the markup of ui.item, plus the post's
-    category as a quiet link before its tags); a part of a series carries its name, linked to the series. -#}
+    category as a quiet link before its tags, and its cover as a thumbnail); a part of a series carries its name, linked to the series. -#}
 {% macro post_item(p, post, year=True, attrs={}, badge=True) -%}
 {% set v = post.v(p.lang) %}
 {% set s = post.series if badge else None %}
         <li class="item" data-item{% for k, a in attrs.items() %} {{ k }}="{{ a }}"{% endfor %}>
+          {% if post.cover %}<span class="item-thumb">{{ ui.picture(p, post.cover, "20rem", alt="") }}</span>{% endif %}
           <span class="item-main">
             {%- set t -%}<a class="title" href="{{ p.url('/posts/' ~ post.slug, site='blog') }}">{{ v.title }}</a>{%- endset -%}
             {%- if s %}<span class="title-row">{{ t }}<a class="badge" href="{{ p.url('/posts/' ~ s.slug, site='blog') }}">{{ s.v(p.lang).title }}</a></span>{% else %}{{ t }}{% endif -%}
