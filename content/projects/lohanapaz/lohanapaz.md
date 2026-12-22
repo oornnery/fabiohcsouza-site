@@ -3,7 +3,7 @@ title: Lohana Paz website
 kind: work
 category: web
 updated: 2026-12-09
-summary: A one-page portfolio for Lohana Paz, who works in advertising and audiovisual in São Paulo, built to start a WhatsApp conversation. Static Astro on Cloudflare.
+summary: Portfolio of Lohana Paz, who works in advertising and video in São Paulo.
 tags: [astro, typescript, css, cloudflare]
 site: https://lohanapaz.com
 featured: true

@@ -1,31 +1,38 @@
 ---
 title: SIP URI Parser
-summary: "Separa uma URI sip:, sips: ou tel:, ou um name-addr com os parâmetros do header, em esquema, usuário, host, porta, parâmetros e headers, e aponta o que está malformado."
+summary: Separa uma URI SIP em partes e aponta o que está malformado.
 ---
 
 ## O que ele lê
 
-Cole uma URI pura (`sip:alice@example.com;transport=tcp`) ou um name-addr, a forma usada em `From`, `To`, `Contact` e `Route`: `"Alice" <sip:alice@example.com>;tag=1`. A ferramenta mostra o esquema, o display name, o usuário, a senha, o host com o tipo (hostname, IPv4, IPv6), a porta, os parâmetros da URI, os headers da URI e os parâmetros depois do `>`.
+Você cola uma URI SIP e a ferramenta separa as partes. Pode ser uma URI pura, como `sip:alice@example.com;transport=tcp`, ou um name-addr, a forma de `From`, `To`, `Contact` e `Route`: `"Alice" <sip:alice@example.com>;tag=1`.
 
-Também lê URIs `tel:` e URIs `sip:` com `user=phone`. Nesses casos mostra o número, se é global (`+` e dígitos E.164) ou local, e os parâmetros.
+Sai esquema, display name, usuário, senha, host com o tipo (hostname, IPv4, IPv6), porta, parâmetros e headers da URI e os parâmetros depois do `>`.
 
-Tudo roda na página. Nada é enviado nem guardado, então dá para colar URIs de um trace real.
+URIs `tel:` e URIs `sip:` com `user=phone` também funcionam. Nelas aparece o número, se é global (`+` e dígitos E.164) ou local, e os parâmetros.
+
+Tudo roda na página, nada é enviado nem guardado. Dá para colar URIs de um trace real.
 
 ## O que cada verificação significa
 
-- Parâmetros depois do `>` são do header, dentro do `<>` são da URI. `<sip:a@example.com;lr>;tag=1` tem um parâmetro de URI e um de header. Num header, uma URI que tem parâmetros, `?` ou vírgula precisa estar entre colchetes angulares (RFC 3261 §20), senão `;tag=1` fica ambíguo. A ferramenta lê os parâmetros de uma URI pura como parâmetros da URI e avisa.
-- Porta padrão. Sem porta, `sip:` implica 5060 para UDP e TCP, e `sips:` ou `transport=tls` implicam 5061. Com `transport=ws` (RFC 7118), é 80 para `sip:` e 443 para `sips:`; `transport=wss`, comum em clientes de navegador, é lido como 443. `sips:` sobre TCP ou SCTP é válido, sobre UDP não (RFC 3261 §26.2.2). A ferramenta mostra a porta que seria usada e se o transporte foi escrito ou deduzido.
-- Hostname sem porta. Com hostname e sem porta, o cliente não usa simplesmente 5060: consulta registros NAPTR e SRV (RFC 3263) e só cai no padrão se eles não existirem. Com porta numérica a etapa de SRV é pulada e o nome resolve direto para um endereço. Por isso `sip:example.com` e `sip:example.com:5060` podem chegar em servidores diferentes.
-- IPv6. O endereço precisa estar entre colchetes: `sip:[2001:db8::1]:5060`. Sem eles, os dois-pontos se confundem com a porta e a gramática não permite.
-- Senha. Senha em `sip:usuario:senha@host` é aceita, mas obsoleta, porque trafega em texto puro (RFC 3261 §19.1.1). A ferramenta esconde a senha a menos que você marque a caixa.
-- Escape. Tudo que não for letra, dígito, algumas marcas e os reservados precisa ser escrito como `%HH`. Espaço, aspas ou `<` na parte do usuário normalmente indicam uma URI montada por concatenação de string, que quebra no primeiro proxy mais rígido.
-- `maddr`, `ttl`, `lr`. `maddr` substitui o host como destino. `ttl` só faz sentido com `maddr` multicast. `lr` é escrito sem valor na RFC 3261. `lr=true` é o estilo antigo da RFC 2543, ainda visto por aí.
-- `user=phone`. Diz que a parte do usuário é um número de telefone. Um número com `+` mas sem `user=phone` é um nome de usuário comum para o proxy, que pode rotear de outro jeito. Número local (sem `+`) precisa de `phone-context`, e número global não pode ter (RFC 3966).
-- Parâmetros duplicados. O mesmo nome de parâmetro não pode aparecer duas vezes numa URI.
+- Parâmetros depois do `>` são do header, os de dentro do `<>` são da URI. `<sip:a@example.com;lr>;tag=1` tem um parâmetro de URI e um de header. Num header, URI com parâmetros, `?` ou vírgula tem que ir entre colchetes angulares (RFC 3261 §20). Sem isso o `;tag=1` fica ambíguo. Se você cola uma URI pura, a ferramenta lê os parâmetros como sendo da URI e avisa.
+- Porta padrão. Sem porta, `sip:` vai para 5060 em UDP e TCP, e `sips:` ou `transport=tls` para 5061. Com `transport=ws` (RFC 7118) é 80 no `sip:` e 443 no `sips:`. O `transport=wss`, comum em cliente de navegador, eu leio como 443. `sips:` vale sobre TCP ou SCTP, sobre UDP não (RFC 3261 §26.2.2). A ferramenta mostra a porta que seria usada e se o transporte estava escrito ou foi deduzido.
+- Hostname sem porta. Aqui o cliente não vai direto no 5060. Ele consulta NAPTR e SRV (RFC 3263) e só usa o padrão se eles não existirem. Com porta numérica ele pula o SRV e resolve o nome direto para um endereço. Por isso `sip:example.com` e `sip:example.com:5060` podem cair em servidores diferentes.
+- IPv6. O endereço vai entre colchetes: `sip:[2001:db8::1]:5060`. Sem eles os dois-pontos se confundem com a porta, e a gramática não deixa.
+- Senha. `sip:usuario:senha@host` é aceito, mas obsoleto, porque a senha vai em texto puro (RFC 3261 §19.1.1). A ferramenta esconde a senha, a não ser que você marque a caixa.
+- Escape. O que não for letra, dígito, algumas marcas ou reservado tem que ir como `%HH`. Espaço, aspas ou `<` na parte do usuário normalmente quer dizer URI montada concatenando string. Isso quebra no primeiro proxy mais rígido.
+- `maddr`, `ttl`, `lr`. O `maddr` troca o host como destino. O `ttl` só faz sentido com `maddr` multicast. Na RFC 3261 o `lr` vai sem valor. `lr=true` é o jeito antigo da RFC 2543, que ainda aparece por aí.
+- `user=phone`. Diz que a parte do usuário é um número de telefone. Número com `+` e sem `user=phone`, para o proxy, é nome de usuário comum, e ele pode rotear de outro jeito. Número local (sem `+`) precisa de `phone-context`, e número global não pode ter (RFC 3966).
+- Parâmetros duplicados. Uma URI não pode ter o mesmo parâmetro duas vezes.
 
 ## Limites
 
-Eu verifico a sintaxe, não o significado. A ferramenta não faz consulta DNS, não sabe se o host existe e não compara duas URIs para ver se são equivalentes (a RFC 3261 §19.1.4 tem regras de maiúsculas e escape para isso). Parâmetros desconhecidos são listados, mas não julgados. Só `sip`, `sips` e `tel` são lidos.
+Eu confiro a sintaxe, não o significado.
+
+- Não faz consulta DNS e não sabe se o host existe.
+- Não compara duas URIs para ver se são equivalentes. As regras de maiúsculas e escape para isso estão na RFC 3261 §19.1.4.
+- Parâmetro desconhecido aparece na lista, mas não é julgado.
+- Só lê `sip`, `sips` e `tel`.
 
 ## Referências
 

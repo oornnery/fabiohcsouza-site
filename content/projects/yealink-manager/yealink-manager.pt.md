@@ -1,6 +1,6 @@
 ---
 title: Yealink Manager
-summary: Uma classe Python pequena que controla um telefone de mesa Yealink por HTTP, pela Action URI, para discar, desligar, apertar teclas e ler o status.
+summary: Classe Python que controla um telefone Yealink por HTTP.
 cover_alt: Um exemplo em Python com o yealink-manager, que seleciona a linha 1 de um telefone, lê o status, disca 1234 e desliga.
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Ardor
-summary: Biblioteca Python para apps desktop com o visual do shadcn, em que o estado e a view são Python e uma janela pywebview só desenha.
+summary: Biblioteca Python para apps desktop com o visual do shadcn.
 cover_alt: O showcase de componentes do Ardor no tema escuro, com a lista de componentes à esquerda e a página do Kanban com a linha de import, as abas Preview e Code e um quadro de três colunas.
 gallery:
   - image: assets/admin.png

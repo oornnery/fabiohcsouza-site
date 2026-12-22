@@ -1,6 +1,6 @@
 ---
 title: icmpx
-summary: Biblioteca Python que envia ICMP echo por raw socket para ping e traceroute, com uma interface de terminal em Textual.
+summary: Ping e traceroute em Python, com interface de terminal.
 cover_alt: A tela de ping da interface do icmpx, pingando 8.8.8.8 com o resumo de enviados, recebidos, perda e RTT ao vivo.
 gallery:
   - image: assets/ping-tui.png

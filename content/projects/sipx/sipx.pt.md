@@ -1,6 +1,6 @@
 ---
 title: sipx
-summary: Biblioteca cliente SIP assíncrona para Python, com API no estilo do httpx, Digest, UDP/TCP/TLS e módulos SIP, SDP e RTP sem I/O.
+summary: Cliente SIP assíncrono para Python, com API no estilo do httpx.
 cover_alt: Um exemplo em Python com o sipx, que registra o ramal 1001 num PABX com autenticação digest e imprime o status da resposta.
 ---
 

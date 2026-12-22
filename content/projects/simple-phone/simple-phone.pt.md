@@ -1,6 +1,6 @@
 ---
 title: simple-phone
-summary: Telefone SIP de teste para o terminal e para testes em Python, com o PJSIP 2.18 compilado no wheel, trace SIP, métricas de RTP e MOS estimado por chamada.
+summary: Telefone SIP para o terminal e para testes em Python.
 cover_alt: Um exemplo em Python com o simple-phone, que liga para 1002, envia os dígitos DTMF 1234# e imprime o fluxo SIP da chamada e o MOS.
 ---
 

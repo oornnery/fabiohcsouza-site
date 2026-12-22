@@ -1,6 +1,6 @@
 ---
 title: self-hosted
-summary: As stacks Docker Compose do meu servidor de casa, uma pasta cada, com redes compartilhadas, ordem de subida e o SigNoz recebendo a telemetria.
+summary: As stacks Docker Compose do meu servidor de casa.
 ---
 
 Os serviços do meu servidor de casa, documentados para eu conseguir montar tudo de novo. Cada stack é uma pasta com o

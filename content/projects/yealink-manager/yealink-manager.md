@@ -4,7 +4,7 @@ kind: open_source
 category: voip
 year: 2024
 updated: 2024-04-16
-summary: A small Python class that drives a Yealink desk phone over HTTP through its Action URI, to dial, hang up, press keys and read status.
+summary: Python class that controls a Yealink desk phone over HTTP.
 tags: [python, httpx, yealink, voip]
 repo: https://github.com/oornnery/yealink-manager
 cover: assets/code.png

@@ -3,7 +3,7 @@ title: self-hosted
 kind: open_source
 category: networks
 updated: 2026-03-10
-summary: The Docker Compose stacks of my home server, one folder each, with shared networks, a start order and SigNoz receiving the telemetry.
+summary: The Docker Compose stacks of my home server.
 tags: [docker, compose, traefik, signoz, postgres]
 repo: https://github.com/oornnery/self-hosted
 ---

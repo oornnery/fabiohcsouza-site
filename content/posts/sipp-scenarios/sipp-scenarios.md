@@ -1,6 +1,6 @@
 ---
 title: SIPp scenarios
-summary: Eight SIPp scenario files with the command to run each, and a generator that fills the target, numbers and options for you.
+summary: Eight SIPp scenarios, each with its command.
 created: 2026-12-21
 status: draft
 category: voice
@@ -10,15 +10,15 @@ part: 9
 tool: sipp-scenarios
 ---
 
-SIPp plays a SIP call from an XML file. These are the scenarios I start from when I test a PBX, an SBC or a trunk: a call, an answering side, a keepalive, authentication, DTMF and a load run. The generator above rewrites the command line and the XML for the scenario you pick. It runs in your browser and the XML is only downloaded if you press the button.
+SIPp plays a SIP call from an XML file. These are the scenarios I start from when I test a PBX, an SBC or a trunk: a call, an answering side, a keepalive, authentication, DTMF and a load run. The generator above rewrites the command line and the XML of the scenario you pick. It runs in your browser, and the XML is only downloaded if you press the button.
 
 ## How they were checked
 
-Each scenario was loaded and run with SIPp 3.7.2 on localhost against a second SIPp instance acting as the other side: a UAS that answers the call, or one that sends a 401 or 407 challenge. The digest that SIPp sent in the REGISTER scenario was recomputed by hand and matched. The DTMF scenario with pcap ran with the `g711a.pcap` and `dtmf_2833_1.pcap` files from the SIPp repository. None of them was run against a real PBX, SBC or carrier, so check headers, codecs and timers against what your platform expects. Run them only against systems you own or have permission to test: a load run looks like an attack to anyone else.
+Each scenario was loaded and run with SIPp 3.7.2 on localhost, against a second SIPp instance acting as the other side: a UAS that answers the call, or one that sends a 401 or 407 challenge. I recomputed by hand the digest that SIPp sent in the REGISTER scenario, and it matched. The DTMF scenario with pcap ran with the `g711a.pcap` and `dtmf_2833_1.pcap` files from the SIPp repository. None of them was run against a real PBX, SBC or carrier, so check headers, codecs and timers against what your platform expects. Run them only against systems you own or have permission to test: a load run looks like an attack to anyone else.
 
 ## Before you run
 
-SIPp is in the Debian and Ubuntu archives as `sip-tester`, and the source is at github.com/SIPp/sipp. To try a scenario on one machine, start the answering side in one terminal and the caller in another. Both default to port 5060, so give them different ones:
+SIPp is in the Debian and Ubuntu archives as `sip-tester`, and the source is at github.com/SIPp/sipp. To try a scenario on one machine, I start the answering side in one terminal and the caller in another. Both default to port 5060, so I give them different ports:
 
 ```bash
 sipp -sf uas.xml -i 127.0.0.1 -p 5070
@@ -49,7 +49,7 @@ Save each XML with the name shown above it. The caller in every scenario is the 
 
 ### UAC: basic call
 
-Places one call: INVITE with an SDP offer for PCMU, optional 100, 180 and 183, the 200 OK, ACK, a pause of 5 seconds and BYE. `rtd="true"` on the 200 makes SIPp report the time from INVITE to answer in its statistics. It tells you that the server routes the call, how long setup takes and that teardown is clean. To change the codec, edit the `m=` and `a=rtpmap` lines.
+It places one call: an INVITE with an SDP offer for PCMU, optional 100, 180 and 183, the 200 OK, the ACK, a pause of 5 seconds and the BYE. `rtd="true"` on the 200 makes SIPp report the time from INVITE to answer in its statistics. The run shows whether the server routes the call, how long setup takes and whether teardown is clean. To change the codec, edit the `m=` and `a=rtpmap` lines.
 
 ```xml uac.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -143,7 +143,7 @@ The ACK to a 2xx is a new transaction, so SIPp gives it its own branch, as it sh
 
 ### UAS: answers calls
 
-Waits for an INVITE, answers 180, waits one second and answers 200 OK with an SDP. `retrans="500"` resends the 200 until the ACK arrives, which is how a real UAS behaves. Then it waits for the BYE and answers it. Point your PBX or trunk at this to have something that picks up. It sends no audio. Add `-rtp_echo` to the command if you want the RTP it receives sent back.
+It waits for an INVITE, answers 180, waits one second and answers 200 OK with an SDP. `retrans="500"` resends the 200 until the ACK arrives, as a real UAS does. Then it waits for the BYE and answers it. Point your PBX or trunk at it when you need something that picks up. It sends no audio. If you want the RTP it receives sent back, add `-rtp_echo` to the command.
 
 ```xml uas.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -228,7 +228,7 @@ sipp -sf uas.xml -i 192.0.2.20 -p 5060
 
 ### OPTIONS ping
 
-One OPTIONS and a 200 expected back. With `-r 1 -rp 30000` SIPp sends one every 30 seconds until you stop it, and anything other than a 200 counts as a failed call. That is a keepalive for a trunk, or a cheap probe from a monitoring host. The request URI user is whatever `-s` says: some platforms answer OPTIONS only for a known user, others only for a bare domain, so adapt the first line.
+One OPTIONS and a 200 expected back. With `-r 1 -rp 30000` SIPp sends one every 30 seconds until you stop it. Anything other than a 200 counts as a failed call. It works as a keepalive for a trunk, or as a cheap probe from a monitoring host. The request URI user is whatever `-s` says. Some platforms answer OPTIONS only for a known user, others only for a bare domain, so adapt the first line.
 
 ```xml options.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -268,7 +268,7 @@ sipp -sf options.xml -s ping -r 1 -rp 30000 -trace_err 203.0.113.10:5060
 
 ### REGISTER with digest authentication
 
-REGISTER without credentials, a 401 with the challenge (`auth="true"` tells SIPp to keep it), then REGISTER again with `[authentication]` and a 200. SIPp answers with the username from `-au` and the password from `-ap`. If the server accepts the first REGISTER without challenging, the scenario stops on the unexpected 200. For an unregister, change `Expires: 300` to `Expires: 0`.
+REGISTER without credentials first, then a 401 with the challenge (`auth="true"` tells SIPp to keep it). Then REGISTER again with `[authentication]`, and a 200. SIPp answers with the username from `-au` and the password from `-ap`. If the server accepts the first REGISTER without challenging, the scenario stops on the unexpected 200. For an unregister, change `Expires: 300` to `Expires: 0`.
 
 ```xml register.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -328,11 +328,11 @@ Run it:
 sipp -sf register.xml -au 1001 -ap 's3cret' -m 1 203.0.113.10:5060
 ```
 
-The scenario was tested with MD5 digest. If your server asks for something else, read `sipp -h` for your version.
+I tested this scenario with MD5 digest. If your server asks for something else, read `sipp -h` for your version.
 
 ### INVITE with 407 authentication
 
-INVITE, a 407 from the proxy, the ACK that closes that transaction, and a second INVITE with CSeq 2 carrying the credentials. SIPp builds Proxy-Authorization from a 407 and Authorization from a 401, so for a server that challenges with 401 only the `response="407"` line changes. The second INVITE keeps the Call-ID and the From tag, which is what a real phone does.
+An INVITE, a 407 from the proxy, the ACK that closes that transaction, and a second INVITE with CSeq 2 carrying the credentials. SIPp builds Proxy-Authorization from a 407 and Authorization from a 401. So for a server that challenges with 401, only the `response="407"` line changes. The second INVITE keeps the Call-ID and the From tag, as a real phone does.
 
 ```xml invite-auth.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -469,11 +469,11 @@ Run it:
 sipp -sf invite-auth.xml -s 1002 -au 1001 -ap 's3cret' -m 1 203.0.113.10:5060
 ```
 
-SIPp writes a new branch on the ACK to the 407. RFC 3261 wants the branch of the INVITE there, and a server that matches strictly may ignore that ACK and retransmit the 407 until its timer ends.
+SIPp puts a new branch on the ACK to the 407. RFC 3261 wants the branch of the INVITE there. A server that matches strictly may ignore that ACK and retransmit the 407 until its timer ends.
 
 ### DTMF in RTP with a pcap
 
-The SDP offers PCMA and telephone-event on payload type 101. After the ACK, `play_pcap_audio` sends a few seconds of G.711 A-law audio from `pcap/g711a.pcap`, then the digit 1 as RFC 4733 events from `pcap/dtmf_2833_1.pcap`. Both files ship in the `pcap` directory of the SIPp source. The payload types inside the pcap have to match what the SDP offers: 8 and 101 here. SIPp sends the packets through a raw socket, so it needs root or CAP_NET_RAW, and the pcap path is relative to where you run it. Use this to test whether a gateway, an SBC or an IVR sees the digit.
+The SDP offers PCMA and telephone-event on payload type 101. After the ACK, `play_pcap_audio` sends a few seconds of G.711 A-law audio from `pcap/g711a.pcap`. Then it sends the digit 1 as RFC 4733 events, from `pcap/dtmf_2833_1.pcap`. Both files ship in the `pcap` directory of the SIPp source. The payload types inside the pcap have to match what the SDP offers: 8 and 101 here. SIPp sends the packets through a raw socket, so it needs root or CAP_NET_RAW. The pcap path is relative to where you run it. Use this to test whether a gateway, an SBC or an IVR sees the digit.
 
 ```xml dtmf-pcap.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -582,7 +582,7 @@ sudo sipp -sf dtmf-pcap.xml -s 1002 -i 192.0.2.20 -m 1 203.0.113.10:5060
 
 ### DTMF in SIP INFO
 
-Sends the digits 1, 2 and 3 as INFO requests with `Content-Type: application/dtmf-relay` and `Signal=` and `Duration=` in the body, waiting for a 200 after each. Some platforms still use this instead of RFC 4733. It checks that the INFO is accepted and passed on. Each INFO has its own CSeq, in sequence.
+It sends the digits 1, 2 and 3 as INFO requests with `Content-Type: application/dtmf-relay`, and `Signal=` and `Duration=` in the body. It waits for a 200 after each one. Some platforms still use this instead of RFC 4733. It checks that the INFO is accepted and passed on. Each INFO has its own CSeq, in sequence.
 
 ```xml dtmf-info.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -748,7 +748,7 @@ sipp -sf dtmf-info.xml -s 1002 -m 1 203.0.113.10:5060
 
 ### Load test with a CSV file
 
-The same call as the first scenario, but caller and callee come from the file given with `-inf`: `[field0]` is the first column and `[field1]` the second, one line per call. The first line of the file says how SIPp reads it: `SEQUENTIAL`, `RANDOM` or `USER`. `-r` is the call rate, `-l` the cap on simultaneous calls and `-m` the number of calls to run. Start low and raise `-r` while you watch the target, not the other way round.
+The same call as the first scenario. The difference is that caller and callee come from the file given with `-inf`: `[field0]` is the first column and `[field1]` the second, one line per call. The first line of the file says how SIPp reads it: `SEQUENTIAL`, `RANDOM` or `USER`. `-r` is the call rate, `-l` the cap on simultaneous calls and `-m` the number of calls to run. Start low and raise `-r` while you watch the target, not the other way round.
 
 ```xml csv-load.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -862,7 +862,7 @@ SEQUENTIAL
 | `-trace_err` | write unexpected messages to a `_errors.log` file |
 | `-trace_msg` | write every message to a `_messages.log` file |
 
-A scenario that reaches the cap in `-l` is not failing: it means calls last longer than the rate expects. The default cap is three times the call duration times the rate.
+A scenario that reaches the cap in `-l` is not failing. It only means calls last longer than the rate expects. The default cap is three times the call duration times the rate.
 
 ## Limits
 

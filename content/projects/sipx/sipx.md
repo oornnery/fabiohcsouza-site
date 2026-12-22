@@ -3,7 +3,7 @@ title: sipx
 kind: open_source
 category: voip
 updated: 2026-06-14
-summary: An async SIP client library for Python with an httpx-style API, Digest auth, UDP/TCP/TLS and sans-I/O SIP, SDP and RTP modules.
+summary: Async SIP client for Python, with an httpx-style API.
 tags: [python, sip, sdp, rtp, asyncio]
 featured: true
 priority: 80

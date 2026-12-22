@@ -4,7 +4,7 @@ kind: open_source
 category: voip
 state: active
 updated: 2026-12-21
-summary: A SIP test phone for the terminal and for Python tests, with PJSIP 2.18 compiled into the wheel, SIP traces, RTP metrics and estimated MOS per call.
+summary: SIP phone for the terminal and for Python tests.
 tags: [python, sip, pjsip, rtp, asyncio]
 featured: true
 priority: 40

@@ -4,7 +4,7 @@ kind: open_source
 category: networks
 year: 2025
 updated: 2025-10-15
-summary: A Python library that sends ICMP echo over raw sockets for ping and traceroute, with a Textual terminal UI on top.
+summary: Ping and traceroute in Python, with a terminal interface.
 tags: [python, icmp, raw-sockets, textual, rich]
 featured: true
 priority: 90

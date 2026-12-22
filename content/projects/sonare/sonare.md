@@ -5,7 +5,7 @@ repo: https://github.com/oornnery/sonare
 category: voip
 state: active
 updated: 2026-12-21
-summary: A desktop SIP softphone in Python that runs several accounts and calls at once and keeps, for each call, the SIP ladder and an RTP report.
+summary: Desktop SIP softphone in Python, with the SIP ladder and the RTP report of each call.
 tags: [python, sip, pjsip, rtp, sqlite]
 featured: true
 priority: 10

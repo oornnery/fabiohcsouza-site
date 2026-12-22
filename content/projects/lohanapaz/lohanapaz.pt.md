@@ -1,6 +1,6 @@
 ---
 title: Site da Lohana Paz
-summary: Portfólio de uma página para a Lohana Paz, publicitária e audiovisual em São Paulo, feito para começar uma conversa no WhatsApp. Astro estático na Cloudflare.
+summary: Portfólio da Lohana Paz, que trabalha com publicidade e audiovisual em São Paulo.
 cover_alt: O topo do lohanapaz.com no desktop, uma seção escura com a chamada em fonte serifada, dois botões e três frames inclinados de vídeos dela.
 gallery:
   - image: assets/mobile.png

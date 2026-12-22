@@ -1,6 +1,6 @@
 ---
 title: ponto
-summary: "Cliente de linha de comando não oficial da Central do Funcionário do Secullum Ponto Web: espelho de ponto, ajustes em lote e justificativas pelo terminal."
+summary: Cliente de linha de comando não oficial do Secullum Ponto Web.
 ---
 
 O ponto lê o espelho de ponto, envia ajustes e lança justificativas na Central do Funcionário da Secullum sem abrir

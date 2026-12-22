@@ -1,6 +1,6 @@
 ---
 title: tuitela
-summary: Biblioteca de interfaces de terminal em Python puro, em que o app é um modelo imutável, uma função de update e uma view que os widgets ligam sozinhos.
+summary: Biblioteca de interfaces de terminal em Python puro.
 cover_alt: A galeria de componentes do tuitela na página Form, com campo de nome, área de notas, switch, select e checkbox, no tema tokyo-night.
 gallery:
   - image: assets/monitor.png

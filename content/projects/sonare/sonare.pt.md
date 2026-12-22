@@ -1,6 +1,6 @@
 ---
 title: Sonare
-summary: Softphone SIP desktop em Python que roda várias contas e chamadas ao mesmo tempo e guarda, de cada chamada, a escada SIP e um relatório de RTP.
+summary: Softphone SIP desktop em Python, com a escada SIP e o relatório de RTP de cada chamada.
 cover_alt: A página de histórico do Sonare com uma chamada encerrada aberta, codec, MOS, jitter e perda numa linha, e a escada SIP da chamada, do INVITE ao ACK. Uma chamada local de teste entre duas contas de exemplo.
 gallery:
   - image: assets/home-dark.png

@@ -3,7 +3,7 @@ title: ABR System
 kind: work
 category: voip
 updated: 2026-11-09
-summary: An internal web app that keeps a carrier's interconnection tickets with ABR Telecom in sync, tracks each deadline and links the tickets to Jira and Slack.
+summary: Internal app that syncs a carrier's interconnection tickets with ABR Telecom, Jira and Slack.
 tags: [python, fastapi, preact, typescript, automation]
 featured: true
 priority: 50

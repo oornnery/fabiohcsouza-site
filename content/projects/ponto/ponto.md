@@ -3,7 +3,7 @@ title: ponto
 kind: open_source
 category: ai
 updated: 2026-09-11
-summary: "An unofficial command-line client for the Secullum Ponto Web employee portal: the timesheet, bulk adjustments and absence justifications from the terminal."
+summary: Unofficial command-line client for Secullum Ponto Web.
 tags: [python, cli, typer, httpx, rich]
 repo: https://github.com/oornnery/ponto
 ---

@@ -1,6 +1,6 @@
 ---
 title: Privacy
-lead: "What this site and the blog keep about you, why, for how long, and how to have it deleted."
+lead: "What the site keeps about you and how to ask for it to be deleted."
 ---
 
 I'm Fabio Souza, and I decide what happens to this data. Write to

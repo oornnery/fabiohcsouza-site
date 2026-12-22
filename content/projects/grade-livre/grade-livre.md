@@ -3,7 +3,7 @@ title: Grade Livre
 kind: open_source
 category: web
 updated: 2026-12-13
-summary: A catalog of free university and teacher courses on YouTube, sorted by subject into study trails, with review cards. In Portuguese.
+summary: Catalog of free YouTube courses, organized into study tracks.
 tags: [python, fastapi, astro, javascript, d3]
 featured: true
 priority: 60

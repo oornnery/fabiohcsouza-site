@@ -1,6 +1,6 @@
 ---
 title: Grade Livre
-summary: Catálogo de cursos gratuitos de universidades e professores no YouTube, organizado por disciplina em trilhas de estudo, com cards de revisão.
+summary: Catálogo de cursos gratuitos do YouTube, organizado em trilhas de estudo.
 cover_alt: A página inicial da Grade Livre no tema claro, com a busca, os números do catálogo e as primeiras trilhas.
 gallery:
   - image: assets/map-dark.png

@@ -1,6 +1,6 @@
 ---
 title: fabiohcsouza.dev
-summary: Este portfólio e o blog, em português e inglês, numa aplicação FastAPI renderizada no servidor.
+summary: Este site e o blog, em FastAPI.
 cover_alt: A home do portfólio no tema claro, com meu nome e cargo, três linhas sobre meu trabalho e os primeiros cards de projeto ao lado dos posts mais recentes.
 gallery:
   - image: assets/projects.png

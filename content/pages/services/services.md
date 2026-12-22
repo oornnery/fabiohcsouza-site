@@ -1,6 +1,6 @@
 ---
 title: Services
-lead: "I take freelance jobs on VoIP, IP PBXs, networks, servers and software, alongside my work as a voice engineer."
+lead: "I take freelance work in VoIP, IP PBX, networks, servers and software."
 ---
 
 ## VoIP troubleshooting and consulting

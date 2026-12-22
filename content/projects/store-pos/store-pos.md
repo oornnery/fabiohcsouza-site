@@ -3,7 +3,7 @@ title: Store POS
 kind: open_source
 category: software
 updated: 2025-12-22
-summary: "A desktop point of sale for a small Brazilian shop, in Python and Flet: checkout with PIX and installments, cash sessions, stock and a sales dashboard."
+summary: Desktop point of sale for a small shop, in Python and Flet.
 tags: [python, flet, sqlmodel, sqlite]
 repo: https://github.com/oornnery/Store-POS
 ---

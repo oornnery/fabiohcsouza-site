@@ -1,6 +1,6 @@
 ---
 title: Sistema ABR
-summary: Aplicação web interna que mantém sincronizados os BAs de interconexão de uma operadora na ABR Telecom, acompanha cada prazo e liga os BAs ao Jira e ao Slack.
+summary: Aplicação interna que sincroniza os BAs de interconexão de uma operadora com a ABR Telecom, o Jira e o Slack.
 cover_alt: O painel dos últimos 30 dias, com a contagem de BAs por papel e por SLA, um gráfico de linha dos BAs abertos por dia e os BAs mais recentes. Todos os dados são fictícios.
 gallery:
   - image: assets/tickets.png

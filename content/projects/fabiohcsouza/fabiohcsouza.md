@@ -3,7 +3,7 @@ title: fabiohcsouza.dev
 kind: open_source
 category: web
 updated: 2026-12-21
-summary: This portfolio and its blog, in English and Portuguese, from one FastAPI app rendered on the server.
+summary: This site and the blog, in FastAPI.
 tags: [python, fastapi, jinja, sqlite, docker, cloudflare]
 cover: assets/home-light.png
 cover_alt: The portfolio home in the light theme, with my name and role, three lines about my work and the first project cards beside the latest posts.

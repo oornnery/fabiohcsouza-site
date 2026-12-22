@@ -1,6 +1,6 @@
 ---
 title: dotfiles
-summary: Meu desktop Arch Linux com Hyprland em pacotes do GNU Stow, com um script de instalação, um comando de tema que recolore tudo e o mesmo ambiente no WSL.
+summary: Meu Arch Linux com Hyprland, em pacotes do GNU Stow.
 ---
 
 A configuração da minha máquina: Arch Linux com Hyprland e o shell Noctalia, zsh e bash, Helix e Neovim, Zellij,

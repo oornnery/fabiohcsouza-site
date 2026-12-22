@@ -1,6 +1,6 @@
 ---
 title: Store POS
-summary: "Ponto de venda desktop para loja pequena, em Python e Flet: caixa com PIX e parcelamento, sessões de caixa, estoque e painel de vendas."
+summary: Ponto de venda desktop para loja pequena, em Python e Flet.
 ---
 
 Um ponto de venda para loja pequena, escrito em Python com Flet, que desenha a interface com Flutter. Roda num

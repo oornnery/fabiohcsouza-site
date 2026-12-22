@@ -3,7 +3,7 @@ title: dotfiles
 kind: open_source
 category: libraries
 updated: 2026-12-21
-summary: My Arch Linux and Hyprland desktop as GNU Stow packages, with one install script, a theme command that recolors everything and the same setup on WSL.
+summary: My Arch Linux with Hyprland, as GNU Stow packages.
 tags: [shell, linux, hyprland, stow, lua]
 repo: https://github.com/oornnery/dotfiles
 ---

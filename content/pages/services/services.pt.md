@@ -1,6 +1,6 @@
 ---
 title: Serviços
-lead: "Pego trabalhos como freelancer em VoIP, PABX IP, redes, servidores e software, junto com meu trabalho de engenheiro de voz."
+lead: "Pego trabalhos como freelancer em VoIP, PABX IP, redes, servidores e software."
 ---
 
 ## Troubleshooting e consultoria VoIP

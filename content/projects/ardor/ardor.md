@@ -4,7 +4,7 @@ kind: open_source
 category: libraries
 state: experimental
 updated: 2026-12-21
-summary: A Python library for desktop apps with the shadcn look, where the state and the view are Python and a pywebview window only draws.
+summary: Python library for desktop apps with the shadcn look.
 tags: [python, pywebview, javascript, desktop, shadcn]
 featured: true
 priority: 20

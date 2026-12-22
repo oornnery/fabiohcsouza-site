@@ -1,6 +1,6 @@
 ---
 title: Privacidade
-lead: "O que o site e o blog guardam sobre você, por quê, por quanto tempo e como pedir para apagar."
+lead: "O que o site guarda sobre você e como pedir para apagar."
 ---
 
 Eu sou o Fabio Souza e decido o que acontece com esses dados. Para qualquer assunto desta página, escreva para

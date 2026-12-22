@@ -4,7 +4,7 @@ kind: open_source
 category: libraries
 state: experimental
 updated: 2026-11-28
-summary: A pure-Python library for terminal UIs where the app is one immutable model, an update function and a view that widgets wire to on their own.
+summary: Terminal UI library in pure Python.
 tags: [python, tui, terminal, elm-architecture]
 featured: true
 priority: 70
