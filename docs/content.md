@@ -27,7 +27,10 @@ Put the image in the item's `assets/` folder and write it with that path:
 ```
 
 It is served at `/media/projects/icmpx/ping-tui.png`, with its width and height. `python -m app images` writes a
-WebP copy and 640 and 1280 px widths next to each PNG or JPEG, and the pages then use them in a `srcset`. Keep the
+WebP copy and 640 and 1280 px widths next to each PNG or JPEG. Pages offer a smaller width in `srcset` when its file
+is lighter than the full-size image. A post can have an `assets/thumbnail.png` in a 16:10 aspect ratio for lists,
+where it takes the place of the cropped cover. Post covers and thumbnails named `cover.png` and `thumbnail.png`
+use lossless WebP to keep text and code sharp. Keep the
 PNG or JPEG in git; the copies are ignored and the production image builds them. The images of a draft post stay
 private in production.
 

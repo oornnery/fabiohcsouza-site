@@ -16,6 +16,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
   `js/labs/` and its logic tests in `tests/js/` (run by `node --test` through `tests/test_labs.py`). The portfolio's
   `/labs` and `/labs/<slug>`, where the tools first lived, redirect to those posts once they are published (404
   before).
+- Blog: six more browser tools in the `sip-tools` series (Erlang B, SIP timers, DTMF events, digest calculator, dial
+  plan tester, E.164 normalizer), and the SIP flow tool opens `.pcap` and `.pcapng` files, read in the browser.
+- Blog: nine more guides in the series (registration, NAT and one-way audio, TLS and SRTP, hold, transfer and early
+  media, caller ID headers, RTCP, codec negotiation, PBX logs, command-line clients); the older posts gained example
+  input and output, and the series index lists everything by symptom.
 - Portfolio: a rewritten `/about`.
 - Projects: a catalog at `/projects` with search and category filters; cards for projects with a cover, rows for
   the rest; project pages with cover, gallery and a keyboard-navigable lightbox (`js/lightbox.js`). New front matter:
