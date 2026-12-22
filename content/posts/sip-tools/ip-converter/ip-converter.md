@@ -4,6 +4,7 @@ summary: Converts an IPv4 or IPv6 address between notations.
 cover: assets/cover.png
 cover_alt: "192.0.2.130 as an integer, in hexadecimal, octal and binary, IPv4-mapped and as a reverse DNS name."
 created: 2026-12-21
+updated: 2026-12-22
 status: draft
 category: networks
 tags: [IPv4, IPv6]

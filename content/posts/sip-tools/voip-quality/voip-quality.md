@@ -4,6 +4,7 @@ summary: Estimates R and MOS of a call from delay, jitter and loss.
 cover: assets/cover.png
 cover_alt: "A Python function that converts R to MOS; R 93.2 gives 4.41."
 created: 2026-12-21
+updated: 2026-12-22
 status: draft
 category: voice
 tags: [VoIP, MOS]
