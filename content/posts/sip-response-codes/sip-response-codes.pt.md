@@ -8,10 +8,6 @@ cover_alt: "Dez códigos de resposta SIP, do 100 Trying ao 503 Service Unavailab
 
 São os 75 códigos de resposta do registro "Response Codes" da IANA, agrupados por classe. Para cada um eu mostro: o código, o reason phrase como o registro escreve, a RFC que o define, o valor de causa ISDN (Q.850) que a RFC 3398 recomenda quando um gateway transforma a resposta em liberação, e uma nota sobre o que ele significa no tráfego real e onde eu olho primeiro.
 
-A seção 21 da RFC 3261 está completa: cada código dela tem a sua seção. Os demais vêm de extensões e trazem a sua RFC: 199 (RFC 6228), 202 (obsoleto para SUBSCRIBE pela RFC 6665), 204 (RFC 5839), 412 (RFC 3903), 417 (RFC 4412), 422 (RFC 4028), 424 (RFC 6442), 425 (RFC 8876), 428, 436, 437 e 438 (RFC 8224, antes RFC 4474), 429 (RFC 3892), 430 e 439 (RFC 5626), 433 (RFC 5079), 440 (RFC 5393), 469 (RFC 6086), 470 (RFC 5360), 489 (RFC 6665), 494 (RFC 3329), 555 (RFC 8599), 580 (RFC 3312), 607 (RFC 8197) e 608 (RFC 8688). Os reason phrases e as RFCs vêm do registro da IANA, que eu li quando escrevi esta página.
-
-A busca filtra enquanto eu digito, pelo código, pela frase ou pela nota. Todas as palavras precisam casar. O menu de classe restringe a uma classe. Cada código é um link para a sua própria linha (`#c486`): abrir um link assim rola até a linha e a destaca. A tabela fica na própria página, então funciona sem JavaScript. Só o filtro precisa dele.
-
 ## Lendo uma chamada que falhou
 
 A resposta final ao INVITE é a primeira coisa que eu leio, e depois quem a enviou. O código não diz isso. Quem diz são o Via e os endereços do trace.
@@ -31,14 +27,6 @@ Para separar códigos parecidos:
 - 603 é recusada de propósito.
 - 404 quer dizer que um servidor não conhece o número. 604, que ninguém conhece.
 - 481 quer dizer que chegou uma requisição para um diálogo que o servidor não tem mais.
-
-## Causas ISDN
-
-A coluna Q.850 vem da tabela da seção 8.2.6.1 da RFC 3398. Ela mapeia uma resposta SIP para a causa de uma mensagem de liberação. Um gateway SIP-ISUP aplica isso quando nenhum corpo ISUP veio com a resposta. Códigos que a tabela não lista mapeiam para a causa 31 (normal, não especificada) e aparecem vazios aqui. O 487 não tem mapeamento. O 488 e o 606 dependem do header Warning. A tabela da RFC 3398 imprime a linha de versão não suportada como 504, um erro de digitação para 505 (o 504 já aparece logo acima, com a própria causa). Por isso mostro a causa 127 no 505. Muitos gateways e operadoras usam a própria tabela. Então isto é o que a RFC recomenda, não o que um equipamento específico faz.
-
-## Limites
-
-É uma referência, não um decodificador. Não lê um trace e não sabe o que uma operadora específica quer dizer com um código. As notas descrevem causas comuns e são pontos de partida, não uma lista de todas as causas. O registro muda, e códigos registrados depois desta página não estão aqui.
 
 ## Referências
 

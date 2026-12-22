@@ -18,8 +18,6 @@ How much bandwidth a VoIP call takes, and how much N calls at once take. You pic
 
 The number is for one direction. The way back costs the same.
 
-The sum is shown under the result with your values in it, so you can check it by hand.
-
 ## Formulas
 
 ```
@@ -41,29 +39,13 @@ An example with G.711, 20 ms, IPv4 and Ethernet:
 
 With 100 calls that is 8.72 Mbit/s per direction.
 
-A codec sends whole frames, so not every packet time works with every codec:
+## Headers
 
-- G.729: any multiple of 10 ms
-- GSM-FR: multiples of 20 ms, 33 bytes per frame
-- iLBC 20 ms: 20, 40 and 60 ms, 38 bytes per frame
-- iLBC 30 ms: 30 and 60 ms, 50 bytes per frame
-
-Opus has no fixed frame. For it I use bitrate × packet time ÷ 8 and round to bytes. On the network an Opus packet varies in size, and the one-byte table of contents is already inside that figure.
-
-## Headers and options
-
-- RTP is 12 bytes, UDP 8, IPv4 20 and IPv6 40. No IP options, no CSRC list and no RTP extension.
-- SRTP does not change the payload, it only adds the authentication tag: 10 bytes for the 80-bit one (HMAC-SHA1, the default) or 4 for the 32-bit one (RFC 3711). The MKI, which is optional, is left out.
-- Ethernet is 14 bytes of header and 4 of FCS, 18 in total. 802.1Q adds 4, PPPoE adds 8 and each MPLS label adds 4. The preamble and the inter-frame gap are 20 bytes more and only count if you want the rate on the wire. The 64-byte minimum Ethernet frame never applies to these packet sizes.
-- GRE is 4 bytes plus an outer IP header: 24 on IPv4 and 44 on IPv6.
-- WireGuard is an outer IP header, 8 bytes of UDP and 32 of its own header and tag: 60 on IPv4 and 80 on IPv6. It also pads the data to a multiple of 16 bytes, and I do not count that.
-- IPsec ESP in tunnel mode is an estimate. I assumed AES-CBC with HMAC-SHA1-96: outer IP header, 8 bytes of SPI and sequence number, a 16-byte IV, padding up to the 16-byte block, 2 bytes of pad length and next header, and a 12-byte ICV. The outer header uses the same IP version as the inner one. NAT traversal adds 8 bytes of UDP, and another cipher changes the numbers.
-- RTCP, when on, adds 5 % of the media rate. That is the share RFC 3550 recommends in section 6.2. On the network it depends on the report interval and on how many participants there are.
-- Silence suppression is off by default. When on, the rate is multiplied by the percentage of time you say there is voice. It is an estimate: it changes with the codec, with who is talking and with whether silence descriptors are sent. The 60 % filled in is my guess, I did not measure it.
-
-## What it leaves out
-
-Comfort noise, FEC and redundancy (RED, Opus in-band FEC), header compression (cRTP), RTP extensions, retransmissions, SIP signalling and the rest of the traffic on the link. The tool gives the average. Jitter and bursts need headroom on top of it, and the tool does not calculate that.
+- RTP 12 bytes, UDP 8, IPv4 20, IPv6 40
+- SRTP adds the authentication tag: 10 bytes, or 4 for the 32-bit one
+- Ethernet 18, 802.1Q 4 more, PPPoE 8 more, each MPLS label 4 more
+- GRE 24 on IPv4 and 44 on IPv6; WireGuard 60 and 80
+- RTCP adds 5 % of the media rate
 
 ## How I use it
 

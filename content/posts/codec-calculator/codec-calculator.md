@@ -18,8 +18,6 @@ One row per codec. You pick the packet time and see each one's bandwidth at IP l
 
 Each row also has RTP payload type, sampling rate, RTP clock rate, bitrate, frame size, payload bytes, packets per second and the MOS ceiling the E-model gives for the codec.
 
-The table is rendered on the server with 20 ms, IPv4 and Ethernet, so it reads without JavaScript. The controls recalculate it.
-
 ## Formulas
 
 ```
@@ -32,36 +30,6 @@ MOS ceiling        = MOS(93.2 − Ie), from the G.107 formula, with no delay and
 
 - G.711 at 20 ms: 160 bytes, 50 packets per second, 80 kbit/s at IP level and 87.2 kbit/s on Ethernet.
 - G.729 at 20 ms: 20 bytes, 24 and 31.2 kbit/s.
-
-## Reading the columns
-
-- Payload type: static numbers come from RFC 3551 table 4 (PCMU 0, GSM 3, PCMA 8, G.722 9, G.729 18). Opus, iLBC and G.726 have no usable static number and use a dynamic one negotiated in SDP.
-- G.722 samples at 16 kHz but its RTP clock is 8000 Hz. That value was assigned by mistake in RFC 1890, and RFC 3551 section 4.5.2 keeps it for backward compatibility. Timestamps advance 8000 per second, not 16000.
-- Opus always uses a 48000 Hz RTP clock, whatever the audio bandwidth (RFC 7587). The payload size here is an estimate for a constant bitrate.
-- A codec only takes packet times that are a whole number of its frames. A dash means the packet time you chose is not one of them.
-- G.729: the patents expired in 2017. The table's Ie is for G.729A with VAD.
-
-## MOS ceiling
-
-It is the best score a call with that codec can get: R = 93.2 − Ie, no delay, no loss, every other G.107 input at its default. MOS comes from R with the G.107 Annex B formula.
-
-I only use Ie values I could read in ITU-T G.113 Appendix I:
-
-- 0 for G.711
-- 11 for G.729A with VAD
-
-For other codecs the cell shows a dash, because I do not want to copy a number I cannot trace. Wideband codecs (G.722, Opus) are outside the narrowband E-model of G.107 and need the wideband model of G.107.1.
-
-## What it leaves out
-
-Anything that depends on the encoder settings:
-
-- Opus complexity, bandwidth and VBR
-- iLBC mode negotiation
-- G.729 annexes
-- comfort noise
-
-AMR and AMR-WB are not listed. Their payload format has a header and modes that change the packet size, and I did not want to show a number I could not check. Licensing is only noted for G.729.
 
 ## How I use it
 

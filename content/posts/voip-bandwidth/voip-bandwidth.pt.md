@@ -10,14 +10,12 @@ Quanta banda uma chamada VoIP ocupa, e quanto dá com N chamadas ao mesmo tempo.
 
 O número é de um sentido só. A volta gasta a mesma coisa.
 
-A conta aparece embaixo do resultado com os seus valores, então dá para conferir na mão.
-
 ## Fórmulas
 
 ```
 payload (bytes)    = taxa do codec (kbit/s) × tempo de pacote (ms) ÷ 8
 pacote (bytes)     = payload + 12 (RTP) + [tag SRTP] + 8 (UDP) + cabeçalho IP (20 ou 40) + [túnel]
-quadro (bytes)     = pacote + cabeçalhos da camada 2
+frame (bytes)      = pacote + cabeçalhos da camada 2
 pacotes por segundo = 1000 ÷ tempo de pacote (ms)
 taxa (kbit/s)      = bytes × 8 × pacotes por segundo ÷ 1000 × atividade × fator RTCP
 total              = taxa por chamada × número de chamadas
@@ -33,29 +31,13 @@ Um exemplo com G.711, 20 ms, IPv4 e Ethernet:
 
 Com 100 chamadas são 8,72 Mbit/s por sentido.
 
-Codec manda quadro inteiro, então nem todo tempo de pacote vale para todo codec:
+## Cabeçalhos
 
-- G.729: qualquer múltiplo de 10 ms
-- GSM-FR: múltiplos de 20 ms, 33 bytes por quadro
-- iLBC de 20 ms: 20, 40 e 60 ms, 38 bytes por quadro
-- iLBC de 30 ms: 30 e 60 ms, 50 bytes por quadro
-
-O Opus não tem quadro fixo. Para ele eu uso taxa × tempo de pacote ÷ 8 e arredondo para bytes. Na rede o pacote Opus varia de tamanho, e o byte de TOC já está dentro desse valor.
-
-## Cabeçalhos e opções
-
-- RTP tem 12 bytes, UDP 8, IPv4 20 e IPv6 40. Sem opções IP, sem lista CSRC e sem extensão RTP.
-- SRTP não muda o payload, só soma a tag de autenticação: 10 bytes na de 80 bits (HMAC-SHA1, o padrão) ou 4 na de 32 bits (RFC 3711). O MKI, que é opcional, fica fora.
-- Ethernet são 14 bytes de cabeçalho e 4 de FCS, 18 no total. 802.1Q soma 4, PPPoE soma 8 e cada rótulo MPLS soma 4. Preâmbulo e intervalo entre quadros são mais 20 bytes e só contam se você quer a taxa no fio. O quadro mínimo de 64 bytes do Ethernet nunca se aplica a esses tamanhos de pacote.
-- GRE são 4 bytes mais um cabeçalho IP externo: 24 no IPv4 e 44 no IPv6.
-- WireGuard é o cabeçalho IP externo, 8 bytes de UDP e 32 do cabeçalho e da tag dele: 60 no IPv4 e 80 no IPv6. Ele ainda completa os dados até um múltiplo de 16 bytes, e isso eu não conto.
-- IPsec ESP em modo túnel é estimativa. Considerei AES-CBC com HMAC-SHA1-96: cabeçalho IP externo, 8 bytes de SPI e número de sequência, IV de 16, padding até fechar o bloco de 16, 2 bytes de tamanho do padding e próximo cabeçalho, e ICV de 12. O cabeçalho externo usa a mesma versão de IP do interno. Com NAT traversal são mais 8 bytes de UDP, e com outra cifra os números mudam.
-- RTCP, se ligado, soma 5 % da taxa de mídia. É a fatia que a RFC 3550 recomenda na seção 6.2. Na rede depende do intervalo dos relatórios e de quantos participantes tem.
-- Supressão de silêncio vem desligada. Ligada, a taxa é multiplicada pela porcentagem do tempo em que você diz que tem voz. É estimativa: muda com o codec, com quem fala e com o envio ou não dos descritores de silêncio. Os 60 % que vêm preenchidos são um chute meu, não medi.
-
-## O que fica de fora
-
-Ruído de conforto, FEC e redundância (RED, FEC em banda do Opus), compressão de cabeçalho (cRTP), extensões RTP, retransmissões, a sinalização SIP e o resto do tráfego do enlace. A ferramenta dá a média. Jitter e rajada pedem folga em cima dela, e isso ela não calcula.
+- RTP 12 bytes, UDP 8, IPv4 20, IPv6 40
+- SRTP soma a tag de autenticação: 10 bytes, ou 4 na de 32 bits
+- Ethernet 18, 802.1Q mais 4, PPPoE mais 8, cada rótulo MPLS mais 4
+- GRE 24 no IPv4 e 44 no IPv6; WireGuard 60 e 80
+- RTCP soma 5 % da taxa de mídia
 
 ## Como eu uso
 

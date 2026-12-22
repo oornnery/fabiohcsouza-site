@@ -8,33 +8,22 @@ tags: [shell, linux, hyprland, stow, lua]
 repo: https://github.com/oornnery/dotfiles
 ---
 
-The configuration of my machine: Arch Linux with Hyprland and the Noctalia shell, zsh and bash, Helix and Neovim,
-Zellij, Alacritty. Each top-level folder is a GNU Stow package linked into `$HOME`, with no framework around them. On
-WSL the same packages go in without the desktop.
+The configuration of my machine: Arch Linux with Hyprland, zsh, Helix, Neovim, Zellij and Alacritty. The goal is to
+set up a new machine with one command.
 
-## A new machine
+## What it delivers
 
-```bash
-git clone https://github.com/oornnery/dotfiles ~/dotfiles
-cd ~/dotfiles && ./install.sh
-```
+- `install.sh` installs the packages, creates the links, applies the theme and starts the services
+- `dots` for day-to-day use: pull, apply, see the status and open the documentation
+- `theme <name>` recolors the terminal, shell, editors and desktop from 24 palettes
+- The Windows side and the configuration of my AI agents
 
-`install.sh` installs the packages, links everything, creates the home folders, sets the first theme, makes zsh the
-shell and starts the services. Each step is safe to repeat and runs on its own, as in `./install.sh links`. Stow links
-file by file, so the files an app writes at runtime never end up in the repo.
+## Architecture
 
-## Day to day
+Each folder at the root is a GNU Stow package linked into `$HOME`, with no framework around it. On WSL the same
+packages go in without the desktop.
 
-`dots` is the front door, with one file per subcommand: `pull` fetches the repo, applies what changed and reloads;
-`status` shows changes not yet committed or pushed; others edit, link, test, update, open the docs or the key list.
-`theme <name>` recolors the terminal, the shell, the editors and the desktop from 24 palettes, and every key, command
-and script is documented in `docs/`, also searchable from a desktop menu.
+## Challenges
 
-The repo also holds the Windows side (PowerShell, Windows Terminal, GlazeWM, YASB, winget packages) and my AI agent
-setup: Claude Code and opencode configs and shared skills.
-
-## Limits
-
-Arch only for now; Debian support is on the to-do list. The desktop configs assume Hyprland and Noctalia. A test
-script runs shellcheck, actionlint, stow and the shell and Lua checks in an Arch container on every push; the WSL and
-desktop checks run only on my machine.
+Stow links file by file, so what programs write at runtime does not land in the repository. Each step of
+`install.sh` can run again and on its own.

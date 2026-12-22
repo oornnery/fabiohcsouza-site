@@ -3,33 +3,22 @@ title: dotfiles
 summary: Meu Arch Linux com Hyprland, em pacotes do GNU Stow.
 ---
 
-A configuração da minha máquina: Arch Linux com Hyprland e o shell Noctalia, zsh e bash, Helix e Neovim, Zellij,
-Alacritty. Cada pasta da raiz é um pacote do GNU Stow ligado no `$HOME`, sem framework em volta. No WSL os mesmos
-pacotes entram sem o desktop.
+A configuração da minha máquina: Arch Linux com Hyprland, zsh, Helix, Neovim, Zellij e Alacritty. O objetivo é
+montar uma máquina nova com um comando.
 
-## Máquina nova
+## O que entrega
 
-```bash
-git clone https://github.com/oornnery/dotfiles ~/dotfiles
-cd ~/dotfiles && ./install.sh
-```
+- `install.sh` instala os pacotes, cria os links, aplica o tema e sobe os serviços
+- `dots` para o dia a dia: puxar, aplicar, ver o status e abrir a documentação
+- `theme <nome>` recolore terminal, shell, editores e desktop a partir de 24 paletas
+- O lado do Windows e a configuração dos meus agentes de IA
 
-O `install.sh` instala os pacotes, cria os links, as pastas da home, aplica o primeiro tema, troca o shell para zsh e
-sobe os serviços. Cada etapa pode rodar de novo e também sozinha, como em `./install.sh links`. O Stow liga arquivo
-por arquivo, então o que os programas gravam em tempo de execução nunca cai no repositório.
+## Arquitetura
 
-## No dia a dia
+Cada pasta da raiz é um pacote do GNU Stow ligado no `$HOME`, sem framework em volta. No WSL os mesmos pacotes entram
+sem o desktop.
 
-O `dots` é a porta de entrada, com um arquivo por subcomando: `pull` puxa o repositório, aplica o que mudou e
-recarrega; `status` mostra o que falta commitar ou enviar; os outros editam, ligam, testam, atualizam, abrem a
-documentação ou a lista de atalhos. O `theme <nome>` recolore terminal, shell, editores e desktop a partir de 24
-paletas, e cada atalho, comando e script está documentado em `docs/`, com busca também por um menu do desktop.
+## Desafios
 
-O repositório guarda ainda o lado do Windows (PowerShell, Windows Terminal, GlazeWM, YASB, pacotes do winget) e a
-configuração dos meus agentes de IA: Claude Code, opencode e skills compartilhadas.
-
-## Limites
-
-Por enquanto só Arch; suporte a Debian está na lista de pendências. As configurações do desktop pressupõem Hyprland e
-Noctalia. Um script de teste roda shellcheck, actionlint, stow e as checagens de shell e Lua num contêiner Arch a cada
-push; as checagens de WSL e do desktop rodam só na minha máquina.
+O Stow liga arquivo por arquivo, para o que os programas gravam em tempo de execução não cair no repositório. Cada
+etapa do `install.sh` pode rodar de novo e também sozinha.

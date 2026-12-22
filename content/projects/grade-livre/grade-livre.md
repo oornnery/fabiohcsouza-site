@@ -20,41 +20,25 @@ site: https://gradelivre.dev
 repo: https://github.com/oornnery/grade-livre
 ---
 
-USP, Unicamp, Univesp, UFMG, MIT, Stanford and many teachers have published complete courses on YouTube, and they
-are scattered across channels and playlists. Grade Livre puts them in order: by subject, and into study trails where
-each step points to a course. The site only indexes; the videos stay on YouTube and belong to their authors.
+Grade Livre is a curation of open courses on YouTube, from USP, Unicamp, Univesp, UFMG, MIT, Stanford and others. The
+goal is to put in order courses that are scattered across channels and playlists. The site only indexes; the videos
+stay on YouTube and belong to their authors. The interface is in Portuguese.
 
-On 2026-12-13 the catalog had 2,826 resources in 11 groups, 46 trails and 17 review decks with 442 cards. Books,
-repositories and practice platforms are in it as complements to the courses. The interface is in Portuguese.
+It has 2,826 materials, 46 tracks and 442 review cards.
 
-## What a visitor can do
+## What it delivers
 
-Search the whole catalog, with accents and typos tolerated, and filter the results. Follow a trail step by step and
-mark progress. Open the subject map, a graph where each line links a subject to the next one in study order. Review
-cards with spaced repetition, or download a deck for Anki. Suggest a course through a form that writes the text of a
-GitHub issue.
+- Search across the whole catalog, with filters
+- Study tracks with progress, where each step points to a course
+- A map of subjects in study order
+- Review with spaced repetition and decks for Anki
 
-## How it is built
+## Architecture
 
-The catalog is YAML: one file per resource, plus the trails and the decks, all checked against JSON Schema. A
-validation script looks for broken schemas, duplicate ids and dead links, and another writes the data file the browser
-downloads once. Search, filters, the map (d3) and the trails run in the browser on that file.
+The catalog is YAML validated with JSON Schema, one file per material. Astro builds a static page for each track,
+subject and material, and FastAPI serves the result. Search, filters and the map run in the browser.
 
-Astro builds a static page for each trail, subject and resource, with title, description, canonical URL, Open Graph
-and a sitemap, so search engines see the catalog without JavaScript. FastAPI serves the result and handles only what
-needs a server. If the YAML is invalid, the build keeps the last good site.
+## Challenges
 
-The code also has sign-in with Google or GitHub (OAuth with PKCE) to keep progress on the server, with account export
-and deletion, and a study assistant that answers with read-only access to the catalog. Both stay off until they are
-configured.
-
-Pages carry a strict CSP with no inline script or style. The container runs as a non-root user on a read-only file
-system, and CI runs bandit, pip-audit and npm audit, plus a weekly link check.
-
-## Limits
-
-It depends on videos that other people publish and can delete. Part of the interface is still a single-page app that
-is moving to Astro, and some trail steps have no resource yet.
-
-The code is MIT; the catalog data (catalog, trails and decks) is CC BY 4.0. Those licenses do not cover the indexed
-courses.
+The catalog depends on videos other people can delete, so CI checks the links every week. If the YAML is invalid,
+the build keeps the last good site.

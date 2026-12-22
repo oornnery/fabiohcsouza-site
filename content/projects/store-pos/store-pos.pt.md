@@ -3,27 +3,18 @@ title: Store POS
 summary: Ponto de venda desktop para loja pequena, em Python e Flet.
 ---
 
-Um ponto de venda para loja pequena, escrito em Python com Flet, que desenha a interface com Flutter. Roda num
-computador só, guarda os dados num arquivo SQLite local e vira um executável de Windows com `flet pack`. A interface é
-em português e inglês.
+O Store POS é um ponto de venda para loja pequena, escrito em Python com Flet. O objetivo é rodar num computador só,
+sem servidor.
 
-## O que funciona
+## O que entrega
 
-No caixa você busca produtos, monta o carrinho, deixa uma venda em espera para retomar depois e recebe em dinheiro,
-débito, crédito parcelado ou PIX. O caixa abre e fecha sessões e registra sangrias. O painel mostra a evolução das
-vendas num gráfico e separa as vendas por forma de pagamento.
+- Caixa com busca de produtos, carrinho, venda em espera e pagamento em dinheiro, débito, crédito ou PIX
+- Abertura e fechamento de caixa, com sangrias
+- Estoque com importação e exportação por CSV
+- Clientes, histórico de vendas e painel com gráficos
+- Usuários Admin e Caixa, em português e inglês
 
-O estoque tem produtos e categorias, com importação e exportação por CSV a partir de um modelo. Há telas de clientes e
-de histórico de vendas, e configurações de tema, idioma, usuários e dados da empresa. Os usuários são Admin ou Caixa,
-e as senhas usam bcrypt.
+## Arquitetura
 
-## Como é feito
-
-Cada tela é uma view; as regras de venda, caixa, estoque e login ficam em serviços; as tabelas são modelos do SQLModel
-sobre SQLite.
-
-## Limites
-
-Não imprime recibo nem emite nota fiscal (NF-e). As vendas em espera ficam num arquivo JSON, fora do banco. Não há
-testes nem CI, e o histórico é um commit só. Impressora, leitor de código de barras, relatórios e sincronização na
-nuvem estão no roadmap, não no código.
+Cada tela é uma view, as regras de venda, caixa, estoque e login ficam em serviços e os dados em SQLite, com
+SQLModel. Vira um executável de Windows com `flet pack`.

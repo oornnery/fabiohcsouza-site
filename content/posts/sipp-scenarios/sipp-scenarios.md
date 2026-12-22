@@ -14,10 +14,6 @@ tool: sipp-scenarios
 
 SIPp plays a SIP call from an XML file. These are the scenarios I start from when I test a PBX, an SBC or a trunk: a call, an answering side, a keepalive, authentication, DTMF and a load run. The generator above rewrites the command line and the XML of the scenario you pick. It runs in your browser, and the XML is only downloaded if you press the button.
 
-## How they were checked
-
-Each scenario was loaded and run with SIPp 3.7.2 on localhost, against a second SIPp instance acting as the other side: a UAS that answers the call, or one that sends a 401 or 407 challenge. I recomputed by hand the digest that SIPp sent in the REGISTER scenario, and it matched. The DTMF scenario with pcap ran with the `g711a.pcap` and `dtmf_2833_1.pcap` files from the SIPp repository. None of them was run against a real PBX, SBC or carrier, so check headers, codecs and timers against what your platform expects. Run them only against systems you own or have permission to test: a load run looks like an attack to anyone else.
-
 ## Before you run
 
 SIPp is in the Debian and Ubuntu archives as `sip-tester`, and the source is at github.com/SIPp/sipp. To try a scenario on one machine, I start the answering side in one terminal and the caller in another. Both default to port 5060, so I give them different ports:
@@ -329,8 +325,6 @@ Run it:
 ```bash
 sipp -sf register.xml -au 1001 -ap 's3cret' -m 1 203.0.113.10:5060
 ```
-
-I tested this scenario with MD5 digest. If your server asks for something else, read `sipp -h` for your version.
 
 ### INVITE with 407 authentication
 
@@ -865,10 +859,6 @@ SEQUENTIAL
 | `-trace_msg` | write every message to a `_messages.log` file |
 
 A scenario that reaches the cap in `-l` is not failing. It only means calls last longer than the rate expects. The default cap is three times the call duration times the rate.
-
-## Limits
-
-The scenarios send SIP and, in one case, pre-recorded RTP. SIPp does not measure audio quality. The XML was written for SIPp 3.x; read `sipp -h` on the build you use. The generator replaces only the caller, the callee and the call duration in the XML; for anything else, edit the file. The password in `-ap` is visible in the process list while SIPp runs, so use a test account.
 
 ## References
 

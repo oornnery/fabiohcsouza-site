@@ -25,90 +25,26 @@ repo: https://github.com/oornnery/ardor
 pypi: https://pypi.org/project/pyardor/
 ---
 
-With Ardor I write a desktop app as a Python `State` and a `view` function. The window comes from pywebview and
-nothing listens on a port; the same app opens in the browser with `--web`. The package on PyPI is `pyardor`, the
-import is `ardor`, and it needs Python 3.14.
+Ardor is a Python library for desktop apps. The goal is to write the whole app in Python, as a `State` and a `view`
+function, with no JavaScript. On PyPI the package is called `pyardor`.
 
-```python counter.py
-from ardor import App, Button, Column, Row, State, Switch, Text, toast
+## What it delivers
 
+- Layout components, fields, overlays, a DataTable with virtual rows and charts in SVG
+- Chat, block and Markdown editors, whiteboard, flow editor, Kanban, Gantt and calendars
+- Several pages and windows over the same state, a native menu and themes with shadcn's names
+- `--dev` with hot reload that keeps the state, `--web` to open in the browser and a `Tester` that drives the app without a window
 
-class Counter(State):
-    count: int = 0
-    dark: bool = False
+## Architecture
 
-    def inc(self) -> None:
-        self.count += 1  # inside a handler the state accepts assignment
+The `State` is a frozen dataclass: each event changes a draft, which is frozen again. After each event the whole view
+runs, Python compares the new tree with the previous one and only the patches go to the window, as JSON. The window
+is pywebview's and the renderer is plain JavaScript, with no framework.
 
-    def reset(self) -> None:
-        self.count = 0
-        toast("Reset")  # effects are plain functions
+## Challenges
 
+Diffing the whole view had to be fast enough to skip per-field reactivity: it measured 0.6 ms with about 300 nodes
+and 7 ms with about 3,000. Select, Combobox, menus and the command palette are my own JavaScript, on top of the
+native `<dialog>` and `popover`. HTML escaping uses t-strings (PEP 750), which requires Python 3.14.
 
-def view(s: Counter):
-    with Column(align="center", gap=4):
-        yield Text(str(s.count), size="xl")
-        with Row():
-            yield Button("Reset", on_click=Counter.reset, variant="ghost")
-            yield Button(icon="plus", on_click=Counter.inc, tooltip="Increase")
-        yield Switch(Counter.dark, "Dark")  # bound to the field: reads and writes by itself
-
-
-App(Counter(), view, title="Counter").run()  # --web opens in the browser
-```
-
-`uvx --from "pyardor[qt]" ardor-demo` opens the showcase: every component with a preview, its
-variations, the code and a property table, searchable with Ctrl+K, and a panel that changes the theme live.
-
-## How it works
-
-A `State` is a frozen dataclass. Each event gets a draft, the handler changes it and it is frozen again; an error
-in the handler throws the draft away, so the state is never half written. Events run one at a time on a worker
-thread, `async def` handlers run on their own loop, and `background()` sends slow work to a thread pool.
-
-After each event the whole view runs again and Python diffs the new tree against the old one by `key=`. Only the
-patches go to the window as JSON: in native mode through pywebview's `js_api` and `evaluate_js`, in web mode
-through Server-Sent Events and POST on 127.0.0.1 with a token per run, using only the standard library. The renderer
-is plain JavaScript with no framework. Large tables stay out of the tree: the JavaScript asks Python for the slice of
-rows on screen.
-
-The decisions behind it, recorded with the measurements in `docs/design.md`:
-
-- Diffing the whole view is simpler than per-field reactivity, and it measured 0.6 ms for about 300 nodes and 7 ms
-  for about 3,000. `lazy()` skips expensive subtrees.
-- With the diff done in Python, React or signals in the WebView would repeat the same work.
-- Select, Combobox, menus and the command palette are my own JavaScript on the native `<dialog>` and `popover`, one
-  dependency less than Zag.js and Floating UI.
-- `Html(t"<p>{name}</p>")` escapes each value by context (text, attribute, URL, `on*=`). Those t-strings (PEP 750)
-  are why it requires Python 3.14.
-- The theme is CSS variables with shadcn's names, generated in Python. A contrast below AA shows up as a warning in
-  the log.
-
-## What it has
-
-Layout, inputs, overlays, a DataTable with virtual rows, charts drawn as SVG in Python, a chat, a block editor and a
-Markdown editor, a whiteboard, a flow editor, Kanban, Gantt and calendars, plus Mermaid, Leaflet, xterm.js and
-CodeMirror bundled. Apps can have several pages with a shared layout, several windows on the same state, a frameless
-window with its own title bar and a native menu with shortcuts. `ardor.testing.Tester` drives an app without a
-window. Any app accepts `--dev` for hot reload that keeps the state, and `--screenshot` to save a PNG. The images on this page
-come from the repository's screenshot script.
-
-```python
-from ardor.testing import Tester
-
-t = Tester(App(Todo(), view))
-t.type("entry", "Bread")  # by key= or by text
-t.click("Add")
-assert t.state.tasks[-1].title == "Bread"
-```
-
-## Limits
-
-Version 0.0.40, and minor versions still break the API. It is developed on Linux with Qt WebEngine (`pyardor[qt]`),
-which makes the install heavy: the README measures 571 to 616 MB of memory for an app with 500 servers, and a PyInstaller
-build, tested only on Linux, comes to 639 MB. On Windows and macOS the window opens and the click tests pass in CI,
-but file drop, a second window and packaging are untested there. There is no system tray, no system notifications and
-no mobile mode. Web mode serves one user per process with no login, so it is not a way to publish a site. No test with
-a screen reader has been done yet.
-
-[Sonare](/projects/sonare), my SIP softphone, is built on Ardor.
+[Sonare](/projects/sonare) is built on Ardor.

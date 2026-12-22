@@ -6,10 +6,6 @@ cover_alt: "Dois comandos sipp: um atende na porta 5070, o outro faz uma chamada
 
 O SIPp executa uma chamada SIP a partir de um arquivo XML. Estes são os cenários com que começo quando testo um PBX, um SBC ou um tronco: uma chamada, o lado que atende, um keepalive, autenticação, DTMF e um teste de carga. O gerador acima reescreve a linha de comando e o XML do cenário escolhido. Ele roda no navegador, e o XML só é baixado se você apertar o botão.
 
-## Como foram conferidos
-
-Cada cenário foi carregado e executado com o SIPp 3.7.2 no localhost, contra uma segunda instância do SIPp no papel da outra ponta: um UAS que atende, ou um que manda o desafio 401 ou 407. Recalculei à mão o digest que o SIPp enviou no cenário de REGISTER, e bateu. O cenário de DTMF com pcap rodou com os arquivos `g711a.pcap` e `dtmf_2833_1.pcap` do repositório do SIPp. Nenhum foi executado contra um PBX, SBC ou operadora reais. Então confira cabeçalhos, codecs e timers com o que a sua plataforma espera. Rode só contra sistemas seus ou com permissão para testar: um teste de carga parece um ataque para qualquer outra pessoa.
-
 ## Antes de rodar
 
 O SIPp está nos repositórios do Debian e do Ubuntu como `sip-tester`, e o código-fonte fica em github.com/SIPp/sipp. Para testar um cenário numa máquina só, eu subo o lado que atende num terminal e o que liga em outro. Os dois usam a porta 5060 por padrão, então eu dou portas diferentes:
@@ -222,7 +218,7 @@ sipp -sf uas.xml -i 192.0.2.20 -p 5060
 
 ### Ping com OPTIONS
 
-Um OPTIONS e um 200 esperado de volta. Com `-r 1 -rp 30000` o SIPp manda um a cada 30 segundos, até parar. Qualquer resposta diferente de 200 conta como chamada falha. Serve de keepalive para um tronco ou de sonda barata a partir de um host de monitoramento. O usuário da request URI é o que o `-s` define. Algumas plataformas só respondem OPTIONS para um usuário conhecido, outras só para o domínio puro. Então adapte a primeira linha.
+Um OPTIONS e um 200 esperado de volta. Com `-r 1 -rp 30000` o SIPp manda um a cada 30 segundos, até parar. Qualquer resposta diferente de 200 conta como chamada falha. Serve de keepalive para um tronco ou de probe barato a partir de um host de monitoramento. O usuário da request URI é o que o `-s` define. Algumas plataformas só respondem OPTIONS para um usuário conhecido, outras só para o domínio puro. Então adapte a primeira linha.
 
 ```xml options.xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -321,8 +317,6 @@ Para rodar:
 ```bash
 sipp -sf register.xml -au 1001 -ap 's3cret' -m 1 203.0.113.10:5060
 ```
-
-Testei este cenário com digest MD5. Se o seu servidor pedir outra coisa, leia o `sipp -h` da sua versão.
 
 ### INVITE com autenticação 407
 
@@ -857,10 +851,6 @@ SEQUENTIAL
 | `-trace_msg` | grava todas as mensagens num arquivo `_messages.log` |
 
 Um cenário que bate no teto de `-l` não está falhando. As chamadas só duram mais do que a taxa supõe. O teto padrão é três vezes a duração da chamada vezes a taxa.
-
-## Limites
-
-Os cenários enviam SIP e, em um caso, RTP pré-gravado. O SIPp não mede qualidade de áudio. O XML foi escrito para o SIPp 3.x; leia o `sipp -h` do build que você usa. O gerador troca só o chamador, o chamado e a duração da chamada no XML; para o resto, edite o arquivo. A senha de `-ap` aparece na lista de processos enquanto o SIPp roda, então use uma conta de teste.
 
 ## Referências
 
