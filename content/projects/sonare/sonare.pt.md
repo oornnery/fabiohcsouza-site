@@ -14,7 +14,7 @@ gallery:
 O Sonare é um softphone SIP para desktop: faz e atende chamadas em várias contas ao mesmo tempo e, de cada chamada,
 guarda a sinalização e os números da mídia para eu ler depois o que aconteceu. A janela é feita com o
 [Ardor](/projects/ardor) e a engine SIP é o [simple-phone](/projects/simple-phone), que traz o PJSIP compilado. Está
-na versão 0.0.16.
+na versão 0.0.17.
 
 ## Chamadas e contas
 

@@ -23,7 +23,7 @@ gallery:
 
 Sonare is a desktop SIP softphone: it places and answers calls on several accounts at once, and for each call it
 keeps the signalling and the media numbers so I can read afterwards what happened. The window is made with [Ardor](/projects/ardor) and
-the SIP engine is [simple-phone](/projects/simple-phone), which brings PJSIP compiled in. It is at version 0.0.16.
+the SIP engine is [simple-phone](/projects/simple-phone), which brings PJSIP compiled in. It is at version 0.0.17.
 
 ## Calls and accounts
 
