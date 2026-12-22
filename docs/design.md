@@ -65,15 +65,15 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 - Frame: `--page-max` 84rem (1344px), 48px side padding (24px on phones). Header, main and footer share it. From
   1800px wide the root font grows to 17px and from 2400px to 19px, so the frame fills big monitors without longer lines.
 - Running text keeps `--measure` (42rem, about 70 characters); lists and grids use the whole frame.
-- Breakpoints: **sm 560px**, **md 768px**, **lg 1100px** (plain numbers: CSS can't use variables in `@media`).
+- Breakpoints: **sm 560px**, **lg 1100px** (plain numbers: CSS can't use variables in `@media`).
 
 | Layout (`main_class`) | Pages | Rule |
 | --- | --- | --- |
 | `front` | portfolio home | intro across; then projects (7fr) and the side column (3fr: latest posts) from lg; the side column sticks when the screen is at least 820px tall; without posts the projects take the whole width |
 | `catalog` | /projects | search and category filters; one section per category, its cards and rows in one grid |
 | `project` | /projects/<slug> | head at the measure; the cover up to the frame; text + a side column (tags, related tools and posts) from lg |
-| `doc` | about, services, privacy | one column at the measure, centered in the frame, each h2 above its text; on About the photo sits beside the name, lead and place |
-| `home` | blog home, posts (a post's tool sits under its header, at the measure) | the text at the measure + a side column on the right, from md |
+| `doc` | about, services, privacy | one column at the measure, at the left edge of the frame like every other page, each h2 above its text; on About the photo sits beside the name, lead and place |
+| `home` | blog home, posts (a post's tool sits under its header, at the measure) | the text at the measure + a side column on the right, from lg (below it, the bar under the header holds the table of contents) |
 | `page` | errors, the default | one column at the measure |
 
 - Menus: the portfolio shows Home, Projects, Blog, About, Contact; the blog shows Home, Posts, Series, Tags,
