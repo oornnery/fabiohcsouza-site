@@ -2,15 +2,15 @@
    <section class="lab"> holds the tool: a .lab-form (the inputs), then .lab-out (the result).
    A tool that needs more than this kit has css/labs/<slug>.css. Loaded only on the posts with a tool (page_css). */
 .lab { margin: var(--space-8) 0 var(--space-4); font-family: var(--font-sans); }
-.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4) var(--space-6); align-items: end; }
+.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4) var(--space-6); align-items: start; }   /* start: labels line up even when a field has a hint under it */
 .lab-form .full { grid-column: 1 / -1; }
 .lab-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .lab-field > span, .lab-label { color: var(--faint); font: 500 var(--text-2xs) / 1.6 var(--font-mono); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 .lab-field input, .lab-field select, .lab-field textarea {
-  width: 100%; padding: var(--space-2) var(--space-3); background: var(--code-bg); border: 1px solid transparent; border-radius: var(--radius);
+  width: 100%; height: 2.5rem; padding: var(--space-2) var(--space-3); background: var(--code-bg); border: 1px solid transparent; border-radius: var(--radius);
   color: var(--fg); font: var(--text-sm) / 1.6 var(--font-mono); transition: border-color var(--dur);
 }
-.lab-field textarea { min-height: 9rem; resize: vertical; white-space: pre; overflow-x: auto; tab-size: 2; }
+.lab-field textarea { height: auto; min-height: 9rem; resize: vertical; white-space: pre; overflow-x: auto; tab-size: 2; }
 .lab-field input:hover, .lab-field select:hover, .lab-field textarea:hover { border-color: var(--line-strong); }
 .lab-field input:focus-visible, .lab-field select:focus-visible, .lab-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .lab-field small { color: var(--faint); font-size: var(--text-xs); }

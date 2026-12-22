@@ -2,7 +2,7 @@
    Neutral: zinc. Accent: ember. Signal colors work like status LEDs on telecom gear:
    green = ok · blue = info · amber = warning.
    Each signal has a text variant (≥ 4.5:1 on bg) and a ui variant (dots, borders, underlines).
-   Breakpoints (not tokens, CSS can't use vars in @media): sm 560px · md 768px · lg 1100px. */
+   Breakpoints (not tokens, CSS can't use vars in @media): sm 560px · lg 1100px. */
 
 :root {
   /* type */
