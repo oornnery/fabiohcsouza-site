@@ -15,7 +15,7 @@
 
     <aside class="prose" aria-label="{{ _('About me') }}">
       {{ ui.section_head(p, "about-me", _("About me"), p.url('/', site='portfolio'), label=_("More →"), aria=_("More about me")) }}
-      <img class="avatar" src="{{ p.asset(me.avatar) }}" alt="{{ me.name }}" width="72" height="72" decoding="async">
+      <a href="{{ p.url('/', site='portfolio') }}" tabindex="-1"><img class="avatar" src="{{ p.asset(me.avatar) }}" alt="{{ me.name }}" width="72" height="72" decoding="async"></a>
       <p><strong>{{ me.name }}</strong><br><span class="role">{{ me.role[p.lang] }}</span></p>
       <p>{{ c.page("about", p.lang, p.url)[0].short | safe }}</p>
 {{ ui.links(p, me, icons_only=True) }}
