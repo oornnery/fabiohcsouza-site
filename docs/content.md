@@ -86,9 +86,9 @@ Portuguese `alt`; a different list fails at start) and the Portuguese text. What
 
 A tool is a small program that runs in the visitor's browser; nothing typed is sent to the server. Each one is a blog
 post that shows the tool under its header, with the documentation as the body; the posts are parts of the series
-`ferramentas` (`content/posts/ferramentas/`). Take `ip-converter` as the model. To add `my-tool`:
+`browser-tools` (`content/posts/browser-tools/`). Take `ip-converter` as the model. To add `my-tool`:
 
-1. `content/posts/ferramentas/my-tool/my-tool.md`: the post, with `tool:` naming the tool, and its documentation.
+1. `content/posts/browser-tools/my-tool/my-tool.md`: the post, with `tool:` naming the tool, and its documentation.
 
    ```markdown
    ---

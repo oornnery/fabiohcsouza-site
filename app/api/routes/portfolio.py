@@ -28,7 +28,7 @@ def project_page(request: Request, slug: str, c: ContentDep):
 def labs_moved(request: Request, c: ContentDep, settings: SettingsDep, slug: str = ""):
     """The tools moved to the blog: /labs goes to the series post, /labs/<slug> to the post that
     shows the tool, once the post is published and the blog is linked (404 before)."""
-    if not settings.blog or (post := c.blog.tool(slug) if slug else c.blog.by_slug.get("ferramentas")) is None:
+    if not settings.blog or (post := c.blog.tool(slug) if slug else c.blog.by_slug.get("browser-tools")) is None:
         raise HTTPException(404)
     return RedirectResponse(f"{settings.blog_url}{i18n.prefix(request.state.lang)}/posts/{post.slug}", 301)
 
