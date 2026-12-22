@@ -24,7 +24,6 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - Question: What problem made you start Sonare (what could not you see in other softphones)?
 - Question: Which design decision would you undo?
-- Question: What have you verified against a real PBX with real audio? Sonare's docs list this as not done yet; do it before writing the claim.
 
 ## Outline
 
@@ -40,7 +39,6 @@ The article is his only if he answers these from his own experience. Nothing her
 
 - Screenshots: main window, a call with the ladder, the RTP report, the OPTIONS tool.
 - A real call between two lab accounts, with the ladder export (secrets masked, values replaced).
-- The test with a real PBX and audio, once done: the registration, the call, the numbers.
 
 ## References to check
 

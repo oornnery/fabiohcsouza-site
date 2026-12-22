@@ -64,7 +64,7 @@ After the ten, the order is by dependency and by what is already true in the pro
 
 - `issabel-extensions-trunks`, `issabel-routes` and `issabel-ivr-queues-transfers`, one at a time, to finish the series.
 - `sbc` after `sip-interconnects`.
-- `building-sonare` after `pjsip-pjsua2-softphones`, `ardor-python-interfaces` and `desktop-app-architecture`, and only after Sonare has been tested against a real PBX with real audio (its own docs list this as not done).
+- `building-sonare` after `pjsip-pjsua2-softphones`, `ardor-python-interfaces` and `desktop-app-architecture`.
 - `docker-self-hosting`, `cloudflare-tunnel`, `restic-r2-backups` and `zabbix-grafana` as one run, since they share the same server.
 - `needs Fabio: scope` articles (`bifrost`, `tests-formal-verification`) wait for his answers.
 

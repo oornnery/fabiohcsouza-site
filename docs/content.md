@@ -7,7 +7,6 @@ default language; the Portuguese version sits next to it, and the images in the 
 content/
   site.yml                    name, role, intro, e-mail, socials, city
   pages/about/                about.md, about.pt.md
-  pages/services/             services.md, services.pt.md
   pages/privacy/              privacy.md, privacy.pt.md
   projects/<slug>/            <slug>.md, <slug>.pt.md, assets/
   posts/<slug>/               <slug>.md, <slug>.pt.md, assets/
@@ -166,7 +165,7 @@ labs: [sip-flow]             # optional: the tools of other posts it uses; linke
 
 - `category` groups the post at `/category/<key>` and in the share card; a post without one is only in the lists.
   The home of the blog lists the categories that have posts.
-- A series is a post of its own (the index) that the parts name in `series:`; `/series` lists them, and each part
+- A series is a post of its own (the index) that the parts name in `series:`; each part
   links to the one before and the one after. In production a draft part is left out of the index and of those links,
   and the parts of a draft index read as plain posts.
 - The page ends with up to three related posts: first those with the most tags in common, then the same category,
@@ -207,11 +206,10 @@ can answer and the material to collect. Move an outline to `content/posts/` only
 
 ## Pages
 
-`content/pages/about/about.md`, `services/services.md` and `privacy/privacy.md`, with their `.pt.md`. The front
+`content/pages/about/about.md` and `privacy/privacy.md`, with their `.pt.md`. The front
 matter holds the short texts the template shows (`title`, `lead`; About also `short`, the line in the blog's side
 column, and `open_to`); the Markdown below it is the body, one `##` heading per block. In their text, `(/contact)`
-links to the portfolio and `(blog:/posts)` to the blog, right in both languages. Services ends with the contact form;
-the template adds it.
+links to the portfolio and `(blog:/posts)` to the blog, right in both languages.
 
 ## Interface text
 

@@ -73,13 +73,12 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 | `front` | portfolio home | intro across; then projects (7fr) and the side column (3fr: latest posts) from lg; the side column sticks when the screen is at least 820px tall; without posts the projects take the whole width |
 | `catalog` | /projects | search and category filters; one section per category, its cards and rows in one grid |
 | `project` | /projects/<slug> | head at the measure; the cover up to the frame; text + a side column (tags, related tools and posts) from lg |
-| `doc` | about, services, privacy | one column, the width of the frame, each h2 above its text; on About the photo sits beside the name, lead and place |
+| `doc` | about, privacy | one column, the width of the frame, each h2 above its text; on About the photo sits beside the name, lead and place |
 | `home` | blog home, posts (a post's tool sits under its header, at the measure) | the text at the measure + a side column on the right, from lg (below it, the bar under the header holds the table of contents) |
 | `page` | the blog's lists, the newsletter, errors (the default) | one column, the width of the frame |
 
-- Menus: the portfolio shows Home, Projects, Blog, About, Contact; the blog shows Home, Posts, Series, Tags,
-  Archive (the `/timeline` page) and a link to the Portfolio. Services and Privacy are in the footer, and Services
-  from the home's "open to work" line. RSS, language and theme close each header.
+- Menus: the portfolio shows Home, Projects, Blog, About, Contact; the blog shows Home, Posts, Tags,
+  Archive (the `/timeline` page) and a link to the Portfolio. Privacy is in the footer. RSS, language and theme close each header.
 - Header below 800px (the widest nav, the blog in Portuguese, needs it): wordmark and a menu button; the links, then
   RSS / language / theme, open below (Esc or a tap outside closes). Without JavaScript everything stays visible.
 
@@ -101,7 +100,7 @@ Fonts are self-hosted (Fontsource, latin subset, OFL): no request leaves the dom
 | **Ladder diagram** | the blog's `ladder` fence: an inline SVG on `--code-bg`, lifelines dashed, arrows in `--fg`, notes and media bands across all participants, 1xx labels muted, 2xx green, 4xx–6xx red, a lost message ends in a red ✕. It scrolls inside its box on narrow screens, and an `sr-only` list repeats the steps for screen readers |
 | **Image caption** | an image alone in a paragraph with a title is a `<figure class="image">`; the title is the `<figcaption>` (mono, `--faint`) |
 | **Gallery** | thumbnails at a fixed height (12rem, 9rem on phones) in their own proportions |
-| **Forms** | underlined fields, mono labels, ember focus ring, amber error under the field that says how to fix it, "Sending…" state, honeypot; once sent, the message takes the focus. The contact form is on /contact and at the end of /services |
+| **Forms** | underlined fields, mono labels, ember focus ring, amber error under the field that says how to fix it, "Sending…" state, honeypot; once sent, the message takes the focus. The contact form is on /contact |
 | **Tags** | mono, `#tag`. Blog tags open the Tags page; project tags open the Projects search |
 | **Icons** | Lucide, stroke 1.75, in icon buttons (theme, language, menu, close), the search field, the back link, and before the label of a link that leaves the page: project links, the contact links of the home, About and Contact, the footer's Elsewhere column; icon-only controls carry `aria-label` and `title` |
 | **Status dot** | the "open to work" line (home, About) and the code on error pages pulse twice with the LED's ring |

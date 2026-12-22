@@ -35,12 +35,12 @@ Os prints do blog usam os posts de exemplo de `tests/sample/`.
 | --- | --- |
 | `/` | o trabalho primeiro: projetos em destaque (card para quem tem capa, linha para os outros), os posts mais recentes ao lado (com `BLOG=true`) |
 | `/projects`, `/projects/<slug>` | o catálogo, com busca e filtros por categoria; cada projeto tem capa, galeria e lightbox |
-| `/about`, `/services`, `/contact`, `/privacy` | quem sou, o que faço como freelancer (com o formulário de contato), contato, privacidade |
+| `/about`, `/contact`, `/privacy` | quem sou, contato, privacidade |
 
 | Blog | |
 | --- | --- |
 | `/`, `/posts` | os posts mais recentes; todos os posts, com filtro por mês |
-| `/category/<chave>`, `/series`, `/tags`, `/timeline` | por categoria, por série, por tag, e o arquivo por ano |
+| `/category/<chave>`, `/tags`, `/timeline` | por categoria, por tag, e o arquivo por ano |
 | `/posts/<slug>` | um post: sumário, código com botão de copiar, diagramas de ladder SIP, posts relacionados, curtidas; a série `labs` são onze posts, cada um com uma ferramenta de VoIP ou redes que roda no navegador (nada do que se digita vai para o servidor) |
 | `/subscribe`, `/rss.xml`, `/atom.xml` | newsletter e feeds |
 

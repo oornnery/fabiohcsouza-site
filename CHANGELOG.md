@@ -16,7 +16,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
   `js/labs/` and its logic tests in `tests/js/` (run by `node --test` through `tests/test_labs.py`). The portfolio's
   `/labs` and `/labs/<slug>`, where the tools first lived, redirect to those posts once they are published (404
   before).
-- Portfolio: `/services` (a Markdown page with the contact form at its end) and a rewritten `/about`.
+- Portfolio: a rewritten `/about`.
 - Projects: a catalog at `/projects` with search and category filters; cards for projects with a cover, rows for
   the rest; project pages with cover, gallery and a keyboard-navigable lightbox (`js/lightbox.js`). New front matter:
   `category`, `state`, `featured`, `priority`, `cover`, `cover_alt`, `gallery`, `labs`, `aliases`, and the
