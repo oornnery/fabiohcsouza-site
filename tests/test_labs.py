@@ -49,7 +49,7 @@ def test_a_page_only_carries_the_strings_of_its_own_scripts():
 
 def test_old_labs_addresses_lead_to_the_posts(portfolio):
     r = portfolio.get("/pt/labs", follow_redirects=False)
-    assert r.status_code == 301 and r.headers["location"] == f"{B_ORIGIN}/pt/posts/browser-tools"
+    assert r.status_code == 301 and r.headers["location"] == f"{B_ORIGIN}/pt/posts/sip-voip-network-tools"
     r = portfolio.get("/labs/sip-flow", follow_redirects=False)
     assert r.status_code == 301 and r.headers["location"] == f"{B_ORIGIN}/posts/{POSTS['sip-flow'].slug}"
     assert portfolio.get("/labs/nope").status_code == 404
@@ -62,7 +62,7 @@ def test_draft_tool_posts_stay_out_of_sight_in_production(settings):
     app = create_app(settings.model_copy(update={"environment": "production"}))
     blog, portfolio = (TestClient(app, base_url=o.replace("http", "https")) for o in (B_ORIGIN, P_ORIGIN))
     slug = POSTS["sip-flow"].slug
-    assert blog.get(f"/posts/{slug}").status_code == 404 and blog.get("/posts/browser-tools").status_code == 404
+    assert blog.get(f"/posts/{slug}").status_code == 404 and blog.get("/posts/sip-voip-network-tools").status_code == 404
     for path in ("/posts", "/category/voice", "/rss.xml", "/atom.xml", "/sitemap.xml"):
         assert f"/posts/{slug}" not in blog.get(path).text, path
     assert portfolio.get("/labs", follow_redirects=False).status_code == 404

@@ -1,5 +1,5 @@
 ---
-title: Browser tools for SIP, VoIP and networks
+title: SIP, VoIP and network tools
 summary: SIP, VoIP and network tools that run in the browser.
 created: 2026-12-21
 status: draft
