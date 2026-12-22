@@ -4,7 +4,7 @@ summary: sipsak, sipexer, baresip, pjsua, simple-phone and sipx, and what I use 
 cover: assets/cover.png
 cover_alt: "Examples of command-line clients for probing SIP and placing test calls."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, CLI, Python]
 part: 6

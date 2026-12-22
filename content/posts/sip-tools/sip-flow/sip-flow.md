@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "A text ladder of a call through a proxy: INVITE, 100, 180, 200, ACK, RTP and BYE."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, sngrep]
 part: 8

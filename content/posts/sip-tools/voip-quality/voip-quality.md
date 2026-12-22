@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "A Python function that converts R to MOS; R 93.2 gives 4.41."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [VoIP, MOS]
 part: 25

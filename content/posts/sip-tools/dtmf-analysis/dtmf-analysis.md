@@ -4,7 +4,7 @@ summary: Check whether a digit travelled as an RTP event, SIP INFO or audio.
 cover: assets/cover.png
 cover_alt: Wireshark showing six RTP packets for DTMF digit 5.
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, RTP, DTMF]
 part: 23

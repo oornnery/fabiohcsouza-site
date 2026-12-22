@@ -4,7 +4,7 @@ summary: Turns a number as dialed in Brazil into E.164.
 cover: assets/cover.png
 cover_alt: "A Brazilian mobile number written in national format and E.164."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [VoIP, E164]
 part: 16

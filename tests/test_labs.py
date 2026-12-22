@@ -53,13 +53,17 @@ def test_old_labs_addresses_lead_to_the_posts(portfolio):
     r = portfolio.get("/labs/sip-flow", follow_redirects=False)
     assert r.status_code == 301 and r.headers["location"] == f"{B_ORIGIN}/posts/{POSTS['sip-flow'].slug}"
     assert portfolio.get("/labs/nope").status_code == 404
-    assert "/posts/sip-flow" in portfolio.get("/projects/sonare").text  # its `labs:` list, a draft shown in development
+    assert "/posts/sip-flow" in portfolio.get("/projects/sonare").text  # its `labs:` list
     for path in ("/", "/sitemap.xml"):  # no Labs pages on the portfolio any more
         assert f"{P_ORIGIN}/labs" not in portfolio.get(path).text and 'href="/labs' not in portfolio.get(path).text
 
 
-def test_draft_tool_posts_stay_out_of_sight_in_production(settings):
-    app = create_app(settings.model_copy(update={"environment": "production"}))
+def test_draft_tool_posts_stay_out_of_sight_in_production(settings, tmp_path):
+    root = tmp_path / "content"  # the site's content with the series as drafts
+    shutil.copytree(settings.content_dir, root)
+    for f in (root / "posts" / "sip-tools").rglob("*.md"):
+        f.write_text(f.read_text("utf-8").replace("\nstatus: published\n", "\nstatus: draft\n", 1), "utf-8")
+    app = create_app(settings.model_copy(update={"environment": "production", "content_dir": root}))
     blog, portfolio = (TestClient(app, base_url=o.replace("http", "https")) for o in (B_ORIGIN, P_ORIGIN))
     slug = POSTS["sip-flow"].slug
     assert blog.get(f"/posts/{slug}").status_code == 404 and blog.get("/posts/sip-tools").status_code == 404

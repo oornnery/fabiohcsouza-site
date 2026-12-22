@@ -4,7 +4,7 @@ summary: From, P-Asserted-Identity, Remote-Party-ID, Privacy and Diversion, and 
 cover: assets/cover.png
 cover_alt: "Example From, asserted identity and privacy headers."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, Caller ID]
 part: 18

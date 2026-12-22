@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "A SIP URI split into scheme, user, host, port, parameter and header."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP]
 part: 4

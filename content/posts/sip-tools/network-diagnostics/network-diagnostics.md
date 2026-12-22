@@ -4,7 +4,7 @@ summary: DNS, route, sockets, port, TLS, NAT, MTU and DSCP before debugging sign
 cover: assets/cover.png
 cover_alt: Wireshark showing a DNS SRV query and an answer for the SIP server in the lab.
 created: 2026-12-22
-status: draft
+status: published
 category: networks
 tags: [SIP, DNS, TCPdump, Routing, NAT, TLS]
 part: 1

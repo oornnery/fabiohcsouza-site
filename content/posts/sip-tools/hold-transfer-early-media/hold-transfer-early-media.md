@@ -4,7 +4,7 @@ summary: How each one shows up in the signaling and where it usually fails.
 cover: assets/cover.png
 cover_alt: "Three signaling examples: early media, hold and transfer."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, SDP, REFER]
 part: 21

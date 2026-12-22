@@ -4,7 +4,7 @@ summary: The fields of the receiver report and of RTCP-XR that become the qualit
 cover: assets/cover.png
 cover_alt: "An RTCP receiver report interpreted as loss and jitter for one direction."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [RTP, RTCP, MOS]
 part: 24

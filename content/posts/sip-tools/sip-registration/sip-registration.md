@@ -4,7 +4,7 @@ summary: What I read in the REGISTER, the 401 and the 200 OK when an extension o
 cover: assets/cover.png
 cover_alt: "A REGISTER challenge, success response and a 300-second contact lifetime."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, REGISTER, NAT]
 part: 12

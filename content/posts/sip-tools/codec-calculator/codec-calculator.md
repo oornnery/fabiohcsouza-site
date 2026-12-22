@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "A Python dictionary with the kbit/s of G.711, G.722 and G.729 at 20 ms, at IP level and with layer 2."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [VoIP, RTP, codecs]
 part: 26

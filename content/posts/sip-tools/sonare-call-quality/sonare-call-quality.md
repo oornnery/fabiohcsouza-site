@@ -4,7 +4,7 @@ summary: Make a test call and compare Sonare's SIP ladder, RTP report and diagno
 cover: assets/cover.png
 cover_alt: Sonare call history with RTP quality metrics and the SIP ladder open.
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, RTP, MOS, Sonare]
 project: sonare

@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "Ten SIP response codes, from 100 Trying to 503 Service Unavailable."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP]
 part: 11

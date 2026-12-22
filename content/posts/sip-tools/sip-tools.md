@@ -3,7 +3,7 @@ title: SIP tools
 summary: Tools and guides for troubleshooting SIP, VoIP and networks.
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 tags: [SIP, VoIP, IPv4, IPv6]
 ---
 

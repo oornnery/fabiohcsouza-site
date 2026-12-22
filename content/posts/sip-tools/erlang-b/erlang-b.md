@@ -4,7 +4,7 @@ summary: Offered load, blocking probability and trunks for a target blocking.
 cover: assets/cover.png
 cover_alt: "Ten Erlangs offered to 18 channels, with about 0.71 percent blocking."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [VoIP, Erlang]
 part: 28

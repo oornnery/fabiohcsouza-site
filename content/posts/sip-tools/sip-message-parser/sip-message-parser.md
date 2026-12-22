@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "A SIP INVITE with its Via, From, To, Call-ID, CSeq and Contact headers."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP]
 part: 9

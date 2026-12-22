@@ -4,7 +4,7 @@ summary: How the offer and the answer pick the codec, when the PBX transcodes an
 cover: assets/cover.png
 cover_alt: "An SDP offer with two codecs and an answer that keeps PCMA."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SDP, Codecs, Fax]
 part: 20

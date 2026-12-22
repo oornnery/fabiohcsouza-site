@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "192.0.2.130/26 split into network, netmask, wildcard, broadcast and host range."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: networks
 tags: [IPv4, IPv6]
 part: 2

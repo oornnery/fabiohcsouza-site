@@ -4,7 +4,7 @@ summary: The commands that turn on the SIP trace in each server, and Homer for w
 cover: assets/cover.png
 cover_alt: "A short Asterisk trace session correlated by Call-ID."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, Asterisk, FreeSWITCH, Kamailio]
 part: 10

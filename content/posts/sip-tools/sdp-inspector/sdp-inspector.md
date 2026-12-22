@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "An SDP offer with one audio stream: PCMU, PCMA and telephone-event."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, SDP]
 part: 19

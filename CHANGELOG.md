@@ -11,7 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Earlier versio
   title; the eleven tool posts have one, a code block drawn in the site's dark theme.
 - Blog: eleven browser tools (SIP URI parser, SIP message parser, SIP flow, SIP response codes, SDP inspector, codec
   calculator, VoIP bandwidth, VoIP quality, SIPp scenarios, subnet calculator, IP converter), each shown at the top of
-  a post that names it with `tool:`; the posts are the parts of the series `labs`, all drafts for now. The tools run
+  a post that names it with `tool:`; the posts are the parts of the series `sip-tools`, all published. The tools run
   in the browser and send nothing to the server. Each has its form in `app/templates/labs/tools/`, its script in
   `js/labs/` and its logic tests in `tests/js/` (run by `node --test` through `tests/test_labs.py`). The portfolio's
   `/labs` and `/labs/<slug>`, where the tools first lived, redirect to those posts once they are published (404

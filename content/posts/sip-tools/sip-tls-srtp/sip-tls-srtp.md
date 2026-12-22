@@ -4,7 +4,7 @@ summary: What I check in the certificate and the SDP when an encrypted call does
 cover: assets/cover.png
 cover_alt: "Signaling protected by TLS and media protected separately by SRTP."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, TLS, SRTP, SDP]
 part: 15

@@ -4,7 +4,7 @@ summary: Follow a SIP call, filter it by Call-ID and compare RTP in both directi
 cover: assets/cover.png
 cover_alt: sngrep showing the expanded SIP dialog and the INVITE with SDP.
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, RTP, sngrep, Wireshark]
 part: 7

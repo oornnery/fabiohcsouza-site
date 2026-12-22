@@ -4,7 +4,7 @@ summary: Computes HA1, HA2 and the response of SIP digest authentication.
 cover: assets/cover.png
 cover_alt: "A SIP registration challenge and a subsequent request with Authorization."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, authentication]
 part: 13

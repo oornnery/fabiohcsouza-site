@@ -4,7 +4,7 @@ summary: Where I look when the call connects and audio flows in one direction on
 cover: assets/cover.png
 cover_alt: "The SDP advertises a private address while the capture sees a translated RTP endpoint."
 created: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, RTP, NAT, SDP]
 part: 22

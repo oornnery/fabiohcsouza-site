@@ -5,7 +5,7 @@ cover: assets/cover.png
 cover_alt: "Two sipp commands: one answers on port 5070, the other places one call to 1002."
 created: 2026-12-21
 updated: 2026-12-22
-status: draft
+status: published
 category: voice
 tags: [SIP, SIPp]
 part: 29
