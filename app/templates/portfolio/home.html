@@ -16,9 +16,10 @@
         <a href="mailto:{{ me.email }}">{{ ui.icon(p, "mail") }}{{ me.email }}</a>
         <a href="{{ me.socials.github }}" rel="me">{{ ui.icon(p, "github") }}GitHub</a>
         <a href="{{ me.socials.linkedin }}" rel="me">{{ ui.icon(p, "linkedin") }}LinkedIn</a>
+        <a href="{{ me.socials.whatsapp }}">{{ ui.icon(p, "whatsapp") }}WhatsApp</a>
         <a href="{{ p.url('/contact') }}">{{ ui.icon(p, "send") }}{{ _("Contact") }}</a>
       </p>
-      <p class="open-to"><span class="dot" aria-hidden="true"></span><span>{{ _("I take freelance work:") }} <a href="{{ p.url('/services') }}">{{ _("what I can do for you") }}</a>.</span></p>
+      <p class="open-to"><span class="dot" aria-hidden="true"></span><span>{{ _("Need help with something? See") }} <a href="{{ p.url('/services') }}">{{ _("what I can do for you") }}</a>.</span></p>
     </header>
 
     <section class="work prose{{ ' solo' if not posts }}" aria-labelledby="projects">

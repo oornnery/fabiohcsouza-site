@@ -2,7 +2,7 @@
 title: Oi, eu sou o Fabio
 lead: "Sou engenheiro de voz e desenvolvedor de software, e trabalho com telecom desde 2018."
 short: "Sou o Fabio, engenheiro de voz em São Paulo. Trabalho com SIP entre operadoras e escrevo bibliotecas e ferramentas em Python para isso."
-open_to: "Pego trabalhos como freelancer em VoIP, PABX, redes e software. Veja [o que eu faço](/services) ou [me mande uma mensagem](/contact)."
+open_to: "Precisando de ajuda com algo? Veja [o que posso fazer por você](/services)."
 ---
 
 ## Onde eu trabalho

@@ -2,7 +2,7 @@
 title: Hey, I'm Fabio
 lead: "I'm a voice engineer and software developer, in telecom since 2018."
 short: "I'm Fabio, a voice engineer in São Paulo. I work on SIP between carriers and write Python libraries and tools for it."
-open_to: "I take freelance work on VoIP, PBXs, networks and software. See [what I do](/services) or [send me a message](/contact)."
+open_to: "Need help with something? See [what I can do for you](/services)."
 ---
 
 ## Where I work

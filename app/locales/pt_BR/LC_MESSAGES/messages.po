@@ -5,7 +5,7 @@ msgstr "Início"
 
 #: app/api/routes/blog.py:79 app/templates/blog/post.html:21
 #: app/templates/blog/posts.html:2 app/templates/blog/posts.html:6
-#: app/templates/portfolio/home.html:42 app/templates/portfolio/home.html:43
+#: app/templates/portfolio/home.html:43 app/templates/portfolio/home.html:44
 #: app/templates/portfolio/project.html:59 app/utils/schema.py:193
 msgid "Posts"
 msgstr "Posts"
@@ -35,7 +35,7 @@ msgstr "Portfólio"
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: app/api/routes/portfolio.py:51 app/templates/portfolio/home.html:25
+#: app/api/routes/portfolio.py:51 app/templates/portfolio/home.html:26
 #: app/templates/portfolio/project.html:13
 #: app/templates/portfolio/projects.html:5
 #: app/templates/portfolio/projects.html:15 app/utils/schema.py:142
@@ -62,7 +62,7 @@ msgstr "Privacidade"
 
 #: app/api/routes/portfolio.py:59 app/static/assets/js/labs/sip-flow.js:528
 #: app/templates/portfolio/contact.html:2
-#: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:19
+#: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:20
 #: app/utils/schema.py:93 app/utils/schema.py:94
 msgid "Contact"
 msgstr "Contato"
@@ -75,35 +75,35 @@ msgstr "Projeto"
 msgid "Post"
 msgstr "Post"
 
-#: app/content/posts.py:32
+#: app/content/posts.py:33
 msgid "Voice & SIP"
 msgstr "Voz e SIP"
 
-#: app/content/posts.py:33
+#: app/content/posts.py:34
 msgid "Networks"
 msgstr "Redes"
 
-#: app/content/posts.py:34
+#: app/content/posts.py:35
 msgid "Automation"
 msgstr "Automação"
 
-#: app/content/posts.py:35
+#: app/content/posts.py:36
 msgid "Observability"
 msgstr "Observabilidade"
 
-#: app/content/posts.py:36
+#: app/content/posts.py:37
 msgid "Security"
 msgstr "Segurança"
 
-#: app/content/posts.py:37
+#: app/content/posts.py:38
 msgid "Web & Systems"
 msgstr "Web e sistemas"
 
-#: app/content/posts.py:38
+#: app/content/posts.py:39
 msgid "Artificial Intelligence"
 msgstr "Inteligência artificial"
 
-#: app/content/posts.py:39
+#: app/content/posts.py:40
 msgid "TIL"
 msgstr "TIL"
 
@@ -2092,7 +2092,7 @@ msgid "More →"
 msgstr "Mais →"
 
 #: app/templates/blog/home.html:24 app/templates/blog/newsletter.html:6
-#: app/templates/blog/newsletter.html:11 app/templates/blog/post.html:88
+#: app/templates/blog/newsletter.html:11 app/templates/blog/post.html:91
 msgid "Get new posts by e-mail."
 msgstr "Receba novos posts por e-mail."
 
@@ -2163,48 +2163,48 @@ msgstr "Este post só existe em português por enquanto."
 msgid "This post is only available in English for now."
 msgstr "Este post ainda está só em inglês."
 
-#: app/templates/blog/post.html:56 app/templates/blog/post.html:57
-#: app/templates/blog/post.html:110 app/templates/blog/post.html:111
+#: app/templates/blog/post.html:59 app/templates/blog/post.html:60
+#: app/templates/blog/post.html:113 app/templates/blog/post.html:114
 msgid "On this page"
 msgstr "Nesta página"
 
-#: app/templates/blog/post.html:65
+#: app/templates/blog/post.html:68
 msgid "This tool runs in your browser and needs JavaScript."
 msgstr "Esta ferramenta roda no seu navegador e precisa de JavaScript."
 
-#: app/templates/blog/post.html:67
+#: app/templates/blog/post.html:70
 msgid "Runs in your browser. Nothing you type here is sent to the server."
 msgstr "Roda no seu navegador. Nada do que você digita aqui é enviado ao servidor."
 
-#: app/templates/blog/post.html:71
+#: app/templates/blog/post.html:74
 msgid "Parts"
 msgstr "Partes"
 
-#: app/templates/blog/post.html:80
+#: app/templates/blog/post.html:83
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: app/templates/blog/post.html:85
+#: app/templates/blog/post.html:88
 msgid "Like this post"
 msgstr "Curtir este post"
 
-#: app/templates/blog/post.html:88
+#: app/templates/blog/post.html:91
 msgid "Subscribe →"
 msgstr "Inscrever-se →"
 
-#: app/templates/blog/post.html:93
+#: app/templates/blog/post.html:96
 msgid "Keep reading"
 msgstr "Continue lendo"
 
-#: app/templates/blog/post.html:101
+#: app/templates/blog/post.html:104
 msgid "More posts"
 msgstr "Mais posts"
 
-#: app/templates/blog/post.html:102
+#: app/templates/blog/post.html:105
 msgid "← previous"
 msgstr "← anterior"
 
-#: app/templates/blog/post.html:103
+#: app/templates/blog/post.html:106
 msgid "next →"
 msgstr "próximo →"
 
@@ -3628,15 +3628,15 @@ msgstr "Ou fale comigo direto:"
 msgid "Freelance work:"
 msgstr "Trabalho como freelancer:"
 
-#: app/templates/portfolio/contact.html:15 app/templates/portfolio/home.html:21
+#: app/templates/portfolio/contact.html:15 app/templates/portfolio/home.html:22
 msgid "what I can do for you"
 msgstr "o que posso fazer por você"
 
-#: app/templates/portfolio/home.html:21
-msgid "I take freelance work:"
-msgstr "Aceito trabalhos como freelancer:"
+#: app/templates/portfolio/home.html:22
+msgid "Need help with something? See"
+msgstr "Precisando de ajuda com algo? Veja"
 
-#: app/templates/portfolio/home.html:38
+#: app/templates/portfolio/home.html:39
 #, python-format
 msgid "All %(n)s projects"
 msgstr "Todos os %(n)s projetos"
