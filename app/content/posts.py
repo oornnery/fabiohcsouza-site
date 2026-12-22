@@ -3,6 +3,7 @@
     <slug>/<slug>.md      in English (the default): front matter + body
     <slug>/<slug>.pt.md   in Portuguese. Next to <slug>.md it holds only title, summary, goal + body; alone, the post
                           is written in Portuguese only and this file has the whole front matter
+    <series>/<slug>/     folder of a series part, with the same files as a standalone post
 
 Front matter: title, summary, goal, created, updated (the last edit), status (`published` goes live; `draft`, the
 default, shows only in development), tags, read, repo,
@@ -87,10 +88,12 @@ class Post:
     read: int
     repo: str | None
     versions: dict[str, Version]
+    folder: Path
     series: Post | None = field(default=None, repr=False, compare=False)  # the series index this post is a part of
     order: int = 0
     image: str | None = None
     cover: Picture | None = None
+    thumbnail: Picture | None = None
     parts: list[Post] = field(default_factory=list)
     source: str = "en"  # the language it was written in
     project: str | None = None
@@ -173,9 +176,12 @@ def _version(front: Front | Translation, body: str, folder: Path) -> Version:
 def load(root: Path, include_drafts: bool = False) -> Posts:
     by_slug: dict[str, Post] = {}
     parent: dict[str, str] = {}  # part slug -> slug of its series
-    folder_ = root / "posts"
-    for folder in sorted(p for p in folder_.iterdir() if p.is_dir()) if folder_.is_dir() else []:
+    posts_dir = root / "posts"
+    folders = [*posts_dir.glob("*"), *posts_dir.glob("*/*")]
+    for folder in sorted(p for p in folders if p.is_dir() and p.name != "assets"):
         slug = folder.name
+        if slug in by_slug:
+            raise ValueError(f"{folder}: duplicate post slug {slug!r}")
         if not SLUG.match(slug):
             raise ValueError(f"{folder}: bad folder name (use a-z, 0-9 and -)")
         en, pt = folder / f"{slug}.md", folder / f"{slug}.pt.md"
@@ -200,14 +206,16 @@ def load(root: Path, include_drafts: bool = False) -> Posts:
         by_slug[slug] = Post(
             slug=slug, created=front.created, updated=max(front.updated or front.created, front.created),
             status=front.status, type=front.type, tags=sorted({tag(t) for t in front.tags} - {"projects"}),
-            read=front.read or max(1, round(versions[source].words / 220)), repo=front.repo, versions=versions,
-            cover=cover if front.cover else None,
+            read=front.read or max(1, round(versions[source].words / 220)), repo=front.repo, versions=versions, folder=folder,
+            cover=cover if front.cover else None, thumbnail=markdown.picture(folder, "posts", "assets/thumbnail.png", {}),
             order=front.part, image=front.image and f"{markdown.media(folder, 'posts')[1]}/{front.image.removeprefix('assets/')}",
             source=source, project=front.project, category=front.category, labs=front.labs, tool=tool,
             tool_css=bool(tool) and (ASSETS / "css" / "labs" / f"{tool}.css").is_file(),
         )
         if front.series:
             parent[slug] = front.series
+        elif folder.parent != posts_dir:
+            parent[slug] = folder.parent.name
     for slug, series in parent.items():
         if series not in by_slug:
             raise ValueError(f"posts/{slug}: series {series!r} is not a post")

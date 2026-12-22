@@ -155,11 +155,16 @@ MEDIA = ("pages", "posts", "projects")
 
 @router.get("/media/{kind}/{slug}/{name}")
 def media(kind: str, slug: str, name: str, settings: SettingsDep, c: ContentDep):
-    """An image of a page, post or project: content/<kind>/<slug>/assets/<name>. Images only, nothing outside that
+    """An image from a page, post or project's assets folder. Images only, nothing outside that
     folder, and nothing of a draft post in production."""
-    if kind not in MEDIA or not (NAME.match(slug) and NAME.match(name)) or (kind == "posts" and slug not in c.blog.by_slug):
+    if kind not in MEDIA or not (NAME.match(slug) and NAME.match(name)):
         raise HTTPException(404)
-    folder = (settings.content_dir / kind / slug / "assets").resolve()
+    item = settings.content_dir / kind / slug
+    if kind == "posts":
+        if (post := c.blog.by_slug.get(slug)) is None:
+            raise HTTPException(404)
+        item = post.folder
+    folder = (item / "assets").resolve()
     file = (folder / name).resolve()
     if not (file.is_relative_to(folder) and file.suffix.lower() in markdown.IMAGES and file.is_file()):
         raise HTTPException(404)

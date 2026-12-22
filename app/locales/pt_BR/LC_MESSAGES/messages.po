@@ -51,7 +51,7 @@ msgstr "Sobre"
 msgid "Privacy"
 msgstr "Privacidade"
 
-#: app/api/routes/portfolio.py:58 app/static/assets/js/labs/sip-flow.js:528
+#: app/api/routes/portfolio.py:58 app/static/assets/js/labs/sip-flow.js:671
 #: app/templates/portfolio/contact.html:2
 #: app/templates/portfolio/contact.html:8 app/templates/portfolio/home.html:21
 #: app/utils/schema.py:93 app/utils/schema.py:94
@@ -66,35 +66,35 @@ msgstr "Projeto"
 msgid "Post"
 msgstr "Post"
 
-#: app/content/posts.py:33
+#: app/content/posts.py:34
 msgid "Voice & SIP"
 msgstr "Voz e SIP"
 
-#: app/content/posts.py:34
+#: app/content/posts.py:35
 msgid "Networks"
 msgstr "Redes"
 
-#: app/content/posts.py:35
+#: app/content/posts.py:36
 msgid "Automation"
 msgstr "Automação"
 
-#: app/content/posts.py:36
+#: app/content/posts.py:37
 msgid "Observability"
 msgstr "Observabilidade"
 
-#: app/content/posts.py:37
+#: app/content/posts.py:38
 msgid "Security"
 msgstr "Segurança"
 
-#: app/content/posts.py:38
+#: app/content/posts.py:39
 msgid "Web & Systems"
 msgstr "Web e sistemas"
 
-#: app/content/posts.py:39
+#: app/content/posts.py:40
 msgid "Artificial Intelligence"
 msgstr "Inteligência artificial"
 
-#: app/content/posts.py:40
+#: app/content/posts.py:41
 msgid "TIL"
 msgstr "TIL"
 
@@ -147,7 +147,7 @@ msgid "Copy code"
 msgstr "Copiar código"
 
 #: app/static/assets/js/code.js:25 app/static/assets/js/code.js:27
-#: app/static/assets/js/labs/sip-flow.js:615
+#: app/static/assets/js/labs/sip-flow.js:772
 #: app/static/assets/js/labs/sipp-scenarios.js:864
 #: app/templates/ui/share.html:11
 msgid "Copied"
@@ -207,6 +207,155 @@ msgstr "Escolha um tempo de pacote."
 #: app/static/assets/js/labs/voip-bandwidth.js:88
 msgid "The Opus bitrate must be between 6 and 510 kbit/s."
 msgstr "A taxa do Opus deve ficar entre 6 e 510 kbit/s."
+
+#: app/static/assets/js/labs/dialplan-tester.js:94
+msgid "Extension"
+msgstr "Extension"
+
+#: app/static/assets/js/labs/dialplan-tester.js:94
+msgid "Regular expression"
+msgstr "Expressão regular"
+
+#: app/static/assets/js/labs/dialplan-tester.js:103
+msgid "The number is longer than 64 characters."
+msgstr "O número tem mais de 64 caracteres."
+
+#: app/static/assets/js/labs/dialplan-tester.js:110
+msgid "invalid pattern"
+msgstr "padrão inválido"
+
+#: app/static/assets/js/labs/dialplan-tester.js:110
+#: app/static/assets/js/labs/sdp-inspector.js:354
+#: app/static/assets/js/labs/sdp-inspector.js:362
+#: app/static/assets/js/labs/sdp-inspector.js:375
+#: app/static/assets/js/labs/sip-message-parser.js:343
+msgid "yes"
+msgstr "sim"
+
+#: app/static/assets/js/labs/dialplan-tester.js:110
+#: app/static/assets/js/labs/sip-message-parser.js:343
+msgid "no"
+msgstr "não"
+
+#: app/static/assets/js/labs/dialplan-tester.js:111
+msgid "most specific"
+msgstr "mais específico"
+
+#: app/static/assets/js/labs/digest-calculator.js:122
+msgid "This tool computes MD5, MD5-sess and SHA-256 only."
+msgstr "Esta ferramenta só calcula MD5, MD5-sess e SHA-256."
+
+#: app/static/assets/js/labs/digest-calculator.js:123
+msgid "This tool computes qop=auth or no qop, not auth-int."
+msgstr "Esta ferramenta calcula qop=auth ou sem qop, não auth-int."
+
+#: app/static/assets/js/labs/digest-calculator.js:124
+msgid "Fill in the username, method, digest URI and nonce."
+msgstr "Preencha username, método, digest URI e nonce."
+
+#: app/static/assets/js/labs/digest-calculator.js:125
+msgid "qop=auth needs nc and cnonce; MD5-sess needs cnonce."
+msgstr "qop=auth precisa de nc e cnonce; MD5-sess precisa de cnonce."
+
+#: app/static/assets/js/labs/dtmf-events.js:70
+msgid "Enter a duration and a clock rate of 1 Hz or more, with no negative values."
+msgstr "Informe uma duração e um clock rate de 1 Hz ou mais, sem valores negativos."
+
+#: app/static/assets/js/labs/dtmf-events.js:71
+msgid "The volume must be a whole number between 0 and 63."
+msgstr "O volume precisa ser um número inteiro de 0 a 63."
+
+#: app/static/assets/js/labs/e164-normalizer.js:9
+msgid "Too long: E.164 has at most 15 digits."
+msgstr "Longo demais: o E.164 tem no máximo 15 dígitos."
+
+#: app/static/assets/js/labs/e164-normalizer.js:24
+msgid "00 removed. A carrier code dialed after 00 is not detected: remove it by hand."
+msgstr "00 removido. Um código de operadora discado depois do 00 não é detectado: tire à mão."
+
+#: app/static/assets/js/labs/e164-normalizer.js:28
+msgid "The number starts with 55 and has the length of a number with the country code, so 55 was read as one."
+msgstr "O número começa com 55 e tem o tamanho de um número com código do país, então o 55 foi lido como o código."
+
+#: app/static/assets/js/labs/e164-normalizer.js:35
+msgid "Too short to be an international number."
+msgstr "Curto demais para um número internacional."
+
+#: app/static/assets/js/labs/e164-normalizer.js:37
+msgid "No country code starts with 0."
+msgstr "Nenhum código de país começa com 0."
+
+#: app/static/assets/js/labs/e164-normalizer.js:48
+msgid "Non-geographic number: kept in the national form."
+msgstr "Número não geográfico: fica na forma nacional."
+
+#: app/static/assets/js/labs/e164-normalizer.js:72
+msgid "Too short for a Brazilian number."
+msgstr "Curto demais para um número brasileiro."
+
+#: app/static/assets/js/labs/e164-normalizer.js:74
+msgid "Too long for a Brazilian number."
+msgstr "Longo demais para um número brasileiro."
+
+#: app/static/assets/js/labs/e164-normalizer.js:75
+msgid "The area code is missing."
+msgstr "Falta o DDD."
+
+#: app/static/assets/js/labs/e164-normalizer.js:76
+msgid "Brazilian area codes have no zero."
+msgstr "DDD não tem zero."
+
+#: app/static/assets/js/labs/e164-normalizer.js:78
+msgid "It is neither a mobile (9 digits, starting with 9) nor a landline (8 digits, starting with 2 to 5)."
+msgstr "Não é celular (9 dígitos, começando com 9) nem fixo (8 dígitos, começando com 2 a 5)."
+
+#: app/static/assets/js/labs/e164-normalizer.js:95
+msgid "Enter digits and punctuation only, up to 40 characters."
+msgstr "Informe só dígitos e pontuação, até 40 caracteres."
+
+#: app/static/assets/js/labs/e164-normalizer.js:96
+msgid "The country code has 1 to 3 digits."
+msgstr "O código do país tem de 1 a 3 dígitos."
+
+#: app/static/assets/js/labs/e164-normalizer.js:97
+msgid "The area code has 2 digits and no zero."
+msgstr "O DDD tem 2 dígitos e nenhum zero."
+
+#: app/static/assets/js/labs/e164-normalizer.js:99
+msgid "mobile"
+msgstr "celular"
+
+#: app/static/assets/js/labs/e164-normalizer.js:99
+msgid "landline"
+msgstr "fixo"
+
+#: app/static/assets/js/labs/e164-normalizer.js:99
+msgid "non-geographic"
+msgstr "não geográfico"
+
+#: app/static/assets/js/labs/e164-normalizer.js:99
+msgid "another country"
+msgstr "outro país"
+
+#: app/static/assets/js/labs/erlang-b.js:58
+msgid "The offered load must be between 0 and 100000 erlangs."
+msgstr "A carga oferecida deve ficar entre 0 e 100000 erlangs."
+
+#: app/static/assets/js/labs/erlang-b.js:59
+msgid "The calls per hour must be between 0 and 10000000."
+msgstr "As chamadas por hora devem ficar entre 0 e 10000000."
+
+#: app/static/assets/js/labs/erlang-b.js:60
+msgid "The average call duration must be between 0 and 86400 s."
+msgstr "A duração média da chamada deve ficar entre 0 e 86400 s."
+
+#: app/static/assets/js/labs/erlang-b.js:61
+msgid "The trunks must be a whole number between 0 and 200000."
+msgstr "Os troncos precisam ser um número inteiro de 0 a 200000."
+
+#: app/static/assets/js/labs/erlang-b.js:62
+msgid "The target blocking must be between 0.001 and 99 %."
+msgstr "O bloqueio alvo deve ficar entre 0,001 e 99 %."
 
 #: app/static/assets/js/labs/ip-converter.js:146
 msgid "I could not read that as an IP address. Try 192.0.2.130, 3221226114, 0xC0000282 or 2001:db8::1."
@@ -529,7 +678,7 @@ msgid "Both crypto (SDES) and fingerprint (DTLS-SRTP) in the same media: pick on
 msgstr "crypto (SDES) e fingerprint (DTLS-SRTP) na mesma mídia: escolha uma troca de chaves"
 
 #: app/static/assets/js/labs/sdp-inspector.js:327
-#: app/static/assets/js/labs/sip-flow.js:511
+#: app/static/assets/js/labs/sip-flow.js:654
 #: app/static/assets/js/labs/sip-message-parser.js:342
 #: app/static/assets/js/labs/sip-uri-parser.js:292
 msgid "Note"
@@ -609,9 +758,9 @@ msgid "Where"
 msgstr "Onde"
 
 #: app/static/assets/js/labs/sdp-inspector.js:344
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
-#: app/static/assets/js/labs/sip-flow.js:520
+#: app/static/assets/js/labs/sip-flow.js:635
+#: app/static/assets/js/labs/sip-flow.js:663
 #: app/static/assets/js/labs/sip-message-parser.js:355
 #: app/static/assets/js/labs/sip-uri-parser.js:300
 #: app/templates/ui/contact.html:8
@@ -645,10 +794,6 @@ msgid "Origin (o=)"
 msgstr "Origem (o=)"
 
 #: app/static/assets/js/labs/sdp-inspector.js:351
-msgid "Username"
-msgstr "Usuário"
-
-#: app/static/assets/js/labs/sdp-inspector.js:351
 msgid "Session id"
 msgstr "Id da sessão"
 
@@ -659,6 +804,11 @@ msgstr "Versão da sessão"
 #: app/static/assets/js/labs/sdp-inspector.js:351
 msgid "Origin address"
 msgstr "Endereço de origem"
+
+#: app/static/assets/js/labs/sdp-inspector.js:351
+#: app/templates/labs/tools/digest-calculator.html:5
+msgid "Username"
+msgstr "Usuário"
 
 #: app/static/assets/js/labs/sdp-inspector.js:352
 msgid "Connection (c=)"
@@ -678,13 +828,6 @@ msgstr "Direção"
 msgid "Bandwidth"
 msgstr "Banda"
 
-#: app/static/assets/js/labs/sdp-inspector.js:354
-#: app/static/assets/js/labs/sdp-inspector.js:362
-#: app/static/assets/js/labs/sdp-inspector.js:375
-#: app/static/assets/js/labs/sip-message-parser.js:343
-msgid "yes"
-msgstr "sim"
-
 #: app/static/assets/js/labs/sdp-inspector.js:356
 msgid "Session attributes"
 msgstr "Atributos da sessão"
@@ -695,6 +838,7 @@ msgstr "Atributos da sessão"
 #: app/static/assets/js/labs/sip-uri-parser.js:315
 #: app/static/assets/js/labs/sip-uri-parser.js:317
 #: app/static/assets/js/labs/sip-uri-parser.js:326
+#: app/templates/labs/tools/sip-timers.html:19
 #: app/templates/labs/tools/voip-quality.html:60
 msgid "Value"
 msgstr "Valor"
@@ -771,15 +915,12 @@ msgid "Component"
 msgstr "Componente"
 
 #: app/static/assets/js/labs/sdp-inspector.js:378
-msgid "Priority"
-msgstr "Prioridade"
-
-#: app/static/assets/js/labs/sdp-inspector.js:378
 msgid "Related"
 msgstr "Relacionado"
 
 #: app/static/assets/js/labs/sdp-inspector.js:378
 #: app/static/assets/js/labs/sip-uri-parser.js:308
+#: app/templates/labs/tools/sip-timers.html:8
 #: app/templates/labs/tools/sipp-scenarios.html:20
 msgid "Transport"
 msgstr "Transporte"
@@ -794,10 +935,16 @@ msgstr "Endereço"
 
 #: app/static/assets/js/labs/sdp-inspector.js:378
 #: app/static/assets/js/labs/sip-uri-parser.js:314
+#: app/templates/labs/tools/e164-normalizer.html:17
 #: app/templates/labs/tools/subnet-calculator.html:32
 #: app/templates/labs/tools/subnet-calculator.html:47
 msgid "Type"
 msgstr "Tipo"
+
+#: app/static/assets/js/labs/sdp-inspector.js:378
+#: app/templates/labs/tools/dialplan-tester.html:16
+msgid "Priority"
+msgstr "Prioridade"
 
 #: app/static/assets/js/labs/sdp-inspector.js:382
 msgid "DTLS fingerprint"
@@ -813,6 +960,7 @@ msgstr "Chave"
 
 #: app/static/assets/js/labs/sdp-inspector.js:384
 #: app/static/assets/js/labs/sip-message-parser.js:372
+#: app/templates/labs/tools/digest-calculator.html:32
 msgid "Other"
 msgstr "Outros"
 
@@ -820,255 +968,277 @@ msgstr "Outros"
 msgid "Other attributes"
 msgstr "Outros atributos"
 
-#: app/static/assets/js/labs/sip-flow.js:282
+#: app/static/assets/js/labs/sip-flow.js:344
+#: app/static/assets/js/labs/sip-flow.js:747
+msgid "The capture file is larger than 50 MB. Filter it first, for example with tcpdump or Wireshark."
+msgstr "A captura tem mais de 50 MB. Filtre antes, por exemplo com tcpdump ou Wireshark."
+
+#: app/static/assets/js/labs/sip-flow.js:355
+msgid "This is not a pcap or pcapng capture file."
+msgstr "Este arquivo não é uma captura pcap ou pcapng."
+
+#: app/static/assets/js/labs/sip-flow.js:357
+msgid "The capture file is cut off or damaged: only what could be read is shown."
+msgstr "A captura está cortada ou danificada: aparece só o que deu para ler."
+
+#: app/static/assets/js/labs/sip-flow.js:358
+msgid "No SIP messages found in the capture. SIP over TLS is encrypted and cannot be read."
+msgstr "Nenhuma mensagem SIP na captura. SIP sobre TLS é cifrado e não dá para ler."
+
+#: app/static/assets/js/labs/sip-flow.js:360
+#: app/static/assets/js/labs/sip-flow.js:750
+msgid "Could not read the capture file."
+msgstr "Não foi possível ler a captura."
+
+#: app/static/assets/js/labs/sip-flow.js:425
 msgid "No SIP request in this dialog: only responses were captured."
 msgstr "Não há requisição SIP neste diálogo: só respostas foram capturadas."
 
-#: app/static/assets/js/labs/sip-flow.js:285
+#: app/static/assets/js/labs/sip-flow.js:428
 #, python-brace-format
 msgid "This dialog is a {method} transaction. Final response: {code} {reason}."
 msgstr "Este diálogo é uma transação {method}. Resposta final: {code} {reason}."
 
-#: app/static/assets/js/labs/sip-flow.js:286
+#: app/static/assets/js/labs/sip-flow.js:429
 #, python-brace-format
 msgid "This dialog is a {method} transaction with no final response in the trace."
 msgstr "Este diálogo é uma transação {method} sem resposta final no trace."
 
-#: app/static/assets/js/labs/sip-flow.js:290
+#: app/static/assets/js/labs/sip-flow.js:433
 #, python-brace-format
 msgid "Final response to the INVITE: {code} {reason}."
 msgstr "Resposta final ao INVITE: {code} {reason}."
 
-#: app/static/assets/js/labs/sip-flow.js:292
+#: app/static/assets/js/labs/sip-flow.js:435
 #, python-brace-format
 msgid "The INVITE was challenged with {code} and the trace has no new INVITE with credentials."
 msgstr "O INVITE foi desafiado com {code} e o trace não tem novo INVITE com credenciais."
 
-#: app/static/assets/js/labs/sip-flow.js:294
+#: app/static/assets/js/labs/sip-flow.js:437
 msgid "The INVITE has no final response in the trace."
 msgstr "O INVITE não tem resposta final no trace."
 
-#: app/static/assets/js/labs/sip-flow.js:296
+#: app/static/assets/js/labs/sip-flow.js:439
 #, python-brace-format
 msgid "The INVITE was challenged with {code} and sent again with credentials. That is the normal digest authentication, not a failure."
 msgstr "O INVITE foi desafiado com {code} e reenviado com credenciais. Essa é a autenticação digest normal, não uma falha."
 
-#: app/static/assets/js/labs/sip-flow.js:297
+#: app/static/assets/js/labs/sip-flow.js:440
 #, python-brace-format
 msgid "Post-dial delay: {time} from the first INVITE to the first {code} ({reason})."
 msgstr "Post-dial delay: {time} do primeiro INVITE até o primeiro {code} ({reason})."
 
-#: app/static/assets/js/labs/sip-flow.js:298
+#: app/static/assets/js/labs/sip-flow.js:441
 #, python-brace-format
 msgid "A {code} {reason} came before the answer. The trace has no timestamps to measure the delay."
 msgstr "Um {code} {reason} veio antes do atendimento. O trace não tem timestamps para medir o atraso."
 
-#: app/static/assets/js/labs/sip-flow.js:299
+#: app/static/assets/js/labs/sip-flow.js:442
 msgid "No 180 or 183 before the answer: the caller heard no ringback from the network."
 msgstr "Nenhum 180 ou 183 antes do atendimento: o chamador não ouviu o ringback da rede."
 
-#: app/static/assets/js/labs/sip-flow.js:300
+#: app/static/assets/js/labs/sip-flow.js:443
 #, python-brace-format
 msgid "Answered after {time}: from the first INVITE to the 200 OK."
 msgstr "Atendida após {time}: do primeiro INVITE até o 200 OK."
 
-#: app/static/assets/js/labs/sip-flow.js:302
+#: app/static/assets/js/labs/sip-flow.js:445
 msgid "The ACK followed the 200 OK."
 msgstr "O ACK veio depois do 200 OK."
 
-#: app/static/assets/js/labs/sip-flow.js:303
+#: app/static/assets/js/labs/sip-flow.js:446
 msgid "The 200 OK to the INVITE has no ACK in the trace. If the ACK never reaches the callee, the 200 OK is retransmitted for about 32 seconds and then the call is torn down (RFC 3261, section 13.3.1.4). Check where the ACK goes: Contact or Record-Route unreachable, NAT, or a firewall."
 msgstr "O 200 OK do INVITE não tem ACK no trace. Se o ACK nunca chega ao chamado, o 200 OK é retransmitido por cerca de 32 segundos e então a chamada é derrubada (RFC 3261, seção 13.3.1.4). Veja para onde o ACK vai: Contact ou Record-Route inalcançável, NAT ou firewall."
 
-#: app/static/assets/js/labs/sip-flow.js:304
+#: app/static/assets/js/labs/sip-flow.js:447
 #, python-brace-format
 msgid "The 200 OK was retransmitted {n} times: the other side was still waiting for the ACK."
 msgstr "O 200 OK foi retransmitido {n} vezes: o outro lado ainda esperava o ACK."
 
-#: app/static/assets/js/labs/sip-flow.js:308
+#: app/static/assets/js/labs/sip-flow.js:451
 msgid "the caller"
 msgstr "o chamador"
 
-#: app/static/assets/js/labs/sip-flow.js:308
+#: app/static/assets/js/labs/sip-flow.js:451
 msgid "the callee"
 msgstr "o chamado"
 
-#: app/static/assets/js/labs/sip-flow.js:309
+#: app/static/assets/js/labs/sip-flow.js:452
 #, python-brace-format
 msgid "The call was ended with BYE sent by {who}{role}."
 msgstr "A chamada foi encerrada com BYE enviado por {who}{role}."
 
-#: app/static/assets/js/labs/sip-flow.js:309
+#: app/static/assets/js/labs/sip-flow.js:452
 #, python-brace-format
 msgid "The call was cancelled with CANCEL sent by {who}{role} before it was answered."
 msgstr "A chamada foi cancelada com CANCEL enviado por {who}{role} antes do atendimento."
 
-#: app/static/assets/js/labs/sip-flow.js:310
+#: app/static/assets/js/labs/sip-flow.js:453
 #, python-brace-format
 msgid "Time between the 200 OK and the BYE: {time}."
 msgstr "Tempo entre o 200 OK e o BYE: {time}."
 
-#: app/static/assets/js/labs/sip-flow.js:312
+#: app/static/assets/js/labs/sip-flow.js:455
 msgid "The trace ends with the call still up: no BYE or CANCEL."
 msgstr "O trace termina com a chamada ainda de pé: sem BYE nem CANCEL."
 
-#: app/static/assets/js/labs/sip-flow.js:315
+#: app/static/assets/js/labs/sip-flow.js:458
 #, python-brace-format
 msgid "Re-INVITE from {who}: hold ({dir})."
 msgstr "Re-INVITE de {who}: hold ({dir})."
 
-#: app/static/assets/js/labs/sip-flow.js:316
+#: app/static/assets/js/labs/sip-flow.js:459
 #, python-brace-format
 msgid "Re-INVITE from {who}: resume ({dir})."
 msgstr "Re-INVITE de {who}: retomada ({dir})."
 
-#: app/static/assets/js/labs/sip-flow.js:317
+#: app/static/assets/js/labs/sip-flow.js:460
 #, python-brace-format
 msgid "Re-INVITE from {who} without SDP: the offer comes in the 200 OK."
 msgstr "Re-INVITE de {who} sem SDP: a oferta vem no 200 OK."
 
-#: app/static/assets/js/labs/sip-flow.js:317
+#: app/static/assets/js/labs/sip-flow.js:460
 #, python-brace-format
 msgid "Re-INVITE from {who}: media update ({dir})."
 msgstr "Re-INVITE de {who}: atualização de mídia ({dir})."
 
-#: app/static/assets/js/labs/sip-flow.js:318
+#: app/static/assets/js/labs/sip-flow.js:461
 #, python-brace-format
 msgid "Answer: {code}."
 msgstr "Resposta: {code}."
 
-#: app/static/assets/js/labs/sip-flow.js:322
+#: app/static/assets/js/labs/sip-flow.js:465
 #, python-brace-format
 msgid "Retransmissions: {list}. Messages repeated with the same branch or CSeq mean the first copy went unanswered or the answer did not arrive."
 msgstr "Retransmissões: {list}. Mensagens repetidas com o mesmo branch ou CSeq indicam que a primeira cópia ficou sem resposta ou que a resposta não chegou."
 
-#: app/static/assets/js/labs/sip-flow.js:324
+#: app/static/assets/js/labs/sip-flow.js:467
 msgid "No retransmissions."
 msgstr "Sem retransmissões."
 
-#: app/static/assets/js/labs/sip-flow.js:326
+#: app/static/assets/js/labs/sip-flow.js:469
 msgid "Some directions are inferred from the Via and the request URI, because the trace does not say where each message was sent. Check them."
 msgstr "Alguns sentidos foram inferidos pelo Via e pela request URI, porque o trace não diz para onde cada mensagem foi enviada. Confira."
 
-#: app/static/assets/js/labs/sip-flow.js:327
+#: app/static/assets/js/labs/sip-flow.js:470
 msgid "Not every message has a timestamp, so some delays cannot be measured."
 msgstr "Nem toda mensagem tem timestamp, então alguns atrasos não podem ser medidos."
 
-#: app/static/assets/js/labs/sip-flow.js:344
-#: app/static/assets/js/labs/sip-flow.js:482
-#: app/static/assets/js/labs/sip-flow.js:520
+#: app/static/assets/js/labs/sip-flow.js:487
+#: app/static/assets/js/labs/sip-flow.js:625
+#: app/static/assets/js/labs/sip-flow.js:663
 #, python-brace-format
 msgid "retransmission {n}"
 msgstr "retransmissão {n}"
 
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
+#: app/static/assets/js/labs/sip-flow.js:635
 msgid "#"
 msgstr "#"
 
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
+#: app/static/assets/js/labs/sip-flow.js:635
 msgid "Delta"
 msgstr "Delta"
 
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
+#: app/static/assets/js/labs/sip-flow.js:635
 msgid "To"
 msgstr "Para"
 
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
-#: app/static/assets/js/labs/sip-flow.js:521
+#: app/static/assets/js/labs/sip-flow.js:635
+#: app/static/assets/js/labs/sip-flow.js:664
 msgid "From"
 msgstr "De"
 
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
-#: app/static/assets/js/labs/sip-flow.js:522
+#: app/static/assets/js/labs/sip-flow.js:635
+#: app/static/assets/js/labs/sip-flow.js:665
 msgid "Time"
 msgstr "Hora"
 
-#: app/static/assets/js/labs/sip-flow.js:349
 #: app/static/assets/js/labs/sip-flow.js:492
-#: app/static/assets/js/labs/sip-flow.js:524
+#: app/static/assets/js/labs/sip-flow.js:635
+#: app/static/assets/js/labs/sip-flow.js:667
 msgid "CSeq"
 msgstr "CSeq"
 
-#: app/static/assets/js/labs/sip-flow.js:450
-#: app/static/assets/js/labs/sip-flow.js:549
-#: app/static/assets/js/labs/sip-flow.js:550
+#: app/static/assets/js/labs/sip-flow.js:593
+#: app/static/assets/js/labs/sip-flow.js:692
+#: app/static/assets/js/labs/sip-flow.js:693
 msgid "this host"
 msgstr "este host"
 
-#: app/static/assets/js/labs/sip-flow.js:459
+#: app/static/assets/js/labs/sip-flow.js:602
 msgid "Call flow diagram"
 msgstr "Diagrama do fluxo da chamada"
 
-#: app/static/assets/js/labs/sip-flow.js:467
+#: app/static/assets/js/labs/sip-flow.js:610
 msgid "Messages, use the arrow keys to move"
 msgstr "Mensagens, use as setas do teclado para andar"
 
-#: app/static/assets/js/labs/sip-flow.js:474
+#: app/static/assets/js/labs/sip-flow.js:617
 #, python-brace-format
 msgid "{n}. {label}, from {from} to {to}"
 msgstr "{n}. {label}, de {from} para {to}"
 
-#: app/static/assets/js/labs/sip-flow.js:474
+#: app/static/assets/js/labs/sip-flow.js:617
 msgid "retransmission"
 msgstr "retransmissão"
 
-#: app/static/assets/js/labs/sip-flow.js:511
+#: app/static/assets/js/labs/sip-flow.js:654
 msgid "OK"
 msgstr "OK"
 
-#: app/static/assets/js/labs/sip-flow.js:511
+#: app/static/assets/js/labs/sip-flow.js:654
 msgid "Check"
 msgstr "Verificar"
 
-#: app/static/assets/js/labs/sip-flow.js:521
+#: app/static/assets/js/labs/sip-flow.js:664
 msgid "inferred"
 msgstr "inferido"
 
-#: app/static/assets/js/labs/sip-flow.js:523
+#: app/static/assets/js/labs/sip-flow.js:666
 msgid "Call-ID"
 msgstr "Call-ID"
 
-#: app/static/assets/js/labs/sip-flow.js:525
+#: app/static/assets/js/labs/sip-flow.js:668
 msgid "From header"
 msgstr "Cabeçalho From"
 
-#: app/static/assets/js/labs/sip-flow.js:526
+#: app/static/assets/js/labs/sip-flow.js:669
 msgid "To header"
 msgstr "Cabeçalho To"
 
-#: app/static/assets/js/labs/sip-flow.js:527
+#: app/static/assets/js/labs/sip-flow.js:670
 msgid "Top Via"
 msgstr "Via do topo"
 
-#: app/static/assets/js/labs/sip-flow.js:529
+#: app/static/assets/js/labs/sip-flow.js:672
 msgid "SDP"
 msgstr "SDP"
 
-#: app/static/assets/js/labs/sip-flow.js:550
+#: app/static/assets/js/labs/sip-flow.js:693
 #, python-brace-format
 msgid "Name for {endpoint}"
 msgstr "Nome para {endpoint}"
 
-#: app/static/assets/js/labs/sip-flow.js:577
+#: app/static/assets/js/labs/sip-flow.js:720
 msgid "No SIP messages found. Paste messages that start with a request line (INVITE sip:...) or a status line (SIP/2.0 200 OK)."
 msgstr "Nenhuma mensagem SIP encontrada. Cole mensagens que comecem com uma request line (INVITE sip:...) ou uma status line (SIP/2.0 200 OK)."
 
-#: app/static/assets/js/labs/sip-flow.js:580
+#: app/static/assets/js/labs/sip-flow.js:723
 #, python-brace-format
 msgid "Only the first {n} messages are drawn."
 msgstr "Só as primeiras {n} mensagens foram desenhadas."
 
-#: app/static/assets/js/labs/sip-flow.js:616
-#: app/templates/labs/tools/sip-flow.html:45
+#: app/static/assets/js/labs/sip-flow.js:773
+#: app/templates/labs/tools/sip-flow.html:50
 msgid "Copy as text"
 msgstr "Copiar como texto"
 
-#: app/static/assets/js/labs/sip-flow.js:617
+#: app/static/assets/js/labs/sip-flow.js:774
 msgid "Could not copy. Select the table and copy it by hand."
 msgstr "Não foi possível copiar. Selecione a tabela e copie à mão."
 
@@ -1319,10 +1489,6 @@ msgstr "A mensagem tem corpo mas não tem Content-Type (RFC 3261 §20.15)"
 msgid "Multipart body: shown as plain text, parts are not split"
 msgstr "Corpo multipart: mostrado como texto, as partes não são separadas"
 
-#: app/static/assets/js/labs/sip-message-parser.js:343
-msgid "no"
-msgstr "não"
-
 #: app/static/assets/js/labs/sip-message-parser.js:345
 msgid "tag"
 msgstr "tag"
@@ -1336,10 +1502,6 @@ msgid "Request line"
 msgstr "Request line"
 
 #: app/static/assets/js/labs/sip-message-parser.js:359
-msgid "Method"
-msgstr "Método"
-
-#: app/static/assets/js/labs/sip-message-parser.js:359
 msgid "Request-URI"
 msgstr "Request-URI"
 
@@ -1347,6 +1509,11 @@ msgstr "Request-URI"
 #: app/static/assets/js/labs/sip-message-parser.js:360
 msgid "Version"
 msgstr "Versão"
+
+#: app/static/assets/js/labs/sip-message-parser.js:359
+#: app/templates/labs/tools/digest-calculator.html:11
+msgid "Method"
+msgstr "Método"
 
 #: app/static/assets/js/labs/sip-message-parser.js:360
 msgid "Status code"
@@ -1420,6 +1587,22 @@ msgstr "ausente"
 #: app/static/assets/js/labs/sip-message-parser.js:404
 msgid "Body length (bytes, CRLF)"
 msgstr "Tamanho do corpo (bytes, CRLF)"
+
+#: app/static/assets/js/labs/sip-timers.js:49
+msgid "T1 must be between 1 and 60000 ms."
+msgstr "T1 deve ficar entre 1 e 60000 ms."
+
+#: app/static/assets/js/labs/sip-timers.js:50
+msgid "T2 must be between T1 and 600000 ms."
+msgstr "T2 deve ficar entre T1 e 600000 ms."
+
+#: app/static/assets/js/labs/sip-timers.js:51
+msgid "T4 must be between 0 and 600000 ms."
+msgstr "T4 deve ficar entre 0 e 600000 ms."
+
+#: app/static/assets/js/labs/sip-timers.js:77
+msgid "not used"
+msgstr "não usado"
 
 #: app/static/assets/js/labs/sip-uri-parser.js:41
 msgid "Transport protocol used to reach the host"
@@ -1676,12 +1859,13 @@ msgid "User"
 msgstr "Usuário"
 
 #: app/static/assets/js/labs/sip-uri-parser.js:306
-msgid "Password"
-msgstr "Senha"
-
-#: app/static/assets/js/labs/sip-uri-parser.js:306
 msgid "Host"
 msgstr "Host"
+
+#: app/static/assets/js/labs/sip-uri-parser.js:306
+#: app/templates/labs/tools/digest-calculator.html:9
+msgid "Password"
+msgstr "Senha"
 
 #: app/static/assets/js/labs/sip-uri-parser.js:307
 #, python-format
@@ -2473,6 +2657,191 @@ msgstr "dinâmico"
 msgid "Bandwidth is per direction and per call, with RTP, UDP and IP headers (40 bytes on IPv4). A dash means the codec does not allow that packet time, or that I have no Ie value I could check. The MOS ceiling is the E-model with R = 93.2 − Ie, no delay and no loss, using the Ie values of ITU-T G.113 Appendix I."
 msgstr "A banda é por sentido e por chamada, com cabeçalhos RTP, UDP e IP (40 bytes no IPv4). Um traço significa que o codec não aceita esse tempo de pacote ou que não tenho um valor de Ie que eu possa conferir. O teto de MOS é o E-model com R = 93,2 − Ie, sem atraso e sem perda, usando os valores de Ie do Apêndice I da ITU-T G.113."
 
+#: app/templates/labs/tools/dialplan-tester.html:2
+msgid "Dialed number"
+msgstr "Número discado"
+
+#: app/templates/labs/tools/dialplan-tester.html:4
+msgid "Patterns, one per line"
+msgstr "Padrões, um por linha"
+
+#: app/templates/labs/tools/dialplan-tester.html:10
+msgid "Starting with _ is an Asterisk pattern, digits alone are an extension, anything else is a regular expression."
+msgstr "Começando com _ é um padrão do Asterisk, só dígitos é uma extension, o resto é expressão regular."
+
+#: app/templates/labs/tools/dialplan-tester.html:16
+msgid "Pattern"
+msgstr "Padrão"
+
+#: app/templates/labs/tools/dialplan-tester.html:16
+msgid "Kind"
+msgstr "Tipo"
+
+#: app/templates/labs/tools/dialplan-tester.html:16
+msgid "Matches"
+msgstr "Casa"
+
+#: app/templates/labs/tools/dialplan-tester.html:20
+msgid "No pattern matches this number."
+msgstr "Nenhum padrão casa com este número."
+
+#: app/templates/labs/tools/dialplan-tester.html:21
+msgid "Only the first 200 lines were tested."
+msgstr "Só as primeiras 200 linhas foram testadas."
+
+#: app/templates/labs/tools/digest-calculator.html:2
+msgid "Paste a header (optional)"
+msgstr "Cole um header (opcional)"
+
+#: app/templates/labs/tools/digest-calculator.html:4
+msgid "WWW-Authenticate, Proxy-Authenticate or Authorization. It fills the fields below."
+msgstr "WWW-Authenticate, Proxy-Authenticate ou Authorization. Preenche os campos abaixo."
+
+#: app/templates/labs/tools/digest-calculator.html:13
+msgid "Digest URI"
+msgstr "Digest URI"
+
+#: app/templates/labs/tools/digest-calculator.html:19
+msgid "none"
+msgstr "nenhum"
+
+#: app/templates/labs/tools/digest-calculator.html:27
+msgid "Algorithm"
+msgstr "Algoritmo"
+
+#: app/templates/labs/tools/digest-calculator.html:35
+msgid "No Digest header found in the pasted text."
+msgstr "Nenhum header Digest no texto colado."
+
+#: app/templates/labs/tools/digest-calculator.html:43
+msgid "The response in the pasted header matches."
+msgstr "O response do header colado confere."
+
+#: app/templates/labs/tools/digest-calculator.html:44
+msgid "The response in the pasted header does not match. Check the password, the method and the realm."
+msgstr "O response do header colado não confere. Confira a senha, o método e o realm."
+
+#: app/templates/labs/tools/dtmf-events.html:2
+msgid "Duration (timestamp units)"
+msgstr "Duração (unidades de timestamp)"
+
+#: app/templates/labs/tools/dtmf-events.html:4
+msgid "Duration (ms)"
+msgstr "Duração (ms)"
+
+#: app/templates/labs/tools/dtmf-events.html:6
+msgid "Clock rate (Hz)"
+msgstr "Clock rate (Hz)"
+
+#: app/templates/labs/tools/dtmf-events.html:8
+msgid "Volume field"
+msgstr "Campo volume"
+
+#: app/templates/labs/tools/dtmf-events.html:13
+msgid "Power level"
+msgstr "Nível de potência"
+
+#: app/templates/labs/tools/dtmf-events.html:15
+msgid "The duration field has 16 bits (up to 65535). A longer event is split into segments."
+msgstr "O campo de duração tem 16 bits (até 65535). Um evento mais longo é dividido em segmentos."
+
+#: app/templates/labs/tools/dtmf-events.html:17
+msgid "DTMF keys"
+msgstr "Teclas DTMF"
+
+#: app/templates/labs/tools/dtmf-events.html:20
+msgid "DTMF key"
+msgstr "Tecla"
+
+#: app/templates/labs/tools/dtmf-events.html:20
+msgid "Low (Hz)"
+msgstr "Baixa (Hz)"
+
+#: app/templates/labs/tools/dtmf-events.html:20
+msgid "High (Hz)"
+msgstr "Alta (Hz)"
+
+#: app/templates/labs/tools/dtmf-events.html:20
+msgid "RFC 4733 event"
+msgstr "Evento RFC 4733"
+
+#: app/templates/labs/tools/e164-normalizer.html:2
+msgid "Number as dialed"
+msgstr "Número como foi discado"
+
+#: app/templates/labs/tools/e164-normalizer.html:4
+msgid "Default country code"
+msgstr "Código do país padrão"
+
+#: app/templates/labs/tools/e164-normalizer.html:6
+msgid "Default area code"
+msgstr "DDD padrão"
+
+#: app/templates/labs/tools/e164-normalizer.html:8
+msgid "Remove 0 and the two-digit carrier code"
+msgstr "Tirar o 0 e o código de operadora de dois dígitos"
+
+#: app/templates/labs/tools/e164-normalizer.html:9
+msgid "Remove the leading 0"
+msgstr "Tirar o 0 inicial"
+
+#: app/templates/labs/tools/e164-normalizer.html:10
+msgid "Read a leading 00 as the international prefix"
+msgstr "Ler o 00 inicial como prefixo internacional"
+
+#: app/templates/labs/tools/e164-normalizer.html:16
+msgid "National form"
+msgstr "Forma nacional"
+
+#: app/templates/labs/tools/erlang-b.html:2
+msgid "Traffic input"
+msgstr "Entrada de tráfego"
+
+#: app/templates/labs/tools/erlang-b.html:4
+msgid "Calls per hour and duration"
+msgstr "Chamadas por hora e duração"
+
+#: app/templates/labs/tools/erlang-b.html:5
+msgid "Offered load in erlangs"
+msgstr "Carga oferecida em erlangs"
+
+#: app/templates/labs/tools/erlang-b.html:7
+msgid "Calls per hour"
+msgstr "Chamadas por hora"
+
+#: app/templates/labs/tools/erlang-b.html:8
+msgid "In the busy hour."
+msgstr "Na hora de maior movimento."
+
+#: app/templates/labs/tools/erlang-b.html:9
+msgid "Average call duration (s)"
+msgstr "Duração média da chamada (s)"
+
+#: app/templates/labs/tools/erlang-b.html:11
+#: app/templates/labs/tools/erlang-b.html:21
+msgid "Offered load (erlangs)"
+msgstr "Carga oferecida (erlangs)"
+
+#: app/templates/labs/tools/erlang-b.html:13
+msgid "Trunks"
+msgstr "Troncos"
+
+#: app/templates/labs/tools/erlang-b.html:15
+msgid "Target blocking (percent)"
+msgstr "Bloqueio alvo (por cento)"
+
+#: app/templates/labs/tools/erlang-b.html:22
+msgid "Blocking with these trunks"
+msgstr "Bloqueio com estes troncos"
+
+#: app/templates/labs/tools/erlang-b.html:23
+msgid "Trunks for the target"
+msgstr "Troncos para o alvo"
+
+#: app/templates/labs/tools/erlang-b.html:24
+msgid "Carried load (erlangs)"
+msgstr "Carga escoada (erlangs)"
+
 #: app/templates/labs/tools/ip-converter.html:4
 msgid "IP address in any notation"
 msgstr "Endereço IP em qualquer notação"
@@ -2572,7 +2941,7 @@ msgid "Load a WebRTC example"
 msgstr "Carregar exemplo de WebRTC"
 
 #: app/templates/labs/tools/sdp-inspector.html:28
-#: app/templates/labs/tools/sip-flow.html:20
+#: app/templates/labs/tools/sip-flow.html:25
 #: app/templates/labs/tools/sip-message-parser.html:34
 #: app/templates/labs/tools/sip-uri-parser.html:11
 msgid "Clear"
@@ -2603,54 +2972,62 @@ msgid "INVITE retransmitted, then 408 (ngrep format)"
 msgstr "INVITE retransmitido e depois 408 (formato do ngrep)"
 
 #: app/templates/labs/tools/sip-flow.html:13
+msgid "Open a capture file (.pcap or .pcapng)"
+msgstr "Abrir uma captura (.pcap ou .pcapng)"
+
+#: app/templates/labs/tools/sip-flow.html:15
+msgid "The file is read in your browser and not uploaded. Up to 50 MB. Times are shown in UTC."
+msgstr "O arquivo é lido no seu navegador e não é enviado. Até 50 MB. Os horários aparecem em UTC."
+
+#: app/templates/labs/tools/sip-flow.html:18
 msgid "SIP trace"
 msgstr "Trace SIP"
 
-#: app/templates/labs/tools/sip-flow.html:14
+#: app/templates/labs/tools/sip-flow.html:19
 msgid "Paste the messages here: INVITE sip:... SIP/2.0, SIP/2.0 200 OK, and so on"
 msgstr "Cole as mensagens aqui: INVITE sip:... SIP/2.0, SIP/2.0 200 OK e assim por diante"
 
-#: app/templates/labs/tools/sip-flow.html:15
+#: app/templates/labs/tools/sip-flow.html:20
 msgid "Accepted: sngrep and ngrep text, Asterisk sip set debug and pjsip logger output, or plain messages one after another."
 msgstr "Aceita texto do sngrep e do ngrep, saída do sip set debug e do pjsip logger do Asterisk, ou mensagens soltas, uma depois da outra."
 
-#: app/templates/labs/tools/sip-flow.html:19
+#: app/templates/labs/tools/sip-flow.html:24
 msgid "Draw the flow"
 msgstr "Desenhar o fluxo"
 
-#: app/templates/labs/tools/sip-flow.html:26
+#: app/templates/labs/tools/sip-flow.html:31
 msgid "Dialog (Call-ID)"
 msgstr "Diálogo (Call-ID)"
 
-#: app/templates/labs/tools/sip-flow.html:30
+#: app/templates/labs/tools/sip-flow.html:35
 msgid "Ladder"
 msgstr "Ladder"
 
-#: app/templates/labs/tools/sip-flow.html:31
+#: app/templates/labs/tools/sip-flow.html:36
 msgid "Call flow diagram, scrolls sideways"
 msgstr "Diagrama do fluxo da chamada, rola para o lado"
 
-#: app/templates/labs/tools/sip-flow.html:32
+#: app/templates/labs/tools/sip-flow.html:37
 msgid "Click or focus an arrow, then use the arrow keys to move between messages. A dashed arrow is a retransmission."
 msgstr "Clique ou dê foco numa seta e use as setas do teclado para andar entre as mensagens. Seta tracejada é retransmissão."
 
-#: app/templates/labs/tools/sip-flow.html:33
+#: app/templates/labs/tools/sip-flow.html:38
 msgid "Endpoint names"
 msgstr "Nomes dos endpoints"
 
-#: app/templates/labs/tools/sip-flow.html:35
+#: app/templates/labs/tools/sip-flow.html:40
 msgid "Selected message"
 msgstr "Mensagem selecionada"
 
-#: app/templates/labs/tools/sip-flow.html:38
+#: app/templates/labs/tools/sip-flow.html:43
 msgid "Findings"
 msgstr "Achados"
 
-#: app/templates/labs/tools/sip-flow.html:40
+#: app/templates/labs/tools/sip-flow.html:45
 msgid "Summary"
 msgstr "Resumo"
 
-#: app/templates/labs/tools/sip-flow.html:41
+#: app/templates/labs/tools/sip-flow.html:46
 msgid "Message summary, scrolls sideways"
 msgstr "Resumo das mensagens, rola para o lado"
 
@@ -3068,6 +3445,105 @@ msgstr "O destinatário não quer esta chamada (spam, robocall). É um sinal par
 #: app/templates/labs/tools/sip-response-codes.html:152
 msgid "An intermediary, usually a call-analytics service, rejected the call as unwanted before it reached the callee. Call-Info points to who did it."
 msgstr "Um intermediário, normalmente um serviço de análise de chamadas, rejeitou a chamada como indesejada antes de chegar ao destinatário. Call-Info aponta quem fez isso."
+
+#: app/templates/labs/tools/sip-timers.html:3
+msgid "Round-trip time estimate"
+msgstr "Estimativa do RTT"
+
+#: app/templates/labs/tools/sip-timers.html:5
+msgid "Maximum retransmission interval for non-INVITE"
+msgstr "Intervalo máximo de retransmissão de non-INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:7
+msgid "Maximum time a message stays in the network"
+msgstr "Tempo máximo que uma mensagem fica na rede"
+
+#: app/templates/labs/tools/sip-timers.html:11
+msgid "Reliable (TCP, TLS, SCTP)"
+msgstr "Confiável (TCP, TLS, SCTP)"
+
+#: app/templates/labs/tools/sip-timers.html:16
+msgid "Timers"
+msgstr "Timers"
+
+#: app/templates/labs/tools/sip-timers.html:19
+msgid "Timer"
+msgstr "Timer"
+
+#: app/templates/labs/tools/sip-timers.html:19
+msgid "What it does"
+msgstr "O que faz"
+
+#: app/templates/labs/tools/sip-timers.html:21
+msgid "First interval between INVITE retransmissions"
+msgstr "Primeiro intervalo entre retransmissões do INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:22
+msgid "INVITE transaction timeout"
+msgstr "Timeout da transação INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:23
+msgid "Wait for retransmitted responses to the INVITE"
+msgstr "Espera por respostas retransmitidas ao INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:24
+msgid "First interval between non-INVITE retransmissions"
+msgstr "Primeiro intervalo entre retransmissões de non-INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:25
+msgid "Non-INVITE transaction timeout"
+msgstr "Timeout da transação non-INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:26
+msgid "First interval between retransmissions of the INVITE final response"
+msgstr "Primeiro intervalo entre retransmissões da resposta final ao INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:27
+msgid "Wait for the ACK"
+msgstr "Espera pelo ACK"
+
+#: app/templates/labs/tools/sip-timers.html:28
+msgid "Wait for retransmitted ACKs"
+msgstr "Espera por ACKs retransmitidos"
+
+#: app/templates/labs/tools/sip-timers.html:29
+msgid "Wait for retransmitted non-INVITE requests"
+msgstr "Espera por requisições non-INVITE retransmitidas"
+
+#: app/templates/labs/tools/sip-timers.html:30
+msgid "Wait for retransmitted non-INVITE responses"
+msgstr "Espera por respostas non-INVITE retransmitidas"
+
+#: app/templates/labs/tools/sip-timers.html:34
+msgid "Over a reliable transport there are no retransmissions by the transaction."
+msgstr "Em transporte confiável a transação não retransmite."
+
+#: app/templates/labs/tools/sip-timers.html:36
+msgid "INVITE retransmissions"
+msgstr "Retransmissões do INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:39
+#: app/templates/labs/tools/sip-timers.html:46
+msgid "Retransmission"
+msgstr "Retransmissão"
+
+#: app/templates/labs/tools/sip-timers.html:39
+#: app/templates/labs/tools/sip-timers.html:46
+msgid "Interval (ms)"
+msgstr "Intervalo (ms)"
+
+#: app/templates/labs/tools/sip-timers.html:39
+#: app/templates/labs/tools/sip-timers.html:46
+msgid "Sent at (ms)"
+msgstr "Enviado em (ms)"
+
+#: app/templates/labs/tools/sip-timers.html:43
+msgid "Non-INVITE retransmissions"
+msgstr "Retransmissões de non-INVITE"
+
+#: app/templates/labs/tools/sip-timers.html:50
+msgid "Non-INVITE times are for a request with no response. After a provisional response the interval is T2."
+msgstr "Os tempos de non-INVITE valem para uma requisição sem resposta. Depois de uma resposta provisória o intervalo é T2."
 
 #: app/templates/labs/tools/sip-uri-parser.html:3
 msgid "SIP, SIPS or TEL URI"

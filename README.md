@@ -41,7 +41,7 @@ The blog screenshots use the sample posts from `tests/sample/`.
 | --- | --- |
 | `/`, `/posts` | the latest posts; every post, filterable by month |
 | `/category/<key>`, `/tags`, `/timeline` | by category, by tag, and the archive by year |
-| `/posts/<slug>` | a post: table of contents, code with a copy button, SIP ladder diagrams, related posts, likes; the series `labs` is eleven posts, each with a VoIP or network tool that runs in the browser (nothing typed is sent to the server) |
+| `/posts/<slug>` | a post: table of contents, code with a copy button, SIP ladder diagrams, related posts, likes; the series `sip-tools` has seventeen interactive tools and twelve guides for diagnosing SIP, VoIP and network problems |
 | `/subscribe`, `/rss.xml`, `/atom.xml` | newsletter and feeds |
 
 Both sites also serve `/sitemap.xml` (with hreflang and images), `/robots.txt` and generated share images

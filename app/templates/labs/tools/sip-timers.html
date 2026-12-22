@@ -1,0 +1,52 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field"><span>T1 (ms)</span>
+          <input type="number" name="t1" value="500" min="1" max="60000" step="any" inputmode="decimal"><small>{{ _("Round-trip time estimate") }}</small></label>
+        <label class="lab-field"><span>T2 (ms)</span>
+          <input type="number" name="t2" value="4000" min="1" max="600000" step="any" inputmode="decimal"><small>{{ _("Maximum retransmission interval for non-INVITE") }}</small></label>
+        <label class="lab-field"><span>T4 (ms)</span>
+          <input type="number" name="t4" value="5000" min="0" max="600000" step="any" inputmode="decimal"><small>{{ _("Maximum time a message stays in the network") }}</small></label>
+        <label class="lab-field"><span>{{ _("Transport") }}</span>
+          <select name="transport">
+            <option value="udp" selected>UDP</option>
+            <option value="reliable">{{ _("Reliable (TCP, TLS, SCTP)") }}</option>
+          </select></label>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <div class="lab-out" aria-live="polite" hidden>
+        <h2>{{ _("Timers") }}</h2>
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead><tr><th>{{ _("Timer") }}</th><th class="num">{{ _("Value") }}</th><th>{{ _("What it does") }}</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">A</td><td class="num" data-timer="A"></td><td>{{ _("First interval between INVITE retransmissions") }}</td></tr>
+              <tr><td class="mono">B</td><td class="num" data-timer="B"></td><td>{{ _("INVITE transaction timeout") }}</td></tr>
+              <tr><td class="mono">D</td><td class="num" data-timer="D"></td><td>{{ _("Wait for retransmitted responses to the INVITE") }}</td></tr>
+              <tr><td class="mono">E</td><td class="num" data-timer="E"></td><td>{{ _("First interval between non-INVITE retransmissions") }}</td></tr>
+              <tr><td class="mono">F</td><td class="num" data-timer="F"></td><td>{{ _("Non-INVITE transaction timeout") }}</td></tr>
+              <tr><td class="mono">G</td><td class="num" data-timer="G"></td><td>{{ _("First interval between retransmissions of the INVITE final response") }}</td></tr>
+              <tr><td class="mono">H</td><td class="num" data-timer="H"></td><td>{{ _("Wait for the ACK") }}</td></tr>
+              <tr><td class="mono">I</td><td class="num" data-timer="I"></td><td>{{ _("Wait for retransmitted ACKs") }}</td></tr>
+              <tr><td class="mono">J</td><td class="num" data-timer="J"></td><td>{{ _("Wait for retransmitted non-INVITE requests") }}</td></tr>
+              <tr><td class="mono">K</td><td class="num" data-timer="K"></td><td>{{ _("Wait for retransmitted non-INVITE responses") }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lab-note" data-reliable hidden>{{ _("Over a reliable transport there are no retransmissions by the transaction.") }}</p>
+        <div data-udp>
+          <h2>{{ _("INVITE retransmissions") }}</h2>
+          <div class="lab-table-wrap">
+            <table class="lab-table">
+              <thead><tr><th class="num">{{ _("Retransmission") }}</th><th class="num">{{ _("Interval (ms)") }}</th><th class="num">{{ _("Sent at (ms)") }}</th></tr></thead>
+              <tbody data-out="invite"></tbody>
+            </table>
+          </div>
+          <h2>{{ _("Non-INVITE retransmissions") }}</h2>
+          <div class="lab-table-wrap">
+            <table class="lab-table">
+              <thead><tr><th class="num">{{ _("Retransmission") }}</th><th class="num">{{ _("Interval (ms)") }}</th><th class="num">{{ _("Sent at (ms)") }}</th></tr></thead>
+              <tbody data-out="nonInvite"></tbody>
+            </table>
+          </div>
+          <p class="lab-note">{{ _("Non-INVITE times are for a request with no response. After a provisional response the interval is T2.") }}</p>
+        </div>
+      </div>

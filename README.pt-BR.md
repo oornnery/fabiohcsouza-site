@@ -41,7 +41,7 @@ Os prints do blog usam os posts de exemplo de `tests/sample/`.
 | --- | --- |
 | `/`, `/posts` | os posts mais recentes; todos os posts, com filtro por mês |
 | `/category/<chave>`, `/tags`, `/timeline` | por categoria, por tag, e o arquivo por ano |
-| `/posts/<slug>` | um post: sumário, código com botão de copiar, diagramas de ladder SIP, posts relacionados, curtidas; a série `labs` são onze posts, cada um com uma ferramenta de VoIP ou redes que roda no navegador (nada do que se digita vai para o servidor) |
+| `/posts/<slug>` | um post: sumário, código com botão de copiar, diagramas de ladder SIP, posts relacionados, curtidas; a série `sip-tools` reúne dezessete ferramentas interativas e doze guias para diagnosticar problemas de SIP, VoIP e redes |
 | `/subscribe`, `/rss.xml`, `/atom.xml` | newsletter e feeds |
 
 Os dois sites servem também `/sitemap.xml` (com hreflang e imagens), `/robots.txt` e imagens de compartilhamento

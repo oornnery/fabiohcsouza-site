@@ -27,7 +27,10 @@ Put the image in the item's `assets/` folder and write it with that path:
 ```
 
 It is served at `/media/projects/icmpx/ping-tui.png`, with its width and height. `python -m app images` writes a
-WebP copy and 640 and 1280 px widths next to each PNG or JPEG, and the pages then use them in a `srcset`. Keep the
+WebP copy and 640 and 1280 px widths next to each PNG or JPEG. Pages offer a smaller width in `srcset` when its file
+is lighter than the full-size image. A post can have an `assets/thumbnail.png` in a 16:10 aspect ratio for lists,
+where it takes the place of the cropped cover. Post covers and thumbnails named `cover.png` and `thumbnail.png`
+use lossless WebP to keep text and code sharp. Keep the
 PNG or JPEG in git; the copies are ignored and the production image builds them. The images of a draft post stay
 private in production.
 
@@ -86,9 +89,9 @@ Portuguese `alt`; a different list fails at start) and the Portuguese text. What
 
 A tool is a small program that runs in the visitor's browser; nothing typed is sent to the server. Each one is a blog
 post that shows the tool under its header, with the documentation as the body; the posts are parts of the series
-`labs` (`content/posts/labs/`). Take `ip-converter` as the model. To add `my-tool`:
+`sip-tools` (`content/posts/sip-tools/`). Take `ip-converter` as the model. To add `my-tool`:
 
-1. `content/posts/my-tool/my-tool.md`: the post, with `tool:` naming the tool, and its documentation.
+1. `content/posts/sip-tools/my-tool/my-tool.md`: the post, with `tool:` naming the tool, and its documentation.
 
    ```markdown
    ---
@@ -98,7 +101,6 @@ post that shows the tool under its header, with the documentation as the body; t
    status: draft          # publish it when it is ready
    category: voice        # voice for SIP and VoIP, networks for IP
    tags: [sip]
-   series: labs
    part: 12               # its position in the series
    tool: my-tool
    ---
@@ -155,7 +157,7 @@ tags: [python, fastapi]
 cover: assets/cover.png      # optional: an image shown under the title, before the tool and the text
 cover_alt: What the cover shows.   # optional (the title when empty); <slug>.pt.md may have its own
 image: assets/share.png      # optional share image, 1200x630; without it the post gets a generated card
-series: python-meets-the-web # optional: this post is a part of that one
+series: python-meets-the-web # optional for older parts outside the series folder
 part: 2                      # its position in the series
 project: sipx                # optional: the project it is about; both pages link to each other
 tool: sip-flow               # optional: the browser tool shown under the header (see Browser tools)
@@ -165,7 +167,9 @@ labs: [sip-flow]             # optional: the tools of other posts it uses; linke
 
 - `category` groups the post at `/category/<key>` and in the share card; a post without one is only in the lists.
   The home of the blog lists the categories that have posts.
-- A series is a post of its own (the index) that the parts name in `series:`; each part
+- A series index lives at `content/posts/<series>/<series>.md`. Put each part in
+  `content/posts/<series>/<slug>/<slug>.md` with its translation and assets beside it. Older parts in standalone
+  folders can still name the index with `series:`. The post URL stays `/posts/<slug>`. Each part
   links to the one before and the one after. In production a draft part is left out of the index and of those links,
   and the parts of a draft index read as plain posts.
 - The page ends with up to three related posts: first those with the most tags in common, then the same category,

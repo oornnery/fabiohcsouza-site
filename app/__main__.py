@@ -191,13 +191,15 @@ def images(settings: Settings, _args: argparse.Namespace) -> int:
 
     root = settings.content_dir
     for src in sorted(p for p in root.rglob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg")):
+        # Code covers have sharp edges that lossy compression smears.
+        lossless = src.name in {"cover.png", "thumbnail.png"} and src.is_relative_to(root / "posts")
         with Image.open(src) as im:
             for width in (None, *(w for w in WIDTHS if w < im.width)):
                 out = src.with_suffix(f".{width}.webp" if width else ".webp")
                 if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
                     continue
                 copy = im.resize((width, round(im.height * width / im.width)), Image.Resampling.LANCZOS) if width else im
-                copy.save(out, "WEBP", quality=82, method=6)
+                copy.save(out, "WEBP", quality=82, method=6, lossless=lossless)
                 print(f"{out.relative_to(root)}: {out.stat().st_size // 1024} KB (original {src.stat().st_size // 1024} KB)")
     return 0
 

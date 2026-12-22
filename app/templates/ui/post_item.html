@@ -4,7 +4,11 @@
 {% set v = post.v(p.lang) %}
 {% set s = post.series if badge else None %}
         <li class="item" data-item{% for k, a in attrs.items() %} {{ k }}="{{ a }}"{% endfor %}>
-          {% if post.cover %}<span class="item-thumb">{{ ui.picture(p, post.cover, "20rem", alt="") }}</span>{% endif %}
+          {% if post.thumbnail %}
+          <span class="item-thumb item-thumb-preview">{{ ui.picture(p, post.thumbnail, "(max-width: 560px) 100vw, 11rem", alt="") }}</span>
+          {% elif post.cover %}
+          <span class="item-thumb">{{ ui.picture(p, post.cover, "(max-width: 560px) 180vw, 20rem", alt="") }}</span>
+          {% endif %}
           <span class="item-main">
             {%- set t -%}<a class="title" href="{{ p.url('/posts/' ~ post.slug, site='blog') }}">{{ v.title }}</a>{%- endset -%}
             {%- if s %}<span class="title-row">{{ t }}<a class="badge" href="{{ p.url('/posts/' ~ s.slug, site='blog') }}">{{ s.v(p.lang).title }}</a></span>{% else %}{{ t }}{% endif -%}

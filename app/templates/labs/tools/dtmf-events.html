@@ -1,0 +1,24 @@
+      <form class="lab-form" autocomplete="off" novalidate>
+        <label class="lab-field"><span>{{ _("Duration (timestamp units)") }}</span>
+          <input type="number" name="units" value="800" min="0" step="1" inputmode="numeric"></label>
+        <label class="lab-field"><span>{{ _("Duration (ms)") }}</span>
+          <input type="number" name="ms" value="100" min="0" step="any" inputmode="decimal"></label>
+        <label class="lab-field"><span>{{ _("Clock rate (Hz)") }}</span>
+          <input type="number" name="rate" value="8000" min="1" max="1000000" step="1" inputmode="numeric"></label>
+        <label class="lab-field"><span>{{ _("Volume field") }}</span>
+          <input type="number" name="volume" value="10" min="0" max="63" step="1" inputmode="numeric"></label>
+      </form>
+      <p class="lab-error" role="alert"></p>
+      <dl class="lab-stats" aria-live="polite">
+        <div class="lab-stat"><dt>{{ _("Power level") }}</dt><dd data-out="level"></dd></div>
+      </dl>
+      <p class="lab-note lab-warn" data-note="long" hidden>{{ _("The duration field has 16 bits (up to 65535). A longer event is split into segments.") }}</p>
+      <div class="lab-out" hidden>
+        <h2>{{ _("DTMF keys") }}</h2>
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead><tr><th>{{ _("DTMF key") }}</th><th class="num">{{ _("Low (Hz)") }}</th><th class="num">{{ _("High (Hz)") }}</th><th class="num">{{ _("RFC 4733 event") }}</th></tr></thead>
+            <tbody data-out="keys"></tbody>
+          </table>
+        </div>
+      </div>
