@@ -104,7 +104,7 @@ assert t.state.tasks[-1].title == "Bread"
 
 ## Limits
 
-Version 0.0.38, and minor versions still break the API. It is developed on Linux with Qt WebEngine (`pyardor[qt]`),
+Version 0.0.40, and minor versions still break the API. It is developed on Linux with Qt WebEngine (`pyardor[qt]`),
 which makes the install heavy: the README measures 571 to 616 MB of memory for an app with 500 servers, and a PyInstaller
 build, tested only on Linux, comes to 639 MB. On Windows and macOS the window opens and the click tests pass in CI,
 but file drop, a second window and packaging are untested there. There is no system tray, no system notifications and

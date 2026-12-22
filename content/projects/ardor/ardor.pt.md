@@ -95,7 +95,7 @@ assert t.state.tasks[-1].title == "Bread"
 
 ## Limites
 
-Versão 0.0.38, e versões minor ainda quebram a API. É desenvolvido no Linux com Qt WebEngine (`pyardor[qt]`), o que
+Versão 0.0.40, e versões minor ainda quebram a API. É desenvolvido no Linux com Qt WebEngine (`pyardor[qt]`), o que
 deixa a instalação pesada: o README mede de 571 a 616 MB de memória num app com 500 servidores, e um build com
 PyInstaller, testado só no Linux, chega a 639 MB. No Windows e no macOS a janela abre e os testes de clique passam no
 CI, mas soltar arquivo, segunda janela e empacotamento não foram testados lá. Não tem ícone na bandeja, nem

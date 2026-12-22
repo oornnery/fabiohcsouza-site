@@ -10,24 +10,20 @@ tags: [python, sip, pjsip, rtp, sqlite]
 featured: true
 priority: 10
 labs: [sip-flow, sip-message-parser, sdp-inspector]
-cover: assets/call-ladder.png
-cover_alt: Sonare's history page with one ended call open, its codec, MOS, jitter and loss in a row, and the SIP ladder of the call from INVITE to ACK. A local test call between two example accounts.
+cover: assets/history.png
+cover_alt: "Sonare's history page with an ended call open: codec, MOS, jitter, RTT and loss in a row, and the SIP ladder of the call from INVITE to ACK. A local test call between example accounts."
 gallery:
-  - image: assets/home-dark.png
-    alt: The home page in the dark theme, with today's call counts, the average MOS, jitter and loss, the call modes, the two test accounts and the recent calls.
-  - image: assets/rtp-report.png
-    alt: The RTP report of the same call, with packets received and sent, loss, jitter, estimated MOS and RTT, and a chart for each over the 14 seconds of media.
-  - image: assets/script-editor.png
-    alt: The script editor with the Validate MOS template open, a flow of steps from the trigger through number, call, wait and quality check to hang up, and the list of step types on the left.
-  - image: assets/dashboard.png
-    alt: The dashboard with counters for accounts and calls, the success rate, the average time to answer, a ring chart of final SIP codes and the MOS by day.
+  - image: assets/home.png
+    alt: The home page in the dark theme, with today's calls, the success rate and the average MOS of the last 7 days, a ring chart of final SIP codes, the call modes and five example accounts.
+  - image: assets/scripts.png
+    alt: The scripts page with four call scripts, Measure numbers, Monitor, Simulate IVR and Validate IVR, each with when it runs and its last run.
   - image: assets/accounts.png
-    alt: The accounts page with two local test accounts, Desk 1001 and Desk 1002, both ready over UDP, each with a test button and a switch.
+    alt: The accounts page with the orange accent and five example accounts over UDP, each with a test button and a switch.
 ---
 
 Sonare is a desktop SIP softphone: it places and answers calls on several accounts at once, and for each call it
 keeps the signalling and the media numbers so I can read afterwards what happened. The window is made with [Ardor](/projects/ardor) and
-the SIP engine is [simple-phone](/projects/simple-phone), which brings PJSIP compiled in. It is at version 0.0.12.
+the SIP engine is [simple-phone](/projects/simple-phone), which brings PJSIP compiled in. It is at version 0.0.16.
 
 ## Calls and accounts
 

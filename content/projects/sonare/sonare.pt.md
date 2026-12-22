@@ -1,24 +1,20 @@
 ---
 title: Sonare
 summary: Softphone SIP desktop em Python, com a escada SIP e o relatório de RTP de cada chamada.
-cover_alt: A página de histórico do Sonare com uma chamada encerrada aberta, codec, MOS, jitter e perda numa linha, e a escada SIP da chamada, do INVITE ao ACK. Uma chamada local de teste entre duas contas de exemplo.
+cover_alt: "A página de histórico do Sonare com uma chamada encerrada aberta: codec, MOS, jitter, RTT e perda numa linha, e a escada SIP da chamada, do INVITE ao ACK. Uma chamada local de teste entre contas de exemplo."
 gallery:
-  - image: assets/home-dark.png
-    alt: A página inicial no tema escuro, com as chamadas do dia, MOS médio, jitter e perda, os modos de chamada, as duas contas de teste e as chamadas recentes.
-  - image: assets/rtp-report.png
-    alt: O relatório de RTP da mesma chamada, com pacotes recebidos e enviados, perda, jitter, MOS estimado e RTT, e um gráfico de cada um ao longo dos 14 segundos de mídia.
-  - image: assets/script-editor.png
-    alt: O editor de scripts com o modelo Validate MOS aberto, um fluxo de passos do gatilho até número, chamada, espera, verificação de qualidade e desligar, e a lista de tipos de passo à esquerda.
-  - image: assets/dashboard.png
-    alt: O dashboard com contadores de contas e chamadas, a taxa de sucesso, o tempo médio para atender, um gráfico em anel dos códigos SIP finais e o MOS por dia.
+  - image: assets/home.png
+    alt: A página inicial no tema escuro, com as chamadas do dia, a taxa de sucesso e o MOS médio dos últimos 7 dias, um gráfico em anel dos códigos SIP finais, os modos de chamada e cinco contas de exemplo.
+  - image: assets/scripts.png
+    alt: A página de scripts com quatro scripts de chamada, Measure numbers, Monitor, Simulate IVR e Validate IVR, cada um com quando roda e a última execução.
   - image: assets/accounts.png
-    alt: A página de contas com duas contas locais de teste, Desk 1001 e Desk 1002, ambas prontas em UDP, cada uma com um botão de teste e uma chave.
+    alt: A página de contas com o destaque em laranja e cinco contas de exemplo em UDP, cada uma com um botão de teste e uma chave.
 ---
 
 O Sonare é um softphone SIP para desktop: faz e atende chamadas em várias contas ao mesmo tempo e, de cada chamada,
 guarda a sinalização e os números da mídia para eu ler depois o que aconteceu. A janela é feita com o
 [Ardor](/projects/ardor) e a engine SIP é o [simple-phone](/projects/simple-phone), que traz o PJSIP compilado. Está
-na versão 0.0.12.
+na versão 0.0.16.
 
 ## Chamadas e contas
 

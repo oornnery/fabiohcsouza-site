@@ -1,48 +1,64 @@
 ---
 title: icmpx
-summary: Ping e traceroute em Python, com interface de terminal.
-cover_alt: A tela de ping da interface do icmpx, pingando 8.8.8.8 com o resumo de enviados, recebidos, perda e RTT ao vivo.
+summary: Ping e traceroute em Python, com interface de terminal e de desktop.
+cover_alt: A interface de desktop do icmpx no tema escuro depois de 40 pings para 1.1.1.1, com os cartões de enviados, perda, média e mínimo/máximo e um gráfico de latência.
 gallery:
-  - image: assets/ping-tui.png
-    alt: A tela de ping, com uma resposta por linha e o resumo de enviados, recebidos, perda, mínimo, média e máximo embaixo.
-  - image: assets/multiping-tui.png
-    alt: A tela MultiPing, com quatro pacotes para 8.8.8.8 e quatro para 1.1.1.1 e uma linha de resumo por host.
+  - image: assets/gui-light.png
+    alt: A mesma tela de ping no tema claro, com o gráfico de latência em laranja.
+  - image: assets/gui-settings.png
+    alt: A tela de configurações da interface de desktop, com timeout, tamanho do payload e intervalo do ping, os saltos e as sondas do traceroute e do MTR, o tema e os atalhos de teclado.
 ---
 
-O icmpx monta o ICMP Echo Request sozinho, manda por raw socket e lê os cabeçalhos IP e ICMP da resposta. O
-resultado do ping e do traceroute vem em dataclasses do Python, sem precisar interpretar a saída das ferramentas do
-sistema.
+O icmpx faz ping e traceroute por ICMP em Python, no Linux, no Windows e no macOS. Tem funções simples para scripts,
+um `Client` para laços e uma linha de comando com interface de terminal e de desktop.
 
 ```python
-from icmpx import Client
+import icmpx
 
-with Client(timeout=1.5) as client:
-    for result in client.ping("8.8.8.8", count=3):
-        if result.error:
-            print(f"{result.request.addr}: {result.error}")
-        else:
-            print(f"reply from {result.reply.received_packet.ip_header.src_addr} in {result.reply.rtt:.2f} ms")
+for reply in icmpx.ping("1.1.1.1", count=3):
+    print(reply)
+
+for hop in icmpx.traceroute("1.1.1.1"):
+    print(hop)
 ```
 
 ## A biblioteca
 
-O `Client` abre o socket e fecha na saída. `probe()` manda um pacote com TTL, tamanho de payload e timeout
-escolhidos; `ping()` repete; `traceroute()` sobe o TTL a partir de 1 até o destino responder, com ICMP echo (não
-UDP). As respostas são casadas pelo identificador e pela sequência do ICMP, inclusive o echo original que vem dentro
-de uma mensagem Time Exceeded. O identificador é aleatório em cada client, então dois clients rodando juntos não pegam
-a resposta um do outro. O DNS reverso é opcional, em cada chamada ou como padrão do client. Sem `CAP_NET_RAW`, ele
-levanta `RawSocketPermissionError`.
+`icmpx.ping`, `icmpx.traceroute` e `icmpx.probe` abrem o próprio socket e fecham quando retornam. Para várias
+chamadas eu uso o `Client`, que mantém um socket aberto até o bloco `with` terminar.
 
-## A interface de terminal
+- `Reply` tem `target`, `addr`, `rtt` em ms (`None` no timeout), `ttl`, `type`, `ok` e `error`.
+- `Hop` tem `ttl`, `replies`, `addr` e, com `resolve_dns=True`, `hostname`.
+- `Stats` soma as respostas com `add(reply)` e dá `sent`, `received`, `loss`, `min`, `avg`, `max` e `stdev`.
 
-O `uvx icmpx` abre um app em Textual com quatro telas: ping com resumo de perda e RTT em tempo real, MultiPing para
-vários hosts na mesma tela, traceroute e MTR, que fica percorrendo os saltos e atualiza perda, mínimo, média e máximo
-de cada um. O MultiPing testa os hosts um depois do outro, não em paralelo. O `uvx icmpx --bootstrap-cap` roda
-`sudo setcap cap_net_raw+ep` no interpretador Python, confere com `getcap` e abre a interface. O `examples/mtr.py` é a
-tela MTR como tabela ao vivo do Rich.
+## Linha de comando
+
+```bash
+uvx icmpx@latest                  # interface de terminal
+uvx icmpx@latest ping 1.1.1.1 -c 4
+uvx icmpx@latest trace 1.1.1.1
+```
+
+## As duas interfaces
+
+As duas têm as mesmas quatro ferramentas: Ping, Multi-ping, Traceroute e MTR.
+
+- A de terminal é feita com o [tuitela](/projects/tuitela). Tem gráficos ao vivo, paleta de comandos, 13 temas,
+  configurações, e o `ctrl+s` salva um relatório da última execução em `.txt` e `.svg`.
+- A de desktop é feita com o [Ardor](/projects/ardor). Tem gráfico de latência, paleta de comandos, temas claro,
+  escuro e do sistema e uma tela de configurações. Precisa de Python 3.14 e do extra `desktop`:
+  `pip install 'icmpx[desktop]'`.
+
+Configurações e tema valem só para a sessão, nas duas.
+
+## Permissões
+
+O Windows usa a API de ICMP do sistema e não precisa de administrador. O macOS usa o socket ICMP sem privilégio e
+não precisa de root. No Linux ele tenta primeiro o socket de ping sem privilégio, que funciona quando o seu grupo
+está em `net.ipv4.ping_group_range`, e cai para o raw socket, que precisa de root ou `CAP_NET_RAW`. Se nenhum dos
+dois funcionar, levanta `SocketPermissionError`.
 
 ## Limites
 
-Só Linux, WSL incluído, e só IPv4. Precisa de root ou `CAP_NET_RAW`. O socket é bloqueante; a interface roda os testes
-em threads. O `AsyncClient` é um placeholder vazio e não há testes. Perda e mínimo/média/máximo são calculados na
-interface e no exemplo, não na biblioteca. A última versão é a 0.1.6, de outubro de 2025, com licença MIT.
+A biblioteca precisa de Python 3.11 ou mais novo. A 0.2 trocou os objetos da 0.1 e não deixou nenhum alias: o
+`AsyncClient` saiu, então em código async eu chamo o `Client` de uma thread. Está na versão 0.2.2, com licença MIT.
